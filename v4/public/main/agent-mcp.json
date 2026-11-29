@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "data_desk",
+  "front_man": "data_desk",
+  "available": false,
+  "reason": "Static browser site. No hosted MCP facade."
+}

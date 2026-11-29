@@ -1,0 +1,419 @@
+loan_id,member_id,branch,month,age_group,items,late
+1,M1066,Central,1,child,2,0
+2,M1195,Central,1,adult,3,1
+3,M1068,Central,1,adult,5,0
+4,M1204,Central,1,senior,1,0
+5,M1316,Central,1,teen,4,0
+6,M1031,Central,1,teen,5,0
+7,M1193,Central,1,child,4,0
+8,M1285,Central,1,adult,1,0
+9,M1166,Central,1,adult,5,0
+10,M1261,Central,1,adult,5,0
+11,M1205,Central,1,adult,5,0
+12,M1281,Central,1,child,1,0
+13,M1254,Central,1,adult,3,0
+14,M1120,Central,1,teen,5,0
+15,M1002,Central,1,child,2,1
+16,M1298,Central,1,senior,2,0
+17,M1307,Central,1,child,4,0
+18,M1252,Central,1,child,2,0
+19,M1310,Central,1,adult,2,0
+20,M1183,Central,1,teen,3,0
+21,M1215,Central,1,child,2,0
+22,M1179,Central,1,teen,4,0
+23,M1013,Central,2,teen,4,1
+24,M1364,Central,2,adult,3,0
+25,M1335,Central,2,senior,1,0
+26,M1053,Central,2,teen,2,0
+27,M1072,Central,2,senior,3,0
+28,M1063,Central,2,teen,3,0
+29,M1346,Central,2,child,5,0
+30,M1384,Central,2,senior,3,0
+31,M1298,Central,2,teen,4,0
+32,M1137,Central,2,adult,4,0
+33,M1353,Central,2,adult,2,0
+34,M1024,Central,2,teen,5,0
+35,M1059,Central,2,adult,2,0
+36,M1151,Central,2,adult,1,0
+37,M1094,Central,2,teen,3,0
+38,M1029,Central,2,adult,3,0
+39,M1055,Central,2,teen,1,0
+40,M1346,Central,2,senior,2,0
+41,M1021,Central,2,adult,4,1
+42,M1115,Central,2,teen,2,0
+43,M1286,Central,2,child,3,0
+44,M1004,Central,2,adult,4,0
+45,M1075,Central,2,child,3,0
+46,M1229,Central,2,teen,4,0
+47,M1116,Central,3,child,2,0
+48,M1129,Central,3,adult,5,0
+49,M1177,Central,3,child,1,0
+50,M1376,Central,3,teen,1,0
+51,M1049,Central,3,adult,5,1
+52,M1183,Central,3,senior,4,0
+53,M1340,Central,3,child,4,0
+54,M1124,Central,3,teen,1,1
+55,M1350,Central,3,adult,5,0
+56,M1196,Central,3,teen,3,0
+57,M1102,Central,3,adult,2,0
+58,M1085,Central,3,child,4,0
+59,M1241,Central,3,teen,2,0
+60,M1102,Central,3,adult,3,0
+61,M1131,Central,4,adult,5,0
+62,M1309,Central,4,child,3,0
+63,M1227,Central,4,senior,5,0
+64,M1157,Central,4,child,1,0
+65,M1004,Central,4,child,4,0
+66,M1324,Central,4,teen,1,0
+67,M1113,Central,4,adult,3,0
+68,M1268,Central,4,adult,4,0
+69,M1311,Central,4,child,1,0
+70,M1261,Central,4,senior,2,0
+71,M1268,Central,4,senior,4,0
+72,M1078,Central,4,teen,2,0
+73,M1345,Central,4,teen,1,0
+74,M1066,Central,4,adult,5,0
+75,M1350,Central,4,adult,3,0
+76,M1191,Central,4,teen,4,0
+77,M1270,Central,4,teen,4,0
+78,M1250,Central,4,teen,3,0
+79,M1177,Central,4,adult,1,0
+80,M1070,Central,4,child,2,0
+81,M1104,Central,4,child,1,0
+82,M1069,Central,4,adult,1,0
+83,M1305,Central,4,senior,3,0
+84,M1206,Central,4,senior,4,0
+85,M1285,Central,4,adult,1,0
+86,M1377,Central,5,child,3,0
+87,M1371,Central,5,adult,5,0
+88,M1001,Central,5,senior,2,0
+89,M1386,Central,5,adult,3,0
+90,M1262,Central,5,senior,2,0
+91,M1360,Central,5,child,3,1
+92,M1278,Central,5,adult,5,0
+93,M1383,Central,5,adult,2,0
+94,M1346,Central,5,senior,5,0
+95,M1234,Central,5,senior,1,0
+96,M1382,Central,5,adult,3,0
+97,M1154,Central,5,teen,2,0
+98,M1025,Central,5,adult,5,0
+99,M1091,Central,5,teen,1,0
+100,M1026,Central,5,adult,3,0
+101,M1221,Central,5,senior,5,0
+102,M1100,Central,5,teen,4,0
+103,M1347,Central,5,teen,3,0
+104,M1063,Central,5,adult,2,0
+105,M1154,Central,6,teen,5,0
+106,M1071,Central,6,adult,5,0
+107,M1215,Central,6,child,5,1
+108,M1370,Central,6,senior,1,0
+109,M1173,Central,6,child,4,0
+110,M1388,Central,6,child,2,1
+111,M1252,Central,6,teen,1,0
+112,M1312,Central,6,child,5,0
+113,M1122,Central,6,teen,3,1
+114,M1016,Central,6,adult,2,0
+115,M1128,Central,6,adult,3,0
+116,M1077,Central,6,senior,2,0
+117,M1286,Central,6,adult,2,0
+118,M1158,Central,6,senior,5,0
+119,M1261,Central,6,senior,5,0
+120,M1371,Central,6,child,5,1
+121,M1310,Central,6,senior,2,0
+122,M1017,Central,6,adult,4,0
+123,M1015,Central,6,child,5,0
+124,M1093,Central,6,senior,3,1
+125,M1372,Central,6,child,3,0
+126,M1379,Central,6,adult,5,1
+127,M1076,Central,6,child,3,0
+128,M1303,Central,6,adult,2,0
+129,M1360,Central,6,adult,1,0
+130,M1206,Riverside,1,senior,5,0
+131,M1336,Riverside,1,child,1,0
+132,M1150,Riverside,1,adult,4,0
+133,M1257,Riverside,1,adult,4,0
+134,M1091,Riverside,1,adult,1,0
+135,M1155,Riverside,1,senior,5,1
+136,M1313,Riverside,1,senior,5,0
+137,M1199,Riverside,1,child,5,0
+138,M1114,Riverside,1,adult,2,0
+139,M1276,Riverside,1,adult,1,0
+140,M1190,Riverside,1,child,4,0
+141,M1214,Riverside,1,adult,5,0
+142,M1211,Riverside,2,child,1,0
+143,M1022,Riverside,2,adult,5,0
+144,M1378,Riverside,2,senior,5,0
+145,M1344,Riverside,2,adult,4,0
+146,M1173,Riverside,2,senior,3,0
+147,M1381,Riverside,2,adult,5,0
+148,M1388,Riverside,2,teen,2,0
+149,M1219,Riverside,2,senior,1,0
+150,M1244,Riverside,2,adult,1,0
+151,M1271,Riverside,2,child,4,0
+152,M1372,Riverside,2,senior,2,0
+153,M1140,Riverside,2,adult,1,0
+154,M1171,Riverside,2,senior,4,0
+155,M1265,Riverside,2,senior,1,0
+156,M1337,Riverside,2,teen,5,1
+157,M1337,Riverside,2,adult,4,0
+158,M1167,Riverside,2,adult,1,0
+159,M1092,Riverside,2,child,2,0
+160,M1041,Riverside,2,child,5,0
+161,M1082,Riverside,2,adult,1,0
+162,M1278,Riverside,2,child,3,0
+163,M1012,Riverside,2,teen,3,0
+164,M1248,Riverside,3,senior,1,1
+165,M1389,Riverside,3,adult,3,1
+166,M1182,Riverside,3,teen,2,0
+167,M1329,Riverside,3,teen,5,0
+168,M1316,Riverside,3,adult,1,0
+169,M1347,Riverside,3,senior,5,0
+170,M1267,Riverside,3,child,2,0
+171,M1079,Riverside,3,child,4,0
+172,M1189,Riverside,3,adult,4,0
+173,M1185,Riverside,3,adult,1,0
+174,M1071,Riverside,3,adult,4,0
+175,M1186,Riverside,3,teen,1,0
+176,M1306,Riverside,3,child,2,0
+177,M1372,Riverside,3,senior,2,0
+178,M1340,Riverside,3,teen,2,1
+179,M1186,Riverside,3,adult,3,0
+180,M1188,Riverside,3,adult,3,0
+181,M1282,Riverside,3,child,2,0
+182,M1038,Riverside,3,teen,3,0
+183,M1209,Riverside,4,adult,5,0
+184,M1008,Riverside,4,senior,3,0
+185,M1302,Riverside,4,child,5,0
+186,M1118,Riverside,4,adult,3,0
+187,M1304,Riverside,4,adult,3,0
+188,M1161,Riverside,4,senior,5,0
+189,M1091,Riverside,4,teen,5,0
+190,M1210,Riverside,4,senior,5,0
+191,M1358,Riverside,4,teen,1,0
+192,M1057,Riverside,4,child,3,0
+193,M1059,Riverside,4,teen,3,1
+194,M1232,Riverside,4,child,2,0
+195,M1018,Riverside,4,child,4,0
+196,M1237,Riverside,5,child,5,0
+197,M1113,Riverside,5,senior,4,0
+198,M1111,Riverside,5,senior,5,0
+199,M1072,Riverside,5,adult,5,0
+200,M1363,Riverside,5,senior,3,0
+201,M1045,Riverside,5,child,4,0
+202,M1203,Riverside,5,teen,3,0
+203,M1185,Riverside,5,child,1,0
+204,M1052,Riverside,5,child,2,1
+205,M1367,Riverside,5,senior,4,0
+206,M1032,Riverside,5,child,2,0
+207,M1313,Riverside,5,adult,3,0
+208,M1333,Riverside,5,teen,1,0
+209,M1000,Riverside,5,adult,5,0
+210,M1247,Riverside,5,teen,5,0
+211,M1332,Riverside,5,senior,4,0
+212,M1290,Riverside,5,adult,2,0
+213,M1093,Riverside,5,child,5,0
+214,M1187,Riverside,5,teen,5,0
+215,M1378,Riverside,5,adult,5,0
+216,M1335,Riverside,6,senior,4,0
+217,M1024,Riverside,6,child,3,0
+218,M1258,Riverside,6,senior,1,0
+219,M1348,Riverside,6,teen,2,0
+220,M1201,Riverside,6,adult,3,1
+221,M1011,Riverside,6,adult,5,0
+222,M1047,Riverside,6,teen,1,0
+223,M1129,Riverside,6,child,4,0
+224,M1273,Riverside,6,adult,3,0
+225,M1111,Hillcrest,1,senior,4,0
+226,M1028,Hillcrest,1,adult,5,0
+227,M1181,Hillcrest,1,senior,4,0
+228,M1081,Hillcrest,1,senior,4,0
+229,M1132,Hillcrest,1,adult,2,0
+230,M1143,Hillcrest,1,adult,2,0
+231,M1066,Hillcrest,1,senior,1,1
+232,M1220,Hillcrest,1,senior,1,0
+233,M1077,Hillcrest,1,senior,2,0
+234,M1263,Hillcrest,1,child,2,0
+235,M1271,Hillcrest,1,teen,2,0
+236,M1321,Hillcrest,1,senior,1,0
+237,M1065,Hillcrest,1,teen,4,0
+238,M1381,Hillcrest,1,child,1,0
+239,M1354,Hillcrest,1,adult,2,1
+240,M1273,Hillcrest,1,adult,1,0
+241,M1160,Hillcrest,1,senior,4,0
+242,M1054,Hillcrest,1,senior,4,0
+243,M1154,Hillcrest,1,adult,3,0
+244,M1067,Hillcrest,1,adult,1,0
+245,M1248,Hillcrest,1,adult,1,0
+246,M1276,Hillcrest,1,senior,2,0
+247,M1286,Hillcrest,2,child,5,0
+248,M1186,Hillcrest,2,child,2,1
+249,M1086,Hillcrest,2,senior,5,0
+250,M1190,Hillcrest,2,teen,5,0
+251,M1076,Hillcrest,2,teen,4,0
+252,M1127,Hillcrest,2,teen,3,0
+253,M1109,Hillcrest,2,adult,3,0
+254,M1361,Hillcrest,2,senior,5,0
+255,M1129,Hillcrest,2,adult,1,0
+256,M1289,Hillcrest,2,teen,4,0
+257,M1001,Hillcrest,2,senior,1,0
+258,M1352,Hillcrest,2,senior,2,0
+259,M1304,Hillcrest,2,adult,5,0
+260,M1223,Hillcrest,2,child,1,0
+261,M1106,Hillcrest,2,teen,2,0
+262,M1368,Hillcrest,2,senior,4,0
+263,M1118,Hillcrest,2,teen,5,0
+264,M1183,Hillcrest,2,teen,1,0
+265,M1011,Hillcrest,2,teen,1,0
+266,M1304,Hillcrest,2,adult,3,0
+267,M1322,Hillcrest,2,teen,2,0
+268,M1399,Hillcrest,3,adult,2,0
+269,M1235,Hillcrest,3,teen,2,0
+270,M1109,Hillcrest,3,teen,3,0
+271,M1112,Hillcrest,3,child,1,0
+272,M1153,Hillcrest,3,teen,2,0
+273,M1267,Hillcrest,3,child,4,0
+274,M1394,Hillcrest,3,adult,2,0
+275,M1108,Hillcrest,3,teen,5,0
+276,M1249,Hillcrest,3,senior,4,0
+277,M1334,Hillcrest,3,teen,5,0
+278,M1321,Hillcrest,3,adult,1,0
+279,M1389,Hillcrest,3,senior,5,0
+280,M1298,Hillcrest,3,teen,3,1
+281,M1211,Hillcrest,3,child,5,1
+282,M1332,Hillcrest,3,teen,1,0
+283,M1241,Hillcrest,3,adult,1,0
+284,M1288,Hillcrest,3,child,2,0
+285,M1116,Hillcrest,3,adult,4,1
+286,M1078,Hillcrest,3,senior,3,0
+287,M1030,Hillcrest,3,senior,3,1
+288,M1254,Hillcrest,3,teen,2,1
+289,M1063,Hillcrest,4,senior,4,0
+290,M1226,Hillcrest,4,child,4,0
+291,M1095,Hillcrest,4,child,4,0
+292,M1189,Hillcrest,4,senior,1,0
+293,M1111,Hillcrest,4,senior,3,0
+294,M1272,Hillcrest,4,adult,2,0
+295,M1341,Hillcrest,4,senior,2,0
+296,M1223,Hillcrest,4,teen,2,0
+297,M1049,Hillcrest,4,senior,5,0
+298,M1385,Hillcrest,4,senior,3,1
+299,M1143,Hillcrest,4,child,5,0
+300,M1393,Hillcrest,4,adult,1,0
+301,M1169,Hillcrest,4,senior,2,0
+302,M1160,Hillcrest,5,adult,1,0
+303,M1252,Hillcrest,5,child,3,1
+304,M1399,Hillcrest,5,adult,3,0
+305,M1196,Hillcrest,5,senior,1,1
+306,M1071,Hillcrest,5,adult,4,0
+307,M1398,Hillcrest,5,adult,5,0
+308,M1018,Hillcrest,5,senior,2,1
+309,M1387,Hillcrest,5,child,3,0
+310,M1317,Hillcrest,6,adult,1,0
+311,M1046,Hillcrest,6,teen,1,0
+312,M1296,Hillcrest,6,teen,3,1
+313,M1126,Hillcrest,6,adult,1,0
+314,M1095,Hillcrest,6,senior,5,1
+315,M1062,Hillcrest,6,child,3,1
+316,M1147,Hillcrest,6,teen,4,0
+317,M1287,Hillcrest,6,child,4,0
+318,M1153,Hillcrest,6,child,4,0
+319,M1241,Hillcrest,6,adult,2,0
+320,M1108,Hillcrest,6,senior,3,0
+321,M1383,Hillcrest,6,child,1,0
+322,M1296,Hillcrest,6,adult,5,0
+323,M1378,Hillcrest,6,senior,1,0
+324,M1266,Hillcrest,6,adult,4,0
+325,M1299,"Old Town",1,adult,2,0
+326,M1319,"Old Town",1,senior,4,0
+327,M1260,"Old Town",1,teen,1,0
+328,M1239,"Old Town",1,senior,3,0
+329,M1197,"Old Town",1,adult,4,0
+330,M1094,"Old Town",1,senior,5,0
+331,M1253,"Old Town",1,senior,5,0
+332,M1146,"Old Town",1,teen,4,0
+333,M1167,"Old Town",1,senior,2,0
+334,M1077,"Old Town",1,senior,2,0
+335,M1083,"Old Town",1,child,3,0
+336,M1324,"Old Town",2,child,1,0
+337,M1077,"Old Town",2,child,5,0
+338,M1291,"Old Town",2,adult,3,0
+339,M1153,"Old Town",2,child,2,0
+340,M1019,"Old Town",2,teen,5,1
+341,M1368,"Old Town",2,adult,4,0
+342,M1384,"Old Town",2,child,3,0
+343,M1358,"Old Town",2,adult,5,1
+344,M1021,"Old Town",2,senior,1,1
+345,M1377,"Old Town",2,child,3,0
+346,M1146,"Old Town",2,adult,3,0
+347,M1208,"Old Town",2,adult,2,1
+348,M1142,"Old Town",2,teen,1,0
+349,M1338,"Old Town",3,child,5,0
+350,M1091,"Old Town",3,senior,3,0
+351,M1326,"Old Town",3,teen,4,0
+352,M1054,"Old Town",3,senior,2,1
+353,M1070,"Old Town",3,child,4,0
+354,M1370,"Old Town",3,teen,1,0
+355,M1281,"Old Town",3,teen,3,0
+356,M1314,"Old Town",3,child,5,0
+357,M1265,"Old Town",3,adult,3,1
+358,M1373,"Old Town",3,child,4,0
+359,M1271,"Old Town",3,teen,3,1
+360,M1326,"Old Town",3,senior,3,0
+361,M1310,"Old Town",3,adult,2,0
+362,M1202,"Old Town",3,adult,2,1
+363,M1253,"Old Town",3,adult,1,1
+364,M1119,"Old Town",3,adult,4,0
+365,M1311,"Old Town",4,child,1,0
+366,M1155,"Old Town",4,teen,2,0
+367,M1188,"Old Town",4,teen,4,1
+368,M1107,"Old Town",4,child,2,1
+369,M1102,"Old Town",4,adult,3,0
+370,M1138,"Old Town",4,senior,5,0
+371,M1038,"Old Town",4,child,2,1
+372,M1230,"Old Town",4,child,4,0
+373,M1078,"Old Town",4,senior,4,0
+374,M1257,"Old Town",4,senior,2,0
+375,M1321,"Old Town",4,teen,3,0
+376,M1086,"Old Town",4,senior,5,1
+377,M1190,"Old Town",4,senior,5,0
+378,M1271,"Old Town",4,adult,1,1
+379,M1299,"Old Town",4,adult,3,0
+380,M1112,"Old Town",4,adult,5,0
+381,M1103,"Old Town",4,senior,5,1
+382,M1291,"Old Town",4,senior,2,0
+383,M1128,"Old Town",4,child,4,0
+384,M1085,"Old Town",4,teen,3,1
+385,M1362,"Old Town",4,senior,4,0
+386,M1105,"Old Town",5,senior,4,0
+387,M1319,"Old Town",5,child,2,1
+388,M1117,"Old Town",5,adult,2,0
+389,M1260,"Old Town",5,senior,2,0
+390,M1294,"Old Town",5,child,4,1
+391,M1100,"Old Town",5,senior,5,0
+392,M1364,"Old Town",5,senior,5,0
+393,M1048,"Old Town",5,senior,4,1
+394,M1004,"Old Town",5,adult,5,0
+395,M1240,"Old Town",5,child,4,0
+396,M1162,"Old Town",5,adult,2,1
+397,M1302,"Old Town",5,adult,3,0
+398,M1265,"Old Town",5,senior,4,1
+399,M1392,"Old Town",5,adult,4,1
+400,M1092,"Old Town",5,teen,5,0
+401,M1113,"Old Town",5,teen,2,0
+402,M1330,"Old Town",5,adult,3,0
+403,M1103,"Old Town",5,teen,5,0
+404,M1197,"Old Town",5,child,4,0
+405,M1301,"Old Town",5,adult,3,0
+406,M1149,"Old Town",5,child,5,0
+407,M1085,"Old Town",5,adult,2,0
+408,M1054,"Old Town",5,teen,5,0
+409,M1177,"Old Town",6,adult,1,0
+410,M1112,"Old Town",6,child,2,0
+411,M1231,"Old Town",6,adult,3,1
+412,M1219,"Old Town",6,child,4,0
+413,M1149,"Old Town",6,teen,4,0
+414,M1230,"Old Town",6,senior,5,0
+415,M1035,"Old Town",6,senior,5,0
+416,M1381,"Old Town",6,adult,3,0
+417,M1169,"Old Town",6,child,4,0
+418,M1378,"Old Town",6,child,3,0

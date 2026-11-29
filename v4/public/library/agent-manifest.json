@@ -1,0 +1,59 @@
+{
+  "brand": "Westbrook Libraries (example)",
+  "networks": [
+    {
+      "name": "library_steward",
+      "front_man": "library_steward",
+      "hocon": "./library_steward.network.json",
+      "description": "Answers aggregate questions about loans-2026h1 under the publisher's terms.",
+      "sample_queries": [
+        "items by branch."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "browser_mock": false,
+    "public_mcp_facade": false
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "library_steward",
+    "front_man": "library_steward",
+    "available": false,
+    "reason": "Static browser site. No hosted MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "library_steward",
+        "front_man": "library_steward",
+        "aliases": [
+          "library_steward"
+        ],
+        "url": "library_steward"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "coded_tools": {
+    "bundle": "./coded_tools.js",
+    "integrity": "sha384-VOopdB0VIDQcdd09woZOWf0pN8LkJ4qercTId3npFHuayIX6tAWUZOVZQQtoKFxA"
+  }
+}

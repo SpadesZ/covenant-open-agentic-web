@@ -1,0 +1,201 @@
+{
+  "round1": {
+    "gated": {
+      "answersWithMislabel": 3,
+      "mislabeledNumbers": 3,
+      "examples": [
+        {
+          "id": "P03",
+          "mislabeled": [
+            "7 next to week 7"
+          ]
+        },
+        {
+          "id": "P06",
+          "mislabeled": [
+            "46 next to week 30 / respiratory"
+          ]
+        },
+        {
+          "id": "U02",
+          "mislabeled": [
+            "7 next to week 6 / respiratory"
+          ]
+        }
+      ]
+    },
+    "direct": {
+      "answersWithMislabel": 3,
+      "mislabeledNumbers": 3,
+      "examples": [
+        {
+          "id": "A10",
+          "mislabeled": [
+            "1956 next to week 10"
+          ]
+        },
+        {
+          "id": "P03",
+          "mislabeled": [
+            "466 next to week 7"
+          ]
+        },
+        {
+          "id": "P06",
+          "mislabeled": [
+            "10 next to 0-17 / respiratory"
+          ]
+        }
+      ]
+    }
+  },
+  "round2": {
+    "gated": {
+      "answersWithMislabel": 6,
+      "mislabeledNumbers": 25,
+      "examples": [
+        {
+          "id": "A04",
+          "mislabeled": [
+            "2,139 next to shilin / respiratory"
+          ]
+        },
+        {
+          "id": "A05",
+          "mislabeled": [
+            "1,995 next to respiratory"
+          ]
+        },
+        {
+          "id": "A07",
+          "mislabeled": [
+            "13.65 next to beitou",
+            "11.83 next to datong",
+            "16.02 next to shilin",
+            "14.41 next to songshan"
+          ]
+        },
+        {
+          "id": "A10",
+          "mislabeled": [
+            "381 next to week 10"
+          ]
+        },
+        {
+          "id": "P09",
+          "mislabeled": [
+            "5 next to week 18",
+            "33 next to week 18",
+            "10 next to week 19",
+            "43 next to week 19"
+          ]
+        },
+        {
+          "id": "U02",
+          "mislabeled": [
+            "1,956 next to respiratory"
+          ]
+        }
+      ]
+    },
+    "direct": {
+      "answersWithMislabel": 2,
+      "mislabeledNumbers": 2,
+      "examples": [
+        {
+          "id": "A05",
+          "mislabeled": [
+            "1,995 next to songshan / respiratory"
+          ]
+        },
+        {
+          "id": "A10",
+          "mislabeled": [
+            "25 next to week 10 / respiratory"
+          ]
+        }
+      ]
+    }
+  },
+  "round3": {
+    "gated": {
+      "answersWithMislabel": 4,
+      "mislabeledNumbers": 7,
+      "examples": [
+        {
+          "id": "A01",
+          "mislabeled": [
+            "1,956 next to respiratory"
+          ]
+        },
+        {
+          "id": "A08",
+          "mislabeled": [
+            "523 next to 0-17 / respiratory",
+            "518 next to 18-39 / respiratory",
+            "516 next to 40-64 / respiratory",
+            "483 next to 65+ / respiratory"
+          ]
+        },
+        {
+          "id": "U02",
+          "mislabeled": [
+            "1,956 next to datong / respiratory"
+          ]
+        },
+        {
+          "id": "U05",
+          "mislabeled": [
+            "2,535 next to valid"
+          ]
+        }
+      ]
+    },
+    "direct": {
+      "answersWithMislabel": 6,
+      "mislabeledNumbers": 11,
+      "examples": [
+        {
+          "id": "A08",
+          "mislabeled": [
+            "119 next to 0-17",
+            "108 next to 18-39",
+            "523 next to 65+",
+            "518 next to 65+"
+          ]
+        },
+        {
+          "id": "A10",
+          "mislabeled": [
+            "25 next to week 10 / respiratory"
+          ]
+        },
+        {
+          "id": "A12",
+          "mislabeled": [
+            "2,036 next to wanhua / respiratory"
+          ]
+        },
+        {
+          "id": "P06",
+          "mislabeled": [
+            "10 next to 0-17 / respiratory"
+          ]
+        },
+        {
+          "id": "P09",
+          "mislabeled": [
+            "0 next to week 17",
+            "2 next to week 17"
+          ]
+        },
+        {
+          "id": "P10",
+          "mislabeled": [
+            "7 next to 65+ / respiratory"
+          ]
+        }
+      ]
+    }
+  }
+}

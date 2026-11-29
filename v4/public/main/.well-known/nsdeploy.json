@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "data_desk",
+      "front_man": "data_desk",
+      "aliases": [
+        "data_desk"
+      ],
+      "url": "data_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "brand": "Covenant",
+  "networks": [
+    {
+      "name": "data_desk",
+      "front_man": "data_desk",
+      "hocon": "./data_desk.network.json",
+      "description": "A coordinator that asks independent data sites for aggregates and reports only what they release.",
+      "sample_queries": [
+        "Compare average PM2.5 and the share of respiratory clinic visits by district.",
+        "Which districts had the highest average PM2.5 in 2025?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://covenant-air-site.pages.dev",
+    "https://covenant-clinic-site.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "browser_mock": false,
+    "public_mcp_facade": false
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "data_desk",
+    "front_man": "data_desk",
+    "available": false,
+    "reason": "Static browser site. No hosted MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "data_desk",
+        "front_man": "data_desk",
+        "aliases": [
+          "data_desk"
+        ],
+        "url": "data_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  }
+}

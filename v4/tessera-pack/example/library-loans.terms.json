@@ -1,0 +1,25 @@
+{
+  "publisher": "Westbrook Libraries (example)",
+  "dataset": "loans-2026h1",
+  "version": "2026.06-example",
+  "rowId": "loan_id",
+  "licence": "Synthetic example. Aggregates only; never attempt to identify a member.",
+  "columns": {
+    "loan_id": { "role": "identifier" },
+    "member_id": { "role": "identifier" },
+    "branch": { "role": "dimension" },
+    "month": { "role": "dimension" },
+    "age_group": { "role": "quasi-identifier" },
+    "items": { "role": "measure", "unit": "items" },
+    "late": { "role": "measure", "unit": "late returns" }
+  },
+  "rules": {
+    "aggregateOnly": true,
+    "minGroupSize": 10,
+    "minSensitiveCount": { "late": 3 },
+    "maxGroupColumns": 2,
+    "groupable": ["branch", "month", "age_group"],
+    "measurable": ["items", "late"]
+  },
+  "obligations": { "attribution": "Loan figures: Westbrook Libraries (synthetic example)." }
+}

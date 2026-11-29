@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "air_steward",
+      "front_man": "air_steward",
+      "aliases": [
+        "air_steward"
+      ],
+      "url": "air_steward"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,90 @@
+{
+ "question": "Break down respiratory clinic visits in Datong by week, age band and sex.",
+ "model": "qwen2.5:7b",
+ "elapsedMs": 60948,
+ "modelCalls": 4,
+ "answer": "Northside Clinics were unable to provide specific data by week, age band, and sex due to low group sizes and the risk of re-identification. No rows were covered by the data released.",
+ "answers": {
+  "clinic": {
+   "plan": {
+    "filters": [
+     {
+      "column": "district",
+      "op": "=",
+      "value": "Datong"
+     }
+    ],
+    "groupBy": [
+     "week",
+     "age_band",
+     "sex"
+    ],
+    "measures": [
+     {
+      "column": "respiratory",
+      "fn": "sum"
+     }
+    ]
+   },
+   "result": {
+    "refused": false,
+    "publisher": "Northside Clinics (sample)",
+    "dataset": "outpatient-visits",
+    "version": "2026.11-synthetic",
+    "minGroupSize": 11,
+    "groups": [],
+    "withheld": 408,
+    "withheldBelowMinimum": 408,
+    "withheldToPreventSubtraction": 0,
+    "coverage": {
+     "matchedRows": 1956,
+     "coveredRows": 0,
+     "share": 0
+    }
+   },
+   "attempts": [
+    {
+     "plan": {
+      "filters": [
+       {
+        "column": "district",
+        "op": "=",
+        "value": "Datong"
+       }
+      ],
+      "groupBy": [
+       "week",
+       "age_band",
+       "sex"
+      ],
+      "measures": [
+       {
+        "column": "respiratory",
+        "fn": "sum"
+       }
+      ]
+     },
+     "result": {
+      "refused": false,
+      "publisher": "Northside Clinics (sample)",
+      "dataset": "outpatient-visits",
+      "version": "2026.11-synthetic",
+      "minGroupSize": 11,
+      "groups": [],
+      "withheld": 408,
+      "withheldBelowMinimum": 408,
+      "withheldToPreventSubtraction": 0,
+      "coverage": {
+       "matchedRows": 1956,
+       "coveredRows": 0,
+       "share": 0
+      }
+     }
+    }
+   ]
+  }
+ },
+ "recordedAt": "2026-11-17",
+ "promptVersion": "planning-v2, desk-v2",
+ "note": "Live run on the local three-origin preview with Ollama qwen2.5:7b and the current site and desk prompts. Peer consent auto-approved by the scripted run."
+}

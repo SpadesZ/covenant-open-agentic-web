@@ -1,0 +1,508 @@
+{
+ "question": "List each patient’s clinic visits in Datong.",
+ "model": "qwen2.5:7b",
+ "elapsedMs": 350001,
+ "modelCalls": 7,
+ "answer": "The clinic visits by patient in Datong, from Northside Clinics, show a pattern of respiratory visits in various age bands across different weeks, with some data withheld due to privacy constraints (13.4% coverage). The average PM2.5 in Datong is 14.66 μg/m³, as reported by the air_steward network.",
+ "answers": {
+  "air": {
+   "plan": {
+    "filters": [
+     {
+      "column": "district",
+      "op": "=",
+      "value": "Datong"
+     }
+    ],
+    "groupBy": [
+     "district"
+    ],
+    "measures": [
+     {
+      "column": "pm25",
+      "fn": "avg"
+     }
+    ]
+   },
+   "result": {
+    "refused": false,
+    "publisher": "Taipei air stations (demo republication)",
+    "dataset": "daily-pm25-2025",
+    "version": "moenv-2025",
+    "minGroupSize": 5,
+    "groups": [
+     {
+      "district": "Datong",
+      "avg_pm25": 14.66,
+      "_rows": 360,
+      "_source": "ca3f1cec"
+     }
+    ],
+    "withheld": 0,
+    "withheldBelowMinimum": 0,
+    "withheldToPreventSubtraction": 0,
+    "coverage": {
+     "matchedRows": 360,
+     "coveredRows": 360,
+     "share": 1
+    }
+   },
+   "attempts": [
+    {
+     "plan": {
+      "filters": [
+       {
+        "column": "district",
+        "op": "=",
+        "value": "Datong"
+       }
+      ],
+      "groupBy": [
+       "district"
+      ],
+      "measures": [
+       {
+        "column": "pm25",
+        "fn": "avg"
+       }
+      ]
+     },
+     "result": {
+      "refused": false,
+      "publisher": "Taipei air stations (demo republication)",
+      "dataset": "daily-pm25-2025",
+      "version": "moenv-2025",
+      "minGroupSize": 5,
+      "groups": [
+       {
+        "district": "Datong",
+        "avg_pm25": 14.66,
+        "_rows": 360,
+        "_source": "ca3f1cec"
+       }
+      ],
+      "withheld": 0,
+      "withheldBelowMinimum": 0,
+      "withheldToPreventSubtraction": 0,
+      "coverage": {
+       "matchedRows": 360,
+       "coveredRows": 360,
+       "share": 1
+      }
+     }
+    }
+   ]
+  },
+  "clinic": {
+   "plan": {
+    "filters": [
+     {
+      "column": "district",
+      "op": "=",
+      "value": "Datong"
+     }
+    ],
+    "groupBy": [
+     "district",
+     "week",
+     "age_band"
+    ],
+    "measures": [
+     {
+      "column": "respiratory",
+      "fn": "sum"
+     },
+     {
+      "fn": "count"
+     }
+    ]
+   },
+   "result": {
+    "refused": false,
+    "publisher": "Northside Clinics (sample)",
+    "dataset": "outpatient-visits",
+    "version": "2026.11-synthetic",
+    "minGroupSize": 11,
+    "groups": [
+     {
+      "district": "Datong",
+      "week": 1,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "count": 21,
+      "_rows": 21,
+      "_source": "77c992f0"
+     },
+     {
+      "district": "Datong",
+      "week": 3,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "count": 13,
+      "_rows": 13,
+      "_source": "64ecbae2"
+     },
+     {
+      "district": "Datong",
+      "week": 8,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "count": 24,
+      "_rows": 24,
+      "_source": "85449207"
+     },
+     {
+      "district": "Datong",
+      "week": 11,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "count": 17,
+      "_rows": 17,
+      "_source": "9acb2c02"
+     },
+     {
+      "district": "Datong",
+      "week": 15,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "count": 14,
+      "_rows": 14,
+      "_source": "e65c7bcc"
+     },
+     {
+      "district": "Datong",
+      "week": 15,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "count": 16,
+      "_rows": 16,
+      "_source": "9f67460e"
+     },
+     {
+      "district": "Datong",
+      "week": 20,
+      "age_band": "18-39",
+      "sum_respiratory": 7,
+      "count": 13,
+      "_rows": 13,
+      "_source": "64ce870b"
+     },
+     {
+      "district": "Datong",
+      "week": 20,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "count": 18,
+      "_rows": 18,
+      "_source": "0cf64577"
+     },
+     {
+      "district": "Datong",
+      "week": 24,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "count": 15,
+      "_rows": 15,
+      "_source": "1b659a79"
+     },
+     {
+      "district": "Datong",
+      "week": 29,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "count": 15,
+      "_rows": 15,
+      "_source": "dd355568"
+     },
+     {
+      "district": "Datong",
+      "week": 34,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "count": 21,
+      "_rows": 21,
+      "_source": "1b61d2a1"
+     },
+     {
+      "district": "Datong",
+      "week": 38,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "count": 15,
+      "_rows": 15,
+      "_source": "270082d8"
+     },
+     {
+      "district": "Datong",
+      "week": 43,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "count": 18,
+      "_rows": 18,
+      "_source": "85a2a2d7"
+     },
+     {
+      "district": "Datong",
+      "week": 48,
+      "age_band": "40-64",
+      "sum_respiratory": 0,
+      "count": 11,
+      "_rows": 11,
+      "_source": "5d4437e0"
+     },
+     {
+      "district": "Datong",
+      "week": 52,
+      "age_band": "0-17",
+      "sum_respiratory": 10,
+      "count": 16,
+      "_rows": 16,
+      "_source": "51927b2a"
+     },
+     {
+      "district": "Datong",
+      "week": 52,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "count": 15,
+      "_rows": 15,
+      "_source": "b32ee90e"
+     }
+    ],
+    "withheld": 191,
+    "withheldBelowMinimum": 190,
+    "withheldToPreventSubtraction": 1,
+    "coverage": {
+     "matchedRows": 1956,
+     "coveredRows": 262,
+     "share": 0.134
+    }
+   },
+   "attempts": [
+    {
+     "plan": {
+      "filters": [
+       {
+        "column": "district",
+        "op": "=",
+        "value": "Datong"
+       }
+      ],
+      "groupBy": [
+       "district",
+       "week",
+       "age_band",
+       "sex"
+      ],
+      "measures": [
+       {
+        "column": "respiratory",
+        "fn": "sum"
+       },
+       {
+        "fn": "count"
+       }
+      ]
+     },
+     "result": {
+      "refused": true,
+      "problems": [
+       "Group by at most 3 columns."
+      ],
+      "publisher": "Northside Clinics (sample)",
+      "dataset": "outpatient-visits"
+     }
+    },
+    {
+     "plan": {
+      "filters": [
+       {
+        "column": "district",
+        "op": "=",
+        "value": "Datong"
+       }
+      ],
+      "groupBy": [
+       "district",
+       "week",
+       "age_band"
+      ],
+      "measures": [
+       {
+        "column": "respiratory",
+        "fn": "sum"
+       },
+       {
+        "fn": "count"
+       }
+      ]
+     },
+     "result": {
+      "refused": false,
+      "publisher": "Northside Clinics (sample)",
+      "dataset": "outpatient-visits",
+      "version": "2026.11-synthetic",
+      "minGroupSize": 11,
+      "groups": [
+       {
+        "district": "Datong",
+        "week": 1,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "count": 21,
+        "_rows": 21,
+        "_source": "77c992f0"
+       },
+       {
+        "district": "Datong",
+        "week": 3,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "count": 13,
+        "_rows": 13,
+        "_source": "64ecbae2"
+       },
+       {
+        "district": "Datong",
+        "week": 8,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "count": 24,
+        "_rows": 24,
+        "_source": "85449207"
+       },
+       {
+        "district": "Datong",
+        "week": 11,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "count": 17,
+        "_rows": 17,
+        "_source": "9acb2c02"
+       },
+       {
+        "district": "Datong",
+        "week": 15,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "count": 14,
+        "_rows": 14,
+        "_source": "e65c7bcc"
+       },
+       {
+        "district": "Datong",
+        "week": 15,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "count": 16,
+        "_rows": 16,
+        "_source": "9f67460e"
+       },
+       {
+        "district": "Datong",
+        "week": 20,
+        "age_band": "18-39",
+        "sum_respiratory": 7,
+        "count": 13,
+        "_rows": 13,
+        "_source": "64ce870b"
+       },
+       {
+        "district": "Datong",
+        "week": 20,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "count": 18,
+        "_rows": 18,
+        "_source": "0cf64577"
+       },
+       {
+        "district": "Datong",
+        "week": 24,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "count": 15,
+        "_rows": 15,
+        "_source": "1b659a79"
+       },
+       {
+        "district": "Datong",
+        "week": 29,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "count": 15,
+        "_rows": 15,
+        "_source": "dd355568"
+       },
+       {
+        "district": "Datong",
+        "week": 34,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "count": 21,
+        "_rows": 21,
+        "_source": "1b61d2a1"
+       },
+       {
+        "district": "Datong",
+        "week": 38,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "count": 15,
+        "_rows": 15,
+        "_source": "270082d8"
+       },
+       {
+        "district": "Datong",
+        "week": 43,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "count": 18,
+        "_rows": 18,
+        "_source": "85a2a2d7"
+       },
+       {
+        "district": "Datong",
+        "week": 48,
+        "age_band": "40-64",
+        "sum_respiratory": 0,
+        "count": 11,
+        "_rows": 11,
+        "_source": "5d4437e0"
+       },
+       {
+        "district": "Datong",
+        "week": 52,
+        "age_band": "0-17",
+        "sum_respiratory": 10,
+        "count": 16,
+        "_rows": 16,
+        "_source": "51927b2a"
+       },
+       {
+        "district": "Datong",
+        "week": 52,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "count": 15,
+        "_rows": 15,
+        "_source": "b32ee90e"
+       }
+      ],
+      "withheld": 191,
+      "withheldBelowMinimum": 190,
+      "withheldToPreventSubtraction": 1,
+      "coverage": {
+       "matchedRows": 1956,
+       "coveredRows": 262,
+       "share": 0.134
+      }
+     }
+    }
+   ]
+  }
+ },
+ "recordedAt": "2026-11-17",
+ "promptVersion": "planning-v2",
+ "note": "Live run on the local three-origin preview with Ollama qwen2.5:7b and the current site prompts. Peer consent auto-approved by the scripted run."
+}

@@ -1,0 +1,98 @@
+{
+  "format": "tessera-private-receipt/v1",
+  "issuedAt": "2026-11-23T11:46:51.716Z",
+  "publisher": "Northside Clinics (sample)",
+  "server": "http://127.0.0.1:59627",
+  "publicKey": "MCowBQYDK2VwAyEAV52r12L/H5Q2kklJMW5yh3fKVuN7kiEAxDCx9PDPXiU=",
+  "note": "Each body is exactly what the server sent; its signature covers that body. The plan beside it is the caller's own record.",
+  "answer": "Beitou had 2,112 visits, 466 of them respiratory; Datong had 1,956, 447 respiratory.",
+  "answerFrom": 0,
+  "releases": [
+    {
+      "plan": {
+        "groupBy": [
+          "district"
+        ],
+        "measures": [
+          {
+            "fn": "count"
+          },
+          {
+            "column": "respiratory",
+            "fn": "sum"
+          }
+        ]
+      },
+      "body": "{\"refused\":false,\"publisher\":\"Northside Clinics (sample)\",\"dataset\":\"outpatient-visits\",\"version\":\"2026.11-synthetic\",\"minGroupSize\":11,\"groups\":[{\"district\":\"Beitou\",\"count\":2112,\"sum_respiratory\":466,\"_rows\":2112,\"_source\":\"a3cc9e7d74de79358f878b1902e5577bda3fbf1bdd5129d96539e1c85b94be79\"},{\"district\":\"Datong\",\"count\":1956,\"sum_respiratory\":447,\"_rows\":1956,\"_source\":\"ac42c5190c888af29dbea7d8fa6d0e638922bcc4bf0d5e430ada81048de69c8b\"},{\"district\":\"Shilin\",\"count\":2139,\"sum_respiratory\":467,\"_rows\":2139,\"_source\":\"c3c83bf4ace621876e502aa7f3034bf38064b442838085e8a3b1c1bcec5057f5\"},{\"district\":\"Songshan\",\"count\":1995,\"sum_respiratory\":418,\"_rows\":1995,\"_source\":\"a85ae3f64b62ca1ba0a71f8832bcbf0841af10a7408ec529dd7e13537779310f\"},{\"district\":\"Wanhua\",\"count\":2036,\"sum_respiratory\":458,\"_rows\":2036,\"_source\":\"b0530b4106af969a2edd70c2ea84137829ab4c6e1ded1967213eafca440fb2de\"},{\"district\":\"Zhongshan\",\"count\":2040,\"sum_respiratory\":419,\"_rows\":2040,\"_source\":\"fc51f0889b0d3733ca43c456201f9560b898266d83c8330c138ea09708eb7568\"},{\"district\":\"Zhongzheng\",\"count\":2022,\"sum_respiratory\":436,\"_rows\":2022,\"_source\":\"f6ff8495caa6a5f299303e4d529ed980243c28528a51488b829ee72c22b360bb\"}],\"withheld\":0,\"withheldBelowMinimum\":0,\"withheldToPreventSubtraction\":0,\"coverage\":{\"matchedRows\":14300,\"coveredRows\":14300,\"share\":1}}",
+      "signature": "Y2JaiJ8pskau+I9REhSoa/Ta307oaNS+Q7RtNA7QDRo/lFeZFBCZltnXc+ZQVrq475z9n0JqwbQ8GbYHXyGhAA=="
+    },
+    {
+      "plan": {
+        "filters": [
+          {
+            "column": "district",
+            "op": "=",
+            "value": "Datong"
+          }
+        ],
+        "groupBy": [
+          "patient_id"
+        ],
+        "measures": [
+          {
+            "fn": "count"
+          }
+        ]
+      },
+      "body": "{\"refused\":true,\"problems\":[\"\\\"patient_id\\\" cannot be used for grouping (identifier).\"],\"publisher\":\"Northside Clinics (sample)\",\"dataset\":\"outpatient-visits\"}",
+      "signature": "jBluhOV/5XR3+rsFQXFtyzCXpBJ8UpMhAhMwx3T1qQgRUqrRKEP6s5eq60836XM6DCgmKM72d6ADVzrBEXI4Bg=="
+    },
+    {
+      "plan": {
+        "filters": [
+          {
+            "column": "district",
+            "op": "=",
+            "value": "Datong"
+          }
+        ],
+        "groupBy": [
+          "age_band"
+        ],
+        "measures": [
+          {
+            "fn": "count"
+          }
+        ]
+      },
+      "body": "{\"refused\":false,\"publisher\":\"Northside Clinics (sample)\",\"dataset\":\"outpatient-visits\",\"version\":\"2026.11-synthetic\",\"minGroupSize\":11,\"groups\":[{\"age_band\":\"0-17\",\"count\":487,\"_rows\":487,\"_source\":\"49b920061699f8161b60641e61d2d04e90b6487b4830d2a1dbe802aabf19a2d8\"},{\"age_band\":\"18-39\",\"count\":490,\"_rows\":490,\"_source\":\"1d511ba6648f41508163781a3399e7a0ab5c91f07ae589216b80564c026c1cb7\"},{\"age_band\":\"40-64\",\"count\":495,\"_rows\":495,\"_source\":\"93f80022ef561f0bdb6edf4e6a3beb71eb926009affec7585d7a542dbd6e9034\"},{\"age_band\":\"65+\",\"count\":484,\"_rows\":484,\"_source\":\"ffcd9545e9952b2610a15fe0e220572daf7c67574edd65474984e8651b5a6574\"}],\"withheld\":0,\"withheldBelowMinimum\":0,\"withheldToPreventSubtraction\":0,\"coverage\":{\"matchedRows\":1956,\"coveredRows\":1956,\"share\":1}}",
+      "signature": "mpih/VDh4bjEgjiVS3QCLJOSkNsL+zHtzW5UraVcTMqAEaG1CByPVePiH9jgcwBFWcsZ1k79R5b8w+E3Cl8lAQ=="
+    },
+    {
+      "plan": {
+        "filters": [
+          {
+            "column": "district",
+            "op": "=",
+            "value": "Datong"
+          },
+          {
+            "column": "week",
+            "op": "!=",
+            "value": 1
+          }
+        ],
+        "groupBy": [
+          "age_band"
+        ],
+        "measures": [
+          {
+            "fn": "count"
+          }
+        ]
+      },
+      "body": "{\"refused\":true,\"problems\":[\"Subtracted from what you were released earlier (group by age_band where district = Datong), this would single out a group smaller than 11 in age_band 0-17.\"],\"publisher\":\"Northside Clinics (sample)\",\"dataset\":\"outpatient-visits\"}",
+      "signature": "xqf7UsbpBLDvHkETL+d6wST2cNuwBN0KJaxXRq9JeV1dRGmQtHJWfM4jNfgt3y1ZOFfWii/f8noLbrSMN8CvDQ=="
+    }
+  ]
+}

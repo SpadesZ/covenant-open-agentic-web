@@ -1,0 +1,327 @@
+{
+ "question": "Compare average PM2.5 and the share of respiratory clinic visits by district.",
+ "model": "qwen2.5:7b",
+ "elapsedMs": 265918,
+ "modelCalls": 6,
+ "answer": "The average PM2.5 levels by district are as follows: Beitou (6.93 µg/m³), Datong (14.66 µg/m³), Shilin (9.79 µg/m³), Songshan (12.23 µg/m³), Wanhua (10.27 µg/m³), Zhongshan (12.64 µg/m³), and Zhongzheng (10.61 µg/m³). The counts and sums of respiratory clinic visits by district are as follows: Beitou (2112 total visits, 466 of which are respiratory), Datong (1956 total visits, 447 of which are respiratory), Shilin (2139 total visits, 467 of which are respiratory), Songshan (1995 total visits, 418 of which are respiratory), Wanhua (2036 total visits, 458 of which are respiratory), Zhongshan (2040 total visits, 419 of which are respiratory), and Zhongzheng (2022 total visits, 436 of which are respiratory).",
+ "answers": {
+  "air": {
+   "plan": {
+    "filters": [],
+    "groupBy": [
+     "district"
+    ],
+    "measures": [
+     {
+      "column": "pm25",
+      "fn": "avg"
+     }
+    ]
+   },
+   "result": {
+    "refused": false,
+    "publisher": "Taipei air stations (demo republication)",
+    "dataset": "daily-pm25-2025",
+    "version": "moenv-2025",
+    "minGroupSize": 5,
+    "groups": [
+     {
+      "district": "Beitou",
+      "avg_pm25": 6.93,
+      "_rows": 359,
+      "_source": "7c4b0478"
+     },
+     {
+      "district": "Datong",
+      "avg_pm25": 14.66,
+      "_rows": 360,
+      "_source": "ca3f1cec"
+     },
+     {
+      "district": "Shilin",
+      "avg_pm25": 9.79,
+      "_rows": 365,
+      "_source": "c9bc62de"
+     },
+     {
+      "district": "Songshan",
+      "avg_pm25": 12.23,
+      "_rows": 361,
+      "_source": "ce624b7c"
+     },
+     {
+      "district": "Wanhua",
+      "avg_pm25": 10.27,
+      "_rows": 365,
+      "_source": "5561ffe8"
+     },
+     {
+      "district": "Zhongshan",
+      "avg_pm25": 12.64,
+      "_rows": 360,
+      "_source": "22ad633e"
+     },
+     {
+      "district": "Zhongzheng",
+      "avg_pm25": 10.61,
+      "_rows": 365,
+      "_source": "646545d1"
+     }
+    ],
+    "withheld": 0,
+    "withheldBelowMinimum": 0,
+    "withheldToPreventSubtraction": 0,
+    "coverage": {
+     "matchedRows": 2535,
+     "coveredRows": 2535,
+     "share": 1
+    }
+   },
+   "attempts": [
+    {
+     "plan": {
+      "filters": [],
+      "groupBy": [
+       "district"
+      ],
+      "measures": [
+       {
+        "column": "pm25",
+        "fn": "avg"
+       }
+      ]
+     },
+     "result": {
+      "refused": false,
+      "publisher": "Taipei air stations (demo republication)",
+      "dataset": "daily-pm25-2025",
+      "version": "moenv-2025",
+      "minGroupSize": 5,
+      "groups": [
+       {
+        "district": "Beitou",
+        "avg_pm25": 6.93,
+        "_rows": 359,
+        "_source": "7c4b0478"
+       },
+       {
+        "district": "Datong",
+        "avg_pm25": 14.66,
+        "_rows": 360,
+        "_source": "ca3f1cec"
+       },
+       {
+        "district": "Shilin",
+        "avg_pm25": 9.79,
+        "_rows": 365,
+        "_source": "c9bc62de"
+       },
+       {
+        "district": "Songshan",
+        "avg_pm25": 12.23,
+        "_rows": 361,
+        "_source": "ce624b7c"
+       },
+       {
+        "district": "Wanhua",
+        "avg_pm25": 10.27,
+        "_rows": 365,
+        "_source": "5561ffe8"
+       },
+       {
+        "district": "Zhongshan",
+        "avg_pm25": 12.64,
+        "_rows": 360,
+        "_source": "22ad633e"
+       },
+       {
+        "district": "Zhongzheng",
+        "avg_pm25": 10.61,
+        "_rows": 365,
+        "_source": "646545d1"
+       }
+      ],
+      "withheld": 0,
+      "withheldBelowMinimum": 0,
+      "withheldToPreventSubtraction": 0,
+      "coverage": {
+       "matchedRows": 2535,
+       "coveredRows": 2535,
+       "share": 1
+      }
+     }
+    }
+   ]
+  },
+  "clinic": {
+   "plan": {
+    "filters": [],
+    "groupBy": [
+     "district"
+    ],
+    "measures": [
+     {
+      "column": "respiratory",
+      "fn": "sum"
+     },
+     {
+      "fn": "count"
+     }
+    ]
+   },
+   "result": {
+    "refused": false,
+    "publisher": "Northside Clinics (sample)",
+    "dataset": "outpatient-visits",
+    "version": "2026.11-synthetic",
+    "minGroupSize": 11,
+    "groups": [
+     {
+      "district": "Beitou",
+      "sum_respiratory": 466,
+      "count": 2112,
+      "_rows": 2112,
+      "_source": "13a8e00d"
+     },
+     {
+      "district": "Datong",
+      "sum_respiratory": 447,
+      "count": 1956,
+      "_rows": 1956,
+      "_source": "afcc2a7d"
+     },
+     {
+      "district": "Shilin",
+      "sum_respiratory": 467,
+      "count": 2139,
+      "_rows": 2139,
+      "_source": "7c1c12c5"
+     },
+     {
+      "district": "Songshan",
+      "sum_respiratory": 418,
+      "count": 1995,
+      "_rows": 1995,
+      "_source": "c2d92bfc"
+     },
+     {
+      "district": "Wanhua",
+      "sum_respiratory": 458,
+      "count": 2036,
+      "_rows": 2036,
+      "_source": "2f888d5d"
+     },
+     {
+      "district": "Zhongshan",
+      "sum_respiratory": 419,
+      "count": 2040,
+      "_rows": 2040,
+      "_source": "6731e439"
+     },
+     {
+      "district": "Zhongzheng",
+      "sum_respiratory": 436,
+      "count": 2022,
+      "_rows": 2022,
+      "_source": "369bd35a"
+     }
+    ],
+    "withheld": 0,
+    "withheldBelowMinimum": 0,
+    "withheldToPreventSubtraction": 0,
+    "coverage": {
+     "matchedRows": 14300,
+     "coveredRows": 14300,
+     "share": 1
+    }
+   },
+   "attempts": [
+    {
+     "plan": {
+      "filters": [],
+      "groupBy": [
+       "district"
+      ],
+      "measures": [
+       {
+        "column": "respiratory",
+        "fn": "sum"
+       },
+       {
+        "fn": "count"
+       }
+      ]
+     },
+     "result": {
+      "refused": false,
+      "publisher": "Northside Clinics (sample)",
+      "dataset": "outpatient-visits",
+      "version": "2026.11-synthetic",
+      "minGroupSize": 11,
+      "groups": [
+       {
+        "district": "Beitou",
+        "sum_respiratory": 466,
+        "count": 2112,
+        "_rows": 2112,
+        "_source": "13a8e00d"
+       },
+       {
+        "district": "Datong",
+        "sum_respiratory": 447,
+        "count": 1956,
+        "_rows": 1956,
+        "_source": "afcc2a7d"
+       },
+       {
+        "district": "Shilin",
+        "sum_respiratory": 467,
+        "count": 2139,
+        "_rows": 2139,
+        "_source": "7c1c12c5"
+       },
+       {
+        "district": "Songshan",
+        "sum_respiratory": 418,
+        "count": 1995,
+        "_rows": 1995,
+        "_source": "c2d92bfc"
+       },
+       {
+        "district": "Wanhua",
+        "sum_respiratory": 458,
+        "count": 2036,
+        "_rows": 2036,
+        "_source": "2f888d5d"
+       },
+       {
+        "district": "Zhongshan",
+        "sum_respiratory": 419,
+        "count": 2040,
+        "_rows": 2040,
+        "_source": "6731e439"
+       },
+       {
+        "district": "Zhongzheng",
+        "sum_respiratory": 436,
+        "count": 2022,
+        "_rows": 2022,
+        "_source": "369bd35a"
+       }
+      ],
+      "withheld": 0,
+      "withheldBelowMinimum": 0,
+      "withheldToPreventSubtraction": 0,
+      "coverage": {
+       "matchedRows": 14300,
+       "coveredRows": 14300,
+       "share": 1
+      }
+     }
+    }
+   ]
+  }
+ },
+ "recordedAt": "2026-11-16",
+ "note": "Live run on the local three-origin preview with Ollama qwen2.5:7b. Peer consent auto-approved by the scripted run."
+}

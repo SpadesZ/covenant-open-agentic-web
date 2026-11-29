@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "clinic_steward",
+      "front_man": "clinic_steward",
+      "aliases": [
+        "clinic_steward"
+      ],
+      "url": "clinic_steward"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

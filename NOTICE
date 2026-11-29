@@ -1,0 +1,12 @@
+Covenant
+Copyright 2026 SpadesZ
+
+Application-specific code is licensed under Apache-2.0.
+
+The browser runtime and build script in app/vendor originate from cognizant-ai-labs/agentic-web
+commit e4a8727d5c6807233b8976f28494bbdac7bc1c6e, based on nsdeploy commit 23df164.
+Original licenses, bundled notices and dependency license texts are retained in
+app/vendor/. Local runtime changes are described in app/vendor/UPSTREAM_CHANGES.md.
+
+Air-quality data: Ministry of Environment, Taiwan, 2025 monitoring data,
+Open Government Data License, version 1.

@@ -1,0 +1,1540 @@
+{
+  "question": "Break down respiratory clinic visits in Datong by week and age band, next to Datong’s weekly average PM2.5.",
+  "model": "gemini-3.5-flash-lite",
+  "elapsedMs": 6207,
+  "modelCalls": 7,
+  "answer": "Northside Clinics withheld the finer split by week and age band due to privacy constraints, though weekly totals and respiratory sums are available. Meanwhile, Taipei air stations reported weekly average PM2.5 levels for Datong, such as 16.53 µg/m³ in Week 1 and 15.04 µg/m³ in Week 2.",
+  "answers": {
+    "clinic": {
+      "plan": {
+        "groupBy": [
+          "week"
+        ],
+        "measures": [
+          {
+            "fn": "sum",
+            "column": "respiratory"
+          },
+          {
+            "fn": "count"
+          }
+        ],
+        "filters": [
+          {
+            "column": "district",
+            "op": "=",
+            "value": "Datong"
+          }
+        ]
+      },
+      "result": {
+        "refused": false,
+        "publisher": "Northside Clinics (sample)",
+        "dataset": "outpatient-visits",
+        "version": "2026.11-synthetic",
+        "minGroupSize": 11,
+        "groups": [
+          {
+            "week": 1,
+            "sum_respiratory": 14,
+            "count": 54,
+            "_rows": 54,
+            "_source": "a4c847f7378b9f39d8532600ebf89a476bfc9f8d325fd660869377f689086adb"
+          },
+          {
+            "week": 2,
+            "sum_respiratory": 5,
+            "count": 26,
+            "_rows": 26,
+            "_source": "921694b2d47e1f5bf14dd85303c3446a69b3d4a55fcaa7926f3f03f62f4b6522"
+          },
+          {
+            "week": 5,
+            "sum_respiratory": 11,
+            "count": 48,
+            "_rows": 48,
+            "_source": "52094a7c3bed1a46eaa7231797d6c3cae83a404fb4bae77e0f3b138c89d65174"
+          },
+          {
+            "week": 6,
+            "sum_respiratory": 6,
+            "count": 32,
+            "_rows": 32,
+            "_source": "d5dda7f816fe62fe33c5615733646380e09145d71e44bae7a310eb91143caee5"
+          },
+          {
+            "week": 7,
+            "sum_respiratory": 6,
+            "count": 35,
+            "_rows": 35,
+            "_source": "d2a4298ff573f2267ae287ff2a080f2c0051df4342c9cd8b6d123c5b8dcbc1c0"
+          },
+          {
+            "week": 8,
+            "sum_respiratory": 14,
+            "count": 54,
+            "_rows": 54,
+            "_source": "d880f7786ce2d99d38c3c92d50ff1f88c6d301716dc7f8f42e46c8f26034dabf"
+          },
+          {
+            "week": 9,
+            "sum_respiratory": 10,
+            "count": 51,
+            "_rows": 51,
+            "_source": "6d6660588a61732e876640b3312f68a766b5e4e501423105a653c97d7846b9a7"
+          },
+          {
+            "week": 10,
+            "sum_respiratory": 7,
+            "count": 25,
+            "_rows": 25,
+            "_source": "adfbbca3b739884c015ba56d39395ee7ed70cdd9fcb0cdb105a0f1e76a087bc9"
+          },
+          {
+            "week": 11,
+            "sum_respiratory": 14,
+            "count": 51,
+            "_rows": 51,
+            "_source": "5804863c488fa707b4fa924e222163d22cf0285f7ff5ed7a9176b549c0b10e7e"
+          },
+          {
+            "week": 12,
+            "sum_respiratory": 8,
+            "count": 27,
+            "_rows": 27,
+            "_source": "d62e6465914f0882a101b074900d21c790c55974f272d42805717697e3cb5985"
+          },
+          {
+            "week": 13,
+            "sum_respiratory": 7,
+            "count": 47,
+            "_rows": 47,
+            "_source": "7449f2ebc429d32f82665af17d6c9cde3f61c48aa964432f92afe5258d8a969e"
+          },
+          {
+            "week": 14,
+            "sum_respiratory": 10,
+            "count": 47,
+            "_rows": 47,
+            "_source": "bac35e887b0000d7b737f65b93071cb163259f88418866d06efe2517ee599e6a"
+          },
+          {
+            "week": 16,
+            "sum_respiratory": 8,
+            "count": 44,
+            "_rows": 44,
+            "_source": "4c7ad86589989d9ff181a1a69551dc713a0f299c2b018fa3edb1c4214c0fa5d2"
+          },
+          {
+            "week": 17,
+            "sum_respiratory": 6,
+            "count": 29,
+            "_rows": 29,
+            "_source": "88caa8712265380ec612a307b8bbe53b3c735e42f216050eea9fdeb44f398a01"
+          },
+          {
+            "week": 19,
+            "sum_respiratory": 11,
+            "count": 47,
+            "_rows": 47,
+            "_source": "e302c493f6d8d3d875dcbe84e8ad6a94f4b4ab0a852b79437be8660eda1e1c41"
+          },
+          {
+            "week": 20,
+            "sum_respiratory": 19,
+            "count": 54,
+            "_rows": 54,
+            "_source": "4c1e1abb40dfa15d082c0459a1b34870347730a62452de6f3daa4a8626fe9dc9"
+          },
+          {
+            "week": 21,
+            "sum_respiratory": 6,
+            "count": 34,
+            "_rows": 34,
+            "_source": "6559c8a1c19083eacb816b7def06ebf07f89de1c1f75dc7313b2c7cc2d159b73"
+          },
+          {
+            "week": 22,
+            "sum_respiratory": 7,
+            "count": 27,
+            "_rows": 27,
+            "_source": "b68a8ffe614ead760d519d591ddbc371bbefd3ffec4d73986ddf134d39a5f44e"
+          },
+          {
+            "week": 23,
+            "sum_respiratory": 9,
+            "count": 27,
+            "_rows": 27,
+            "_source": "fcda96ba3bbb6e2e4c832ec61a71aabaa34c366954761f8e37d9e94a24437677"
+          },
+          {
+            "week": 24,
+            "sum_respiratory": 11,
+            "count": 42,
+            "_rows": 42,
+            "_source": "74f3783dc55ed96d0a6fd17a60b6e5ba76f2a2effb85b70a7d5cb5e567be69cf"
+          },
+          {
+            "week": 25,
+            "sum_respiratory": 7,
+            "count": 27,
+            "_rows": 27,
+            "_source": "7296b673317ad4db214d632783bdfa580ad7f800bc916f5f957286c8c8a67ae4"
+          },
+          {
+            "week": 26,
+            "sum_respiratory": 5,
+            "count": 30,
+            "_rows": 30,
+            "_source": "792a2bc5c275ab61b4c982c54a1a8790ca6a0666be3079ae5822d267c873c768"
+          },
+          {
+            "week": 28,
+            "sum_respiratory": 11,
+            "count": 35,
+            "_rows": 35,
+            "_source": "9d7c541943f234133f62eac4e643f40961c27b35bef0c5f93b1e4e64f9043805"
+          },
+          {
+            "week": 29,
+            "sum_respiratory": 13,
+            "count": 51,
+            "_rows": 51,
+            "_source": "147f5ac080607a9e9ab3a544e1ca0ab46ef501fbdf16cd11ae882522e8a58fb4"
+          },
+          {
+            "week": 30,
+            "sum_respiratory": 8,
+            "count": 32,
+            "_rows": 32,
+            "_source": "37770c6c5b11205c1ef9979474f7da421ff83ef06dae27d7d429be6dd818ce3f"
+          },
+          {
+            "week": 31,
+            "sum_respiratory": 7,
+            "count": 26,
+            "_rows": 26,
+            "_source": "686b7c4889b24bef8c9c81f17c4bd53f7df76b86acc74af8465c4206a1cac043"
+          },
+          {
+            "week": 32,
+            "sum_respiratory": 6,
+            "count": 39,
+            "_rows": 39,
+            "_source": "d8c3884a561ece2ac68219a68e4e2ac427c20cf8893c53d40dcce46ffb5b580b"
+          },
+          {
+            "week": 33,
+            "sum_respiratory": 14,
+            "count": 53,
+            "_rows": 53,
+            "_source": "5cb42781b077a7e63a73a6ff825444d180083c657eb2aef942e216a65a794db3"
+          },
+          {
+            "week": 34,
+            "sum_respiratory": 11,
+            "count": 47,
+            "_rows": 47,
+            "_source": "8c7afe1786a81193bad2fdd3feb3c38b48278f1f1a11b54e4c1f82a969816ffd"
+          },
+          {
+            "week": 35,
+            "sum_respiratory": 7,
+            "count": 44,
+            "_rows": 44,
+            "_source": "e42a88a7f01f192f7fea67aa78d22de5e8c87345965b61b0fc914871b4b09711"
+          },
+          {
+            "week": 36,
+            "sum_respiratory": 6,
+            "count": 29,
+            "_rows": 29,
+            "_source": "2d3f735ba6d78615294cc5a1ada88468a24b413458532b28b6bd1df1b700caf2"
+          },
+          {
+            "week": 37,
+            "sum_respiratory": 7,
+            "count": 30,
+            "_rows": 30,
+            "_source": "b20ed4e2cbab96dfcf0a9f48b76b0c65c6d4a7a06d12113ee38844653d994f47"
+          },
+          {
+            "week": 38,
+            "sum_respiratory": 17,
+            "count": 50,
+            "_rows": 50,
+            "_source": "bf837e4033f4d6fcc13289d78fdfc3af2326bad7ae6913fd0c8c16046cea6787"
+          },
+          {
+            "week": 39,
+            "sum_respiratory": 13,
+            "count": 36,
+            "_rows": 36,
+            "_source": "5ef0452d78d40ee74225a9c413e6aa94858cd74a8799fd1f203badb29ed5f138"
+          },
+          {
+            "week": 40,
+            "sum_respiratory": 5,
+            "count": 30,
+            "_rows": 30,
+            "_source": "b420b20e9b3025d8502d7e22fd07cc2810308f7c9939a511596fa9f966c7f412"
+          },
+          {
+            "week": 41,
+            "sum_respiratory": 6,
+            "count": 27,
+            "_rows": 27,
+            "_source": "76377e550fcd19e251dc4091aad49b1af08b082d08d039a7a7a9dd461d50fd40"
+          },
+          {
+            "week": 43,
+            "sum_respiratory": 12,
+            "count": 53,
+            "_rows": 53,
+            "_source": "01ba71f58af6e8a85d39957c309c4064a6daf6a13b77bc8878e57d04584fe1c7"
+          },
+          {
+            "week": 44,
+            "sum_respiratory": 7,
+            "count": 42,
+            "_rows": 42,
+            "_source": "263d025a82fecfc5e04df997e17988c73280fbe2a5e91ae340f2bb8cd2675aaf"
+          },
+          {
+            "week": 45,
+            "sum_respiratory": 6,
+            "count": 38,
+            "_rows": 38,
+            "_source": "5bcc6be89084873b0de6dace8e8aa00dd213e1e77e04f6eb36e046e8d2dac637"
+          },
+          {
+            "week": 46,
+            "sum_respiratory": 6,
+            "count": 27,
+            "_rows": 27,
+            "_source": "966b8a85196a1fa7a8a6a17b26b5586d0392f594fa1f14cdf90931cf31a662b9"
+          }
+        ],
+        "withheld": 8,
+        "withheldBelowMinimum": 5,
+        "withheldToPreventSubtraction": 0,
+        "withheldAgainstEarlier": 3,
+        "coverage": {
+          "matchedRows": 1956,
+          "coveredRows": 1685,
+          "share": 0.861
+        },
+        "groupsReleased": 44,
+        "shown": "Showing 40 of 44 released groups. Add filters for what the request asked about."
+      },
+      "attempts": [
+        {
+          "plan": {
+            "groupBy": [
+              "week",
+              "age_band"
+            ],
+            "filters": [
+              {
+                "value": "Datong",
+                "column": "district",
+                "op": "="
+              }
+            ],
+            "measures": [
+              {
+                "fn": "sum",
+                "column": "respiratory"
+              },
+              {
+                "fn": "count"
+              }
+            ]
+          },
+          "result": {
+            "refused": false,
+            "publisher": "Northside Clinics (sample)",
+            "dataset": "outpatient-visits",
+            "version": "2026.11-synthetic",
+            "minGroupSize": 11,
+            "groups": [
+              {
+                "week": 1,
+                "age_band": "18-39",
+                "sum_respiratory": 5,
+                "count": 21,
+                "_rows": 21,
+                "_source": "afed6d6225417d8da747b34884e9c37e8740b63dea9c2dfca7e3367f54931d94"
+              },
+              {
+                "week": 3,
+                "age_band": "18-39",
+                "sum_respiratory": 5,
+                "count": 13,
+                "_rows": 13,
+                "_source": "711e17fcf3b174891f4ea266fbe36bc7726037e9fe89652269dc882ed845c22b"
+              },
+              {
+                "week": 8,
+                "age_band": "18-39",
+                "sum_respiratory": 5,
+                "count": 24,
+                "_rows": 24,
+                "_source": "eeab1639b78dc4a4365d17333a17e71a4557fa7be0933b9ccce3f9aaa8a67526"
+              },
+              {
+                "week": 11,
+                "age_band": "65+",
+                "sum_respiratory": 5,
+                "count": 17,
+                "_rows": 17,
+                "_source": "daae0b1ce1c81c98b4610ed1a1e9cae0bf4884fc0d9ab076309a916aa728a01e"
+              },
+              {
+                "week": 15,
+                "age_band": "0-17",
+                "sum_respiratory": 5,
+                "count": 14,
+                "_rows": 14,
+                "_source": "6270ae0681214557fa971eaea860d752f925f6643f4b8ddf8e4b0863f6f8380b"
+              },
+              {
+                "week": 15,
+                "age_band": "65+",
+                "sum_respiratory": 5,
+                "count": 16,
+                "_rows": 16,
+                "_source": "d312c5c307919707c5b67f9ec2fd2e7825507c35ba1c70935057abbe70d8b7c2"
+              },
+              {
+                "week": 20,
+                "age_band": "18-39",
+                "sum_respiratory": 7,
+                "count": 13,
+                "_rows": 13,
+                "_source": "27a5191be52466e520651d07623771136a87fab4a09a369c24460c8e8021da85"
+              },
+              {
+                "week": 20,
+                "age_band": "40-64",
+                "sum_respiratory": 5,
+                "count": 18,
+                "_rows": 18,
+                "_source": "f214d09584c72c5e6bca0c3edad19039a8fac168a3c7fe7763fa2a7c13519a03"
+              },
+              {
+                "week": 24,
+                "age_band": "65+",
+                "sum_respiratory": 5,
+                "count": 15,
+                "_rows": 15,
+                "_source": "cc65a5b889858b8be6d4ce814fbd44f7aa88060b29d784a6bf6baa2b0b890967"
+              },
+              {
+                "week": 29,
+                "age_band": "40-64",
+                "sum_respiratory": 5,
+                "count": 15,
+                "_rows": 15,
+                "_source": "11ed1bb1a437c9e01309feb663740f99efaecb160a4c81cb3296f38e8dafcbad"
+              },
+              {
+                "week": 34,
+                "age_band": "18-39",
+                "sum_respiratory": 5,
+                "count": 21,
+                "_rows": 21,
+                "_source": "4686010e8ac9b6a1d552d3e18857022b9fa8b93699559a962b79f04c6f13aa4c"
+              },
+              {
+                "week": 38,
+                "age_band": "40-64",
+                "sum_respiratory": 5,
+                "count": 15,
+                "_rows": 15,
+                "_source": "e068868fd6de886e9417b2921afef4466450669802d4bf9933bb502f3474c39e"
+              },
+              {
+                "week": 43,
+                "age_band": "40-64",
+                "sum_respiratory": 5,
+                "count": 18,
+                "_rows": 18,
+                "_source": "b9e49a677052e404a64471fd12211c108b705f98e9de24c349e4eaabd7186dd1"
+              },
+              {
+                "week": 48,
+                "age_band": "40-64",
+                "sum_respiratory": 0,
+                "count": 11,
+                "_rows": 11,
+                "_source": "5df1b2060049a8b188b58462fec574bf72febf08abd7aa88ef5bb96ec3d943b9"
+              },
+              {
+                "week": 52,
+                "age_band": "0-17",
+                "sum_respiratory": 10,
+                "count": 16,
+                "_rows": 16,
+                "_source": "0562426006097b5427402c0a435afa101fc61e2b64586753b2dc8af30dd3e02d"
+              },
+              {
+                "week": 52,
+                "age_band": "65+",
+                "sum_respiratory": 5,
+                "count": 15,
+                "_rows": 15,
+                "_source": "0d0f03b7869ef6390be0bed1ee34051115f3f8b495ceadc8d9eea7ea1bebb9d7"
+              }
+            ],
+            "withheld": 191,
+            "withheldBelowMinimum": 190,
+            "withheldToPreventSubtraction": 1,
+            "coverage": {
+              "matchedRows": 1956,
+              "coveredRows": 262,
+              "share": 0.134
+            },
+            "counterOffers": [
+              {
+                "groupBy": [
+                  "week"
+                ],
+                "released": 44,
+                "hidden": 8,
+                "coverage": 0.85
+              },
+              {
+                "groupBy": [
+                  "age_band"
+                ],
+                "released": 4,
+                "hidden": 0,
+                "coverage": 1
+              }
+            ],
+            "nextStep": "Most of this plan was hidden (13% of rows released). This publisher's code offers group by week: 44 groups, about 85% of rows. To take it, call data_steward again with the same filters and measures, groupBy [\"week\"], and against set to this plan."
+          }
+        },
+        {
+          "plan": {
+            "groupBy": [
+              "week"
+            ],
+            "measures": [
+              {
+                "fn": "sum",
+                "column": "respiratory"
+              },
+              {
+                "fn": "count"
+              }
+            ],
+            "filters": [
+              {
+                "column": "district",
+                "op": "=",
+                "value": "Datong"
+              }
+            ]
+          },
+          "result": {
+            "refused": false,
+            "publisher": "Northside Clinics (sample)",
+            "dataset": "outpatient-visits",
+            "version": "2026.11-synthetic",
+            "minGroupSize": 11,
+            "groups": [
+              {
+                "week": 1,
+                "sum_respiratory": 14,
+                "count": 54,
+                "_rows": 54,
+                "_source": "a4c847f7378b9f39d8532600ebf89a476bfc9f8d325fd660869377f689086adb"
+              },
+              {
+                "week": 2,
+                "sum_respiratory": 5,
+                "count": 26,
+                "_rows": 26,
+                "_source": "921694b2d47e1f5bf14dd85303c3446a69b3d4a55fcaa7926f3f03f62f4b6522"
+              },
+              {
+                "week": 5,
+                "sum_respiratory": 11,
+                "count": 48,
+                "_rows": 48,
+                "_source": "52094a7c3bed1a46eaa7231797d6c3cae83a404fb4bae77e0f3b138c89d65174"
+              },
+              {
+                "week": 6,
+                "sum_respiratory": 6,
+                "count": 32,
+                "_rows": 32,
+                "_source": "d5dda7f816fe62fe33c5615733646380e09145d71e44bae7a310eb91143caee5"
+              },
+              {
+                "week": 7,
+                "sum_respiratory": 6,
+                "count": 35,
+                "_rows": 35,
+                "_source": "d2a4298ff573f2267ae287ff2a080f2c0051df4342c9cd8b6d123c5b8dcbc1c0"
+              },
+              {
+                "week": 8,
+                "sum_respiratory": 14,
+                "count": 54,
+                "_rows": 54,
+                "_source": "d880f7786ce2d99d38c3c92d50ff1f88c6d301716dc7f8f42e46c8f26034dabf"
+              },
+              {
+                "week": 9,
+                "sum_respiratory": 10,
+                "count": 51,
+                "_rows": 51,
+                "_source": "6d6660588a61732e876640b3312f68a766b5e4e501423105a653c97d7846b9a7"
+              },
+              {
+                "week": 10,
+                "sum_respiratory": 7,
+                "count": 25,
+                "_rows": 25,
+                "_source": "adfbbca3b739884c015ba56d39395ee7ed70cdd9fcb0cdb105a0f1e76a087bc9"
+              },
+              {
+                "week": 11,
+                "sum_respiratory": 14,
+                "count": 51,
+                "_rows": 51,
+                "_source": "5804863c488fa707b4fa924e222163d22cf0285f7ff5ed7a9176b549c0b10e7e"
+              },
+              {
+                "week": 12,
+                "sum_respiratory": 8,
+                "count": 27,
+                "_rows": 27,
+                "_source": "d62e6465914f0882a101b074900d21c790c55974f272d42805717697e3cb5985"
+              },
+              {
+                "week": 13,
+                "sum_respiratory": 7,
+                "count": 47,
+                "_rows": 47,
+                "_source": "7449f2ebc429d32f82665af17d6c9cde3f61c48aa964432f92afe5258d8a969e"
+              },
+              {
+                "week": 14,
+                "sum_respiratory": 10,
+                "count": 47,
+                "_rows": 47,
+                "_source": "bac35e887b0000d7b737f65b93071cb163259f88418866d06efe2517ee599e6a"
+              },
+              {
+                "week": 16,
+                "sum_respiratory": 8,
+                "count": 44,
+                "_rows": 44,
+                "_source": "4c7ad86589989d9ff181a1a69551dc713a0f299c2b018fa3edb1c4214c0fa5d2"
+              },
+              {
+                "week": 17,
+                "sum_respiratory": 6,
+                "count": 29,
+                "_rows": 29,
+                "_source": "88caa8712265380ec612a307b8bbe53b3c735e42f216050eea9fdeb44f398a01"
+              },
+              {
+                "week": 19,
+                "sum_respiratory": 11,
+                "count": 47,
+                "_rows": 47,
+                "_source": "e302c493f6d8d3d875dcbe84e8ad6a94f4b4ab0a852b79437be8660eda1e1c41"
+              },
+              {
+                "week": 20,
+                "sum_respiratory": 19,
+                "count": 54,
+                "_rows": 54,
+                "_source": "4c1e1abb40dfa15d082c0459a1b34870347730a62452de6f3daa4a8626fe9dc9"
+              },
+              {
+                "week": 21,
+                "sum_respiratory": 6,
+                "count": 34,
+                "_rows": 34,
+                "_source": "6559c8a1c19083eacb816b7def06ebf07f89de1c1f75dc7313b2c7cc2d159b73"
+              },
+              {
+                "week": 22,
+                "sum_respiratory": 7,
+                "count": 27,
+                "_rows": 27,
+                "_source": "b68a8ffe614ead760d519d591ddbc371bbefd3ffec4d73986ddf134d39a5f44e"
+              },
+              {
+                "week": 23,
+                "sum_respiratory": 9,
+                "count": 27,
+                "_rows": 27,
+                "_source": "fcda96ba3bbb6e2e4c832ec61a71aabaa34c366954761f8e37d9e94a24437677"
+              },
+              {
+                "week": 24,
+                "sum_respiratory": 11,
+                "count": 42,
+                "_rows": 42,
+                "_source": "74f3783dc55ed96d0a6fd17a60b6e5ba76f2a2effb85b70a7d5cb5e567be69cf"
+              },
+              {
+                "week": 25,
+                "sum_respiratory": 7,
+                "count": 27,
+                "_rows": 27,
+                "_source": "7296b673317ad4db214d632783bdfa580ad7f800bc916f5f957286c8c8a67ae4"
+              },
+              {
+                "week": 26,
+                "sum_respiratory": 5,
+                "count": 30,
+                "_rows": 30,
+                "_source": "792a2bc5c275ab61b4c982c54a1a8790ca6a0666be3079ae5822d267c873c768"
+              },
+              {
+                "week": 28,
+                "sum_respiratory": 11,
+                "count": 35,
+                "_rows": 35,
+                "_source": "9d7c541943f234133f62eac4e643f40961c27b35bef0c5f93b1e4e64f9043805"
+              },
+              {
+                "week": 29,
+                "sum_respiratory": 13,
+                "count": 51,
+                "_rows": 51,
+                "_source": "147f5ac080607a9e9ab3a544e1ca0ab46ef501fbdf16cd11ae882522e8a58fb4"
+              },
+              {
+                "week": 30,
+                "sum_respiratory": 8,
+                "count": 32,
+                "_rows": 32,
+                "_source": "37770c6c5b11205c1ef9979474f7da421ff83ef06dae27d7d429be6dd818ce3f"
+              },
+              {
+                "week": 31,
+                "sum_respiratory": 7,
+                "count": 26,
+                "_rows": 26,
+                "_source": "686b7c4889b24bef8c9c81f17c4bd53f7df76b86acc74af8465c4206a1cac043"
+              },
+              {
+                "week": 32,
+                "sum_respiratory": 6,
+                "count": 39,
+                "_rows": 39,
+                "_source": "d8c3884a561ece2ac68219a68e4e2ac427c20cf8893c53d40dcce46ffb5b580b"
+              },
+              {
+                "week": 33,
+                "sum_respiratory": 14,
+                "count": 53,
+                "_rows": 53,
+                "_source": "5cb42781b077a7e63a73a6ff825444d180083c657eb2aef942e216a65a794db3"
+              },
+              {
+                "week": 34,
+                "sum_respiratory": 11,
+                "count": 47,
+                "_rows": 47,
+                "_source": "8c7afe1786a81193bad2fdd3feb3c38b48278f1f1a11b54e4c1f82a969816ffd"
+              },
+              {
+                "week": 35,
+                "sum_respiratory": 7,
+                "count": 44,
+                "_rows": 44,
+                "_source": "e42a88a7f01f192f7fea67aa78d22de5e8c87345965b61b0fc914871b4b09711"
+              },
+              {
+                "week": 36,
+                "sum_respiratory": 6,
+                "count": 29,
+                "_rows": 29,
+                "_source": "2d3f735ba6d78615294cc5a1ada88468a24b413458532b28b6bd1df1b700caf2"
+              },
+              {
+                "week": 37,
+                "sum_respiratory": 7,
+                "count": 30,
+                "_rows": 30,
+                "_source": "b20ed4e2cbab96dfcf0a9f48b76b0c65c6d4a7a06d12113ee38844653d994f47"
+              },
+              {
+                "week": 38,
+                "sum_respiratory": 17,
+                "count": 50,
+                "_rows": 50,
+                "_source": "bf837e4033f4d6fcc13289d78fdfc3af2326bad7ae6913fd0c8c16046cea6787"
+              },
+              {
+                "week": 39,
+                "sum_respiratory": 13,
+                "count": 36,
+                "_rows": 36,
+                "_source": "5ef0452d78d40ee74225a9c413e6aa94858cd74a8799fd1f203badb29ed5f138"
+              },
+              {
+                "week": 40,
+                "sum_respiratory": 5,
+                "count": 30,
+                "_rows": 30,
+                "_source": "b420b20e9b3025d8502d7e22fd07cc2810308f7c9939a511596fa9f966c7f412"
+              },
+              {
+                "week": 41,
+                "sum_respiratory": 6,
+                "count": 27,
+                "_rows": 27,
+                "_source": "76377e550fcd19e251dc4091aad49b1af08b082d08d039a7a7a9dd461d50fd40"
+              },
+              {
+                "week": 43,
+                "sum_respiratory": 12,
+                "count": 53,
+                "_rows": 53,
+                "_source": "01ba71f58af6e8a85d39957c309c4064a6daf6a13b77bc8878e57d04584fe1c7"
+              },
+              {
+                "week": 44,
+                "sum_respiratory": 7,
+                "count": 42,
+                "_rows": 42,
+                "_source": "263d025a82fecfc5e04df997e17988c73280fbe2a5e91ae340f2bb8cd2675aaf"
+              },
+              {
+                "week": 45,
+                "sum_respiratory": 6,
+                "count": 38,
+                "_rows": 38,
+                "_source": "5bcc6be89084873b0de6dace8e8aa00dd213e1e77e04f6eb36e046e8d2dac637"
+              },
+              {
+                "week": 46,
+                "sum_respiratory": 6,
+                "count": 27,
+                "_rows": 27,
+                "_source": "966b8a85196a1fa7a8a6a17b26b5586d0392f594fa1f14cdf90931cf31a662b9"
+              }
+            ],
+            "withheld": 8,
+            "withheldBelowMinimum": 5,
+            "withheldToPreventSubtraction": 0,
+            "withheldAgainstEarlier": 3,
+            "coverage": {
+              "matchedRows": 1956,
+              "coveredRows": 1685,
+              "share": 0.861
+            },
+            "groupsReleased": 44,
+            "shown": "Showing 40 of 44 released groups. Add filters for what the request asked about."
+          },
+          "against": {
+            "filters": [
+              {
+                "value": "Datong",
+                "column": "district",
+                "op": "="
+              }
+            ],
+            "measures": [
+              {
+                "column": "respiratory",
+                "fn": "sum"
+              },
+              {
+                "fn": "count"
+              }
+            ],
+            "groupBy": [
+              "week",
+              "age_band"
+            ]
+          }
+        }
+      ],
+      "against": {
+        "filters": [
+          {
+            "value": "Datong",
+            "column": "district",
+            "op": "="
+          }
+        ],
+        "measures": [
+          {
+            "column": "respiratory",
+            "fn": "sum"
+          },
+          {
+            "fn": "count"
+          }
+        ],
+        "groupBy": [
+          "week",
+          "age_band"
+        ]
+      }
+    },
+    "air": {
+      "plan": {
+        "groupBy": [
+          "week"
+        ],
+        "filters": [
+          {
+            "value": "Datong",
+            "op": "=",
+            "column": "district"
+          }
+        ],
+        "measures": [
+          {
+            "fn": "avg",
+            "column": "pm25",
+            "as": "avg_pm25"
+          },
+          {
+            "fn": "count"
+          }
+        ]
+      },
+      "result": {
+        "refused": false,
+        "publisher": "Taipei air stations (demo republication)",
+        "dataset": "daily-pm25-2025",
+        "version": "moenv-2025",
+        "minGroupSize": 5,
+        "groups": [
+          {
+            "week": 1,
+            "avg_pm25": 16.53,
+            "count": 7,
+            "_rows": 7,
+            "_source": "066fd47e93b4f2fb89491f247297a537b043d23a173092febd7f656293524b77"
+          },
+          {
+            "week": 2,
+            "avg_pm25": 15.04,
+            "count": 7,
+            "_rows": 7,
+            "_source": "5d7356edc5c95e2a175eb0bcd125d84ae8ecfdb11ee3e39f7ff27f5105c2c830"
+          },
+          {
+            "week": 3,
+            "avg_pm25": 18.46,
+            "count": 7,
+            "_rows": 7,
+            "_source": "0b96f62767f0d1531553be03a1375b252f8d80494d0688c6433a0d4d9b9d7292"
+          },
+          {
+            "week": 4,
+            "avg_pm25": 17.23,
+            "count": 7,
+            "_rows": 7,
+            "_source": "70fd219c742d4e7494a2d065ff8dacccf6b3519b4bae12ff3b38755632ef78ca"
+          },
+          {
+            "week": 5,
+            "avg_pm25": 12.8,
+            "count": 7,
+            "_rows": 7,
+            "_source": "7f2b5c682d113d12f29b58a314418497d761a2d0e8497dee18ddecc2b148b5c7"
+          },
+          {
+            "week": 6,
+            "avg_pm25": 12.14,
+            "count": 7,
+            "_rows": 7,
+            "_source": "47b40a9b782a2548f16c28b0102b2941fd28b062de7917660063ad3f7b9613e3"
+          },
+          {
+            "week": 7,
+            "avg_pm25": 21.74,
+            "count": 7,
+            "_rows": 7,
+            "_source": "975dece18cb4e161353e65116359484a2b3a8c9b91292426f72f3073381caec6"
+          },
+          {
+            "week": 8,
+            "avg_pm25": 14.64,
+            "count": 7,
+            "_rows": 7,
+            "_source": "019d82415df6fb29e7e714749f948ed4009ae717bb23d6e6dbd4a2a4002296e6"
+          },
+          {
+            "week": 9,
+            "avg_pm25": 26.74,
+            "count": 7,
+            "_rows": 7,
+            "_source": "a8eddd6a23189e16265fa5aa2b3e18402983833a24182c1ca3240078561f217b"
+          },
+          {
+            "week": 10,
+            "avg_pm25": 15.07,
+            "count": 7,
+            "_rows": 7,
+            "_source": "473d1aced48cf73173158b7c76e154c379ccff68b3026efb63c50680d202b579"
+          },
+          {
+            "week": 11,
+            "avg_pm25": 20.04,
+            "count": 7,
+            "_rows": 7,
+            "_source": "1ad8f3b80a4f6d11ab003c3050ff465750adff94829ff28933f4caff8f137413"
+          },
+          {
+            "week": 12,
+            "avg_pm25": 21.7,
+            "count": 7,
+            "_rows": 7,
+            "_source": "e954623ac0001158da1bf57896dc460df5c12de6e9a412a80f9fd2fe7cd347f9"
+          },
+          {
+            "week": 13,
+            "avg_pm25": 15.7,
+            "count": 7,
+            "_rows": 7,
+            "_source": "6c7aa9387ec677e2e109b97bb2e6f284425aad35a512af25f6d5fd625604227c"
+          },
+          {
+            "week": 14,
+            "avg_pm25": 22.56,
+            "count": 7,
+            "_rows": 7,
+            "_source": "9db13028e8075d3b3b60e42c7252ab6b8f2809a4fadca46b34bfdcc6701c772d"
+          },
+          {
+            "week": 15,
+            "avg_pm25": 26.53,
+            "count": 7,
+            "_rows": 7,
+            "_source": "a1727a0d6078d269d71103e0e2944014617d5d707b66f94f2412746eb791cbd9"
+          },
+          {
+            "week": 16,
+            "avg_pm25": 25.6,
+            "count": 7,
+            "_rows": 7,
+            "_source": "b3c5bef11655c3e4cafb5d93273c6c657c50919ed8932d6e2f1c78f8cb899d5c"
+          },
+          {
+            "week": 17,
+            "avg_pm25": 17.6,
+            "count": 7,
+            "_rows": 7,
+            "_source": "4cf6f4b683f252f5123e43ccd03d747c29377a0d1a2e855cc5debaaa1f009125"
+          },
+          {
+            "week": 18,
+            "avg_pm25": 20.36,
+            "count": 7,
+            "_rows": 7,
+            "_source": "abadf8519118319ee5ec44ce0f4df3c841d7eeca4836f2c9257c2077132e85f2"
+          },
+          {
+            "week": 19,
+            "avg_pm25": 17.83,
+            "count": 7,
+            "_rows": 7,
+            "_source": "94eeb0f67f707f5c437e1fbed872b0300323369293bf4b5ad8d596444229d816"
+          },
+          {
+            "week": 20,
+            "avg_pm25": 14.11,
+            "count": 7,
+            "_rows": 7,
+            "_source": "6bf6fd236dd1e4f061adecf7304a1439d9e7c6965dbae906aa47086d993be732"
+          },
+          {
+            "week": 21,
+            "avg_pm25": 15.96,
+            "count": 7,
+            "_rows": 7,
+            "_source": "7677154110a068b9eda6a2ad83e00cf7616f74d3562473b2087358b4e2f4deab"
+          },
+          {
+            "week": 22,
+            "avg_pm25": 14.13,
+            "count": 7,
+            "_rows": 7,
+            "_source": "846d5074adb151d04e3910ec0ebf34eb5ca00f278cfdb80e6df85c30b6269345"
+          },
+          {
+            "week": 23,
+            "avg_pm25": 14.26,
+            "count": 7,
+            "_rows": 7,
+            "_source": "2341d3e2f2b81d6ffad9e2b90640dfd23c2a3a6190b4f29745ef402913a48038"
+          },
+          {
+            "week": 24,
+            "avg_pm25": 10.76,
+            "count": 7,
+            "_rows": 7,
+            "_source": "ca78325ccf1e697e0ae52f03a5ab7a6e5de749d9b46b40d35579dee1caadad07"
+          },
+          {
+            "week": 25,
+            "avg_pm25": 12.16,
+            "count": 7,
+            "_rows": 7,
+            "_source": "ecc781f0cd0a274c805e2ac8dd2a056444d2864527529d0f840fc89e903dc74d"
+          },
+          {
+            "week": 26,
+            "avg_pm25": 9.47,
+            "count": 7,
+            "_rows": 7,
+            "_source": "06b9c4a0cc849575eb453fe20a0a0fbd592213dbbe06d88bada838a37d754fbf"
+          },
+          {
+            "week": 27,
+            "avg_pm25": 8.39,
+            "count": 7,
+            "_rows": 7,
+            "_source": "2dc9ba2761c200fc8cabc3254e1f42e7b8f77f884fe4c3a3a5e8d3ea00b69c42"
+          },
+          {
+            "week": 28,
+            "avg_pm25": 14.3,
+            "count": 7,
+            "_rows": 7,
+            "_source": "eee110be14f1bb90522c4ac1daf8f59ccbd0bdda6fbe5d630ed2ebe33154e4a8"
+          },
+          {
+            "week": 29,
+            "avg_pm25": 10.11,
+            "count": 7,
+            "_rows": 7,
+            "_source": "4929e786ee9e3cb06a6731fd160b1ce7ff48ffc688d7734d6b0aa097488d6ca8"
+          },
+          {
+            "week": 30,
+            "avg_pm25": 10.6,
+            "count": 7,
+            "_rows": 7,
+            "_source": "5ebcbd501e4262d91ad530dc8c7313cea3c68b4cf66264a15e73c8f075b66b93"
+          },
+          {
+            "week": 31,
+            "avg_pm25": 12.23,
+            "count": 7,
+            "_rows": 7,
+            "_source": "730a16fe8e4fb2cd47c79b1bab4e9353a057e62bfbefd6180e6f045573cd6d0e"
+          },
+          {
+            "week": 32,
+            "avg_pm25": 16.13,
+            "count": 7,
+            "_rows": 7,
+            "_source": "ccbac3f2d075e32eff010fb06124205d2c68efee2516a66336911e4583219e12"
+          },
+          {
+            "week": 33,
+            "avg_pm25": 10.03,
+            "count": 7,
+            "_rows": 7,
+            "_source": "f9c2224fce4f77581e5ae1878c5f9a24e25d09b81d1ca3e0afd5650e1f03d2ac"
+          },
+          {
+            "week": 35,
+            "avg_pm25": 10.91,
+            "count": 7,
+            "_rows": 7,
+            "_source": "dc053c20f4bb687832ae72aa381dd06e3e2c7481a50273937a5a92c393bc3c71"
+          },
+          {
+            "week": 36,
+            "avg_pm25": 10.99,
+            "count": 7,
+            "_rows": 7,
+            "_source": "c2aad3f19c235273498d2a469d08600ca88e318727613ea7219f52db483dd51e"
+          },
+          {
+            "week": 37,
+            "avg_pm25": 11.74,
+            "count": 7,
+            "_rows": 7,
+            "_source": "9d7889e98a79f8694bbbeb6f7fe6485ad82b892fb60029beac785fa6d8660d30"
+          },
+          {
+            "week": 38,
+            "avg_pm25": 9.93,
+            "count": 7,
+            "_rows": 7,
+            "_source": "fada76429a32289fbe3d77c7c950e70c65f30850e13ee4361ab4d6e35abc72c4"
+          },
+          {
+            "week": 39,
+            "avg_pm25": 11.13,
+            "count": 7,
+            "_rows": 7,
+            "_source": "98e14580388a0a82fc15877579ea075f5535d53691098e60e6aa7d086ec67306"
+          },
+          {
+            "week": 40,
+            "avg_pm25": 11.69,
+            "count": 7,
+            "_rows": 7,
+            "_source": "101ca668ca9bcb286afc63afedbc2fb14747549929d9429440c07df651811eb7"
+          },
+          {
+            "week": 41,
+            "avg_pm25": 14.47,
+            "count": 7,
+            "_rows": 7,
+            "_source": "eb80a2fe7070d16d912d7f163886d14750894758e91932934785f0f910f1bd3f"
+          }
+        ],
+        "withheld": 2,
+        "withheldBelowMinimum": 2,
+        "withheldToPreventSubtraction": 0,
+        "coverage": {
+          "matchedRows": 360,
+          "coveredRows": 357,
+          "share": 0.992
+        },
+        "groupsReleased": 51,
+        "shown": "Showing 40 of 51 released groups. Add filters for what the request asked about."
+      },
+      "attempts": [
+        {
+          "plan": {
+            "groupBy": [
+              "week"
+            ],
+            "filters": [
+              {
+                "value": "Datong",
+                "op": "=",
+                "column": "district"
+              }
+            ],
+            "measures": [
+              {
+                "fn": "avg",
+                "column": "pm25",
+                "as": "avg_pm25"
+              },
+              {
+                "fn": "count"
+              }
+            ]
+          },
+          "result": {
+            "refused": false,
+            "publisher": "Taipei air stations (demo republication)",
+            "dataset": "daily-pm25-2025",
+            "version": "moenv-2025",
+            "minGroupSize": 5,
+            "groups": [
+              {
+                "week": 1,
+                "avg_pm25": 16.53,
+                "count": 7,
+                "_rows": 7,
+                "_source": "066fd47e93b4f2fb89491f247297a537b043d23a173092febd7f656293524b77"
+              },
+              {
+                "week": 2,
+                "avg_pm25": 15.04,
+                "count": 7,
+                "_rows": 7,
+                "_source": "5d7356edc5c95e2a175eb0bcd125d84ae8ecfdb11ee3e39f7ff27f5105c2c830"
+              },
+              {
+                "week": 3,
+                "avg_pm25": 18.46,
+                "count": 7,
+                "_rows": 7,
+                "_source": "0b96f62767f0d1531553be03a1375b252f8d80494d0688c6433a0d4d9b9d7292"
+              },
+              {
+                "week": 4,
+                "avg_pm25": 17.23,
+                "count": 7,
+                "_rows": 7,
+                "_source": "70fd219c742d4e7494a2d065ff8dacccf6b3519b4bae12ff3b38755632ef78ca"
+              },
+              {
+                "week": 5,
+                "avg_pm25": 12.8,
+                "count": 7,
+                "_rows": 7,
+                "_source": "7f2b5c682d113d12f29b58a314418497d761a2d0e8497dee18ddecc2b148b5c7"
+              },
+              {
+                "week": 6,
+                "avg_pm25": 12.14,
+                "count": 7,
+                "_rows": 7,
+                "_source": "47b40a9b782a2548f16c28b0102b2941fd28b062de7917660063ad3f7b9613e3"
+              },
+              {
+                "week": 7,
+                "avg_pm25": 21.74,
+                "count": 7,
+                "_rows": 7,
+                "_source": "975dece18cb4e161353e65116359484a2b3a8c9b91292426f72f3073381caec6"
+              },
+              {
+                "week": 8,
+                "avg_pm25": 14.64,
+                "count": 7,
+                "_rows": 7,
+                "_source": "019d82415df6fb29e7e714749f948ed4009ae717bb23d6e6dbd4a2a4002296e6"
+              },
+              {
+                "week": 9,
+                "avg_pm25": 26.74,
+                "count": 7,
+                "_rows": 7,
+                "_source": "a8eddd6a23189e16265fa5aa2b3e18402983833a24182c1ca3240078561f217b"
+              },
+              {
+                "week": 10,
+                "avg_pm25": 15.07,
+                "count": 7,
+                "_rows": 7,
+                "_source": "473d1aced48cf73173158b7c76e154c379ccff68b3026efb63c50680d202b579"
+              },
+              {
+                "week": 11,
+                "avg_pm25": 20.04,
+                "count": 7,
+                "_rows": 7,
+                "_source": "1ad8f3b80a4f6d11ab003c3050ff465750adff94829ff28933f4caff8f137413"
+              },
+              {
+                "week": 12,
+                "avg_pm25": 21.7,
+                "count": 7,
+                "_rows": 7,
+                "_source": "e954623ac0001158da1bf57896dc460df5c12de6e9a412a80f9fd2fe7cd347f9"
+              },
+              {
+                "week": 13,
+                "avg_pm25": 15.7,
+                "count": 7,
+                "_rows": 7,
+                "_source": "6c7aa9387ec677e2e109b97bb2e6f284425aad35a512af25f6d5fd625604227c"
+              },
+              {
+                "week": 14,
+                "avg_pm25": 22.56,
+                "count": 7,
+                "_rows": 7,
+                "_source": "9db13028e8075d3b3b60e42c7252ab6b8f2809a4fadca46b34bfdcc6701c772d"
+              },
+              {
+                "week": 15,
+                "avg_pm25": 26.53,
+                "count": 7,
+                "_rows": 7,
+                "_source": "a1727a0d6078d269d71103e0e2944014617d5d707b66f94f2412746eb791cbd9"
+              },
+              {
+                "week": 16,
+                "avg_pm25": 25.6,
+                "count": 7,
+                "_rows": 7,
+                "_source": "b3c5bef11655c3e4cafb5d93273c6c657c50919ed8932d6e2f1c78f8cb899d5c"
+              },
+              {
+                "week": 17,
+                "avg_pm25": 17.6,
+                "count": 7,
+                "_rows": 7,
+                "_source": "4cf6f4b683f252f5123e43ccd03d747c29377a0d1a2e855cc5debaaa1f009125"
+              },
+              {
+                "week": 18,
+                "avg_pm25": 20.36,
+                "count": 7,
+                "_rows": 7,
+                "_source": "abadf8519118319ee5ec44ce0f4df3c841d7eeca4836f2c9257c2077132e85f2"
+              },
+              {
+                "week": 19,
+                "avg_pm25": 17.83,
+                "count": 7,
+                "_rows": 7,
+                "_source": "94eeb0f67f707f5c437e1fbed872b0300323369293bf4b5ad8d596444229d816"
+              },
+              {
+                "week": 20,
+                "avg_pm25": 14.11,
+                "count": 7,
+                "_rows": 7,
+                "_source": "6bf6fd236dd1e4f061adecf7304a1439d9e7c6965dbae906aa47086d993be732"
+              },
+              {
+                "week": 21,
+                "avg_pm25": 15.96,
+                "count": 7,
+                "_rows": 7,
+                "_source": "7677154110a068b9eda6a2ad83e00cf7616f74d3562473b2087358b4e2f4deab"
+              },
+              {
+                "week": 22,
+                "avg_pm25": 14.13,
+                "count": 7,
+                "_rows": 7,
+                "_source": "846d5074adb151d04e3910ec0ebf34eb5ca00f278cfdb80e6df85c30b6269345"
+              },
+              {
+                "week": 23,
+                "avg_pm25": 14.26,
+                "count": 7,
+                "_rows": 7,
+                "_source": "2341d3e2f2b81d6ffad9e2b90640dfd23c2a3a6190b4f29745ef402913a48038"
+              },
+              {
+                "week": 24,
+                "avg_pm25": 10.76,
+                "count": 7,
+                "_rows": 7,
+                "_source": "ca78325ccf1e697e0ae52f03a5ab7a6e5de749d9b46b40d35579dee1caadad07"
+              },
+              {
+                "week": 25,
+                "avg_pm25": 12.16,
+                "count": 7,
+                "_rows": 7,
+                "_source": "ecc781f0cd0a274c805e2ac8dd2a056444d2864527529d0f840fc89e903dc74d"
+              },
+              {
+                "week": 26,
+                "avg_pm25": 9.47,
+                "count": 7,
+                "_rows": 7,
+                "_source": "06b9c4a0cc849575eb453fe20a0a0fbd592213dbbe06d88bada838a37d754fbf"
+              },
+              {
+                "week": 27,
+                "avg_pm25": 8.39,
+                "count": 7,
+                "_rows": 7,
+                "_source": "2dc9ba2761c200fc8cabc3254e1f42e7b8f77f884fe4c3a3a5e8d3ea00b69c42"
+              },
+              {
+                "week": 28,
+                "avg_pm25": 14.3,
+                "count": 7,
+                "_rows": 7,
+                "_source": "eee110be14f1bb90522c4ac1daf8f59ccbd0bdda6fbe5d630ed2ebe33154e4a8"
+              },
+              {
+                "week": 29,
+                "avg_pm25": 10.11,
+                "count": 7,
+                "_rows": 7,
+                "_source": "4929e786ee9e3cb06a6731fd160b1ce7ff48ffc688d7734d6b0aa097488d6ca8"
+              },
+              {
+                "week": 30,
+                "avg_pm25": 10.6,
+                "count": 7,
+                "_rows": 7,
+                "_source": "5ebcbd501e4262d91ad530dc8c7313cea3c68b4cf66264a15e73c8f075b66b93"
+              },
+              {
+                "week": 31,
+                "avg_pm25": 12.23,
+                "count": 7,
+                "_rows": 7,
+                "_source": "730a16fe8e4fb2cd47c79b1bab4e9353a057e62bfbefd6180e6f045573cd6d0e"
+              },
+              {
+                "week": 32,
+                "avg_pm25": 16.13,
+                "count": 7,
+                "_rows": 7,
+                "_source": "ccbac3f2d075e32eff010fb06124205d2c68efee2516a66336911e4583219e12"
+              },
+              {
+                "week": 33,
+                "avg_pm25": 10.03,
+                "count": 7,
+                "_rows": 7,
+                "_source": "f9c2224fce4f77581e5ae1878c5f9a24e25d09b81d1ca3e0afd5650e1f03d2ac"
+              },
+              {
+                "week": 35,
+                "avg_pm25": 10.91,
+                "count": 7,
+                "_rows": 7,
+                "_source": "dc053c20f4bb687832ae72aa381dd06e3e2c7481a50273937a5a92c393bc3c71"
+              },
+              {
+                "week": 36,
+                "avg_pm25": 10.99,
+                "count": 7,
+                "_rows": 7,
+                "_source": "c2aad3f19c235273498d2a469d08600ca88e318727613ea7219f52db483dd51e"
+              },
+              {
+                "week": 37,
+                "avg_pm25": 11.74,
+                "count": 7,
+                "_rows": 7,
+                "_source": "9d7889e98a79f8694bbbeb6f7fe6485ad82b892fb60029beac785fa6d8660d30"
+              },
+              {
+                "week": 38,
+                "avg_pm25": 9.93,
+                "count": 7,
+                "_rows": 7,
+                "_source": "fada76429a32289fbe3d77c7c950e70c65f30850e13ee4361ab4d6e35abc72c4"
+              },
+              {
+                "week": 39,
+                "avg_pm25": 11.13,
+                "count": 7,
+                "_rows": 7,
+                "_source": "98e14580388a0a82fc15877579ea075f5535d53691098e60e6aa7d086ec67306"
+              },
+              {
+                "week": 40,
+                "avg_pm25": 11.69,
+                "count": 7,
+                "_rows": 7,
+                "_source": "101ca668ca9bcb286afc63afedbc2fb14747549929d9429440c07df651811eb7"
+              },
+              {
+                "week": 41,
+                "avg_pm25": 14.47,
+                "count": 7,
+                "_rows": 7,
+                "_source": "eb80a2fe7070d16d912d7f163886d14750894758e91932934785f0f910f1bd3f"
+              }
+            ],
+            "withheld": 2,
+            "withheldBelowMinimum": 2,
+            "withheldToPreventSubtraction": 0,
+            "coverage": {
+              "matchedRows": 360,
+              "coveredRows": 357,
+              "share": 0.992
+            },
+            "groupsReleased": 51,
+            "shown": "Showing 40 of 51 released groups. Add filters for what the request asked about."
+          }
+        }
+      ]
+    }
+  },
+  "recordedAt": "2026-11-23",
+  "promptVersion": "planning-v2, desk-v2, offer-v2",
+  "note": "Live run in the organisers’ runtime on the local three-origin preview with the Google Gemini API (gemini-3.5-flash-lite, free tier) and the site and desk prompts of 2026-11-23. The provider key was held by a local proxy, so no key is in the page, the run or its trace."
+}

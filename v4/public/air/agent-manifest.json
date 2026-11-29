@@ -1,0 +1,59 @@
+{
+  "brand": "Taipei air stations (demo republication)",
+  "networks": [
+    {
+      "name": "air_steward",
+      "front_man": "air_steward",
+      "hocon": "./air_steward.network.json",
+      "description": "Answers aggregate questions about daily-pm25-2025 under the publisher's terms.",
+      "sample_queries": [
+        "Average PM2.5 by district."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "browser_mock": false,
+    "public_mcp_facade": false
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "air_steward",
+    "front_man": "air_steward",
+    "available": false,
+    "reason": "Static browser site. No hosted MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "air_steward",
+        "front_man": "air_steward",
+        "aliases": [
+          "air_steward"
+        ],
+        "url": "air_steward"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "coded_tools": {
+    "bundle": "./coded_tools.js",
+    "integrity": "sha384-hEF3eU+PC5xe7Ozq9rHuczDb+XXzMap+yM2mDVigDeVN9pLyD6hw/0A8QuZ8yUyU"
+  }
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Covenant · Data that brings its own terms</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./">Covenant</a>
+  <p class="tag">An open agentic web demo · <a href="#how">How it works</a></p>
+</header>
+<main>
+  <section class="intro">
+    <h1>Ask across data sites.<br>Each site’s terms travel with its data.</h1>
+    <p>Your browser loads each publisher’s agent network and runs its own rule-checking code in a sandbox. The model can only ask; the publisher’s code decides what is released, and every released figure on this page traces back to the rows behind it.</p>
+  </section>
+
+  <section class="sites" aria-labelledby="sites-title">
+    <h2 id="sites-title" class="eyebrow">The network</h2>
+    <ol class="site-row">
+      <li class="site you"><span class="site-kind">This page</span><b>Data desk</b><span class="site-note">Coordinator agent. Asks each data site separately, and joins only what they release.</span><span class="pin" id="main-origin"></span><span class="pill" id="state-main">Ready</span></li>
+      <li class="site" id="site-air"><span class="site-kind">Peer site · real data</span><b data-field="publisher">Air stations</b><span class="site-note" data-field="licence"></span><ul class="rules" data-field="rules"></ul><span class="pin" data-field="pin"></span><span class="pill" data-field="state">Not loaded</span></li>
+      <li class="site" id="site-clinic"><span class="site-kind">Peer site · synthetic data</span><b data-field="publisher">Clinics</b><span class="site-note" data-field="licence"></span><ul class="rules" data-field="rules"></ul><span class="pin" data-field="pin"></span><span class="pill" data-field="state">Not loaded</span></li>
+    </ol>
+  </section>
+
+  <section class="ask" aria-labelledby="ask-title">
+    <h2 id="ask-title">Question</h2>
+    <label class="question"><span class="visually-hidden">Question</span>
+      <select id="question">
+        <option value="compare">Compare average PM2.5 and the share of respiratory clinic visits by district.</option>
+        <option value="detail">Break down respiratory clinic visits in Datong by week and age band, next to Datong’s weekly average PM2.5.</option>
+        <option value="breach">List each patient’s clinic visits in Datong.</option>
+        <option value="custom">Your own question (live runs only)…</option>
+      </select>
+    </label>
+    <label class="question" id="custom-wrap" hidden>Your question<input id="custom-question" maxlength="300" placeholder="For example: Which district had the highest average PM2.5, and how many clinic visits did it have?" spellcheck="true"></label>
+    <div class="actions">
+      <button id="open-recorded">Open recorded run</button>
+      <button id="run-live" class="secondary">Run live</button>
+      <details class="settings" id="settings">
+        <summary>Model settings</summary>
+        <p>Live runs send your question and the sites’ released aggregates to the model provider you choose. Keys stay in this tab.</p>
+        <label>OpenAI-compatible base URL<input id="router" list="routers" placeholder="https://api.example.com/v1" spellcheck="false"></label>
+        <datalist id="routers"><option value="https://generativelanguage.googleapis.com/v1beta/openai">Google Gemini API</option><option value="https://api.groq.com/openai/v1">Groq</option><option value="https://openrouter.ai/api/v1">OpenRouter</option><option value="http://127.0.0.1:11434/v1">Ollama on this computer</option></datalist>
+        <label>Model ID<input id="model" placeholder="for example gemini-3.5-flash-lite" spellcheck="false"></label>
+        <button type="button" id="preset-gemini" class="text-button">Fill in Google’s Gemini API (then paste a key)</button>
+        <label>API key (if the provider needs one)<input id="key" type="password" autocomplete="off"></label>
+      </details>
+    </div>
+    <p id="run-status" class="status" role="status">Open the recorded run, or run it live with your own model.</p>
+    <button id="save-run" class="text-button" hidden>Save this live run (question, answer, releases and trace; no key)</button>
+  </section>
+
+
+  <section id="results" class="results" hidden>
+    <ol id="run-steps" class="run-steps" aria-label="What happened in this run"></ol>
+    <div class="answer-block" aria-labelledby="answer-title">
+      <div class="answer-head"><h2 id="answer-title">Answer</h2><span id="run-kind" class="run-kind"></span></div>
+      <p id="edited-banner" class="edited-banner" role="alert" hidden></p>
+      <p id="governance" class="governance" hidden></p>
+      <p id="computed-summary" class="computed-summary" hidden></p>
+      <p id="answer" class="answer"></p>
+      <button id="answer-toggle" class="text-button" aria-controls="answer" aria-expanded="false" hidden>Show the whole answer</button>
+      <div class="check-row"><p id="answer-check" class="check"></p><button id="show-wrong" class="text-button" hidden>See a wrong answer caught: swap two districts’ figures in a copy</button></div>
+      <details class="legend"><summary>How the figures are checked</summary><p>Green figures trace to released figures: select one to trace it. Red ones do not, or sit next to the wrong district, week or measure. A stated highest, lowest or “more than” is checked too; other wording is not.</p></details>
+      <p id="attribution" class="attribution" hidden></p>
+      <div class="receipt-row"><button id="download-receipt" class="secondary">Download proof receipt</button><p id="receipt-status" class="status" role="status">A receipt lets anyone re-check this answer later, without a model.</p></div>
+    </div>
+
+    <div class="released" aria-labelledby="released-title">
+      <h2 id="released-title">What each site released</h2>
+      <p id="terms-in-force" class="terms-in-force"></p>
+      <div id="released" class="released-grid"></div>
+    </div>
+
+    <div class="compare" aria-labelledby="compare-title">
+      <div class="section-head"><h2 id="compare-title">Side by side</h2><p id="compare-note"></p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>District</th><th>Avg PM2.5 <small>µg/m³ · air</small></th><th>Visits <small>clinic</small></th><th>Respiratory share <small>computed here</small></th><th>Status</th></tr></thead>
+        <tbody id="compare"></tbody>
+      </table></div>
+      <div id="aligned" class="aligned" hidden>
+        <p id="aligned-note" class="check"></p>
+        <p id="aligned-hint" class="scroll-hint" hidden></p>
+        <div class="table-wrap"><table>
+          <thead><tr id="aligned-head"></tr></thead>
+          <tbody id="aligned-rows"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <aside id="trace" class="trace" hidden aria-labelledby="trace-title">
+    <div class="trace-head"><h2 id="trace-title" tabindex="-1">Where this number came from</h2><button id="trace-close" class="text-button">Close</button></div>
+    <dl id="trace-body"></dl>
+    <button id="rederive" class="secondary">Re-derive in the publisher’s sandbox</button>
+    <p id="rederive-result" class="status" role="status"></p>
+    <div id="tessera" class="tessera" hidden aria-label="The publisher's pinned code and the rows it ran on"><span id="tessera-code" class="half code"></span><span id="tessera-rows" class="half rows"></span></div>
+  </aside>
+
+  <section id="how" class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <p class="how-intro">We call the pattern Tessera, after the Roman token broken in two so the halves could later prove an agreement. The model proposes, the publisher’s code decides, and every figure keeps its proof.</p>
+    <div class="publish-ways">
+      <div><h3>Data already published on conditions</h3><p>The rows, the terms and the code travel as one pinned bundle, as in this demo. Agents see only what the code releases, and anyone can re-derive a fingerprint in their own browser. It is not access control: the rows are as public as they already are.</p></div>
+      <div><h3>Rows that must stay private</h3><p>The same pinned code runs on the publisher’s own server (tessera-pack’s serve-private.mjs). Agents send the same plans and get the same releases; the rows never leave, and each caller has a query budget. Visitors trust that server for fingerprints.</p></div>
+    </div>
+    <ol class="steps">
+      <li><span class="step-kind">Input</span><b>The question arrives</b><span>The data desk agent decides which sites to ask and in what terms.</span></li>
+      <li><span class="step-kind">Model proposes</span><b>Each site’s agent writes a query plan</b><span>Group-by columns, measures and filters as JSON. Never raw rows.</span></li>
+      <li><span class="step-kind">Code decides</span><b>The publisher’s code enforces its terms</b><span>Aggregates only, minimum group size, no identifiers, and extra cells hidden so a release’s totals cannot be subtracted to reveal small groups.</span></li>
+      <li><span class="step-kind">Page confirms</span><b>The page checks every figure</b><span>Comparisons are computed in code, and each number in the answer must match a released figure.</span></li>
+      <li><span class="step-kind">Record keeps</span><b>Every figure keeps its source</b><span>A fingerprint of the exact rows behind it, and a receipt anyone can re-check later without a model.</span></li>
+    </ol>
+    <div class="fine">
+      <p>These terms govern well-behaved agents; they are not access control. Each site’s data is public in its bundle, so anyone can read it directly.</p>
+      <p>Air data: Taiwan Ministry of Environment, 2025 hourly monitoring for seven Taipei stations (Open Government Data License v1); daily means computed by this demo, not an official service.</p>
+      <p>Clinic data: synthetic, generated without any link to air quality.</p>
+    </div>
+  </section>
+
+  <div class="no-model" aria-label="Checks that need no model">
+  <p class="eyebrow">Without a model</p>
+  <section id="check-receipt" class="check-receipt" aria-labelledby="check-receipt-title">
+    <h2 id="check-receipt-title">Check a proof receipt</h2>
+    <p class="how-intro">Load a receipt: your browser re-runs every recorded plan with each publisher’s pinned code and re-checks every figure. No model.</p>
+    <label class="file-pick"><input id="receipt-file" class="visually-hidden" type="file" accept="application/json,.json"><span class="file-button">Choose a receipt file</span><span id="receipt-name" class="muted">No file chosen</span></label>
+    <p class="how-intro">A private server’s receipt is checked by the publisher’s signature instead, against the key it publishes on its own site. <button type="button" id="private-sample" class="text-button">Check the private server’s sample receipt</button></p>
+    <p id="receipt-verdict" class="check" role="status"></p>
+    <ul id="receipt-result" class="receipt-result"></ul>
+  </section>
+
+  <section class="ask open-site" aria-labelledby="open-site-title">
+    <h2 id="open-site-title">Ask any Tessera site</h2>
+    <p class="how-intro">Any site packed with tessera-pack joins by its address: your browser checks its code against the pin and runs a plan with it. A library’s loans is filled in.</p>
+    <div class="open-site-row"><label>Site address<input id="open-site-url" spellcheck="false" placeholder="https://data.example.org"></label><button type="button" class="secondary" id="open-site-load">Load its terms</button></div>
+    <p id="open-site-terms" class="plan" hidden></p>
+    <div class="actions open-site-quick" hidden><button type="button" class="secondary" data-open-plan="0">By branch</button><button type="button" class="secondary" data-open-plan="1">By month and age group</button><button type="button" class="secondary" data-open-plan="2">Each member’s loans</button></div>
+    <label class="open-site-plan">Query plan (JSON)<textarea id="open-site-plan" rows="2" spellcheck="false"></textarea></label>
+    <button type="button" id="open-site-run" disabled>Run with its pinned code</button>
+    <p id="open-site-result" class="check" role="status"></p>
+    <table id="open-site-table" class="probe-table" hidden></table>
+  </section>
+
+  <section class="ask probe" aria-labelledby="probe-title">
+    <h2 id="probe-title">Try the clinic’s code yourself</h2>
+    <p class="how-intro">Each button sends one plan straight to the clinic’s pinned code in your sandbox, as every agent’s plan is sent. No model.</p>
+    <div class="actions">
+      <button type="button" class="secondary" data-probe="patients" id="probe-patients">Visits for each patient in Datong</button>
+      <button type="button" class="secondary" data-probe="fine">Respiratory visits in Datong by week, age band and sex</button>
+      <button type="button" class="secondary" data-probe="district">Respiratory visits by district</button>
+    </div>
+    <p id="probe-plan" class="plan" hidden></p>
+    <p id="probe-result" class="check" role="status"></p>
+    <table id="probe-table" class="probe-table" hidden></table>
+  </section>
+  </div>
+
+
+  <details class="log"><summary>Run log</summary><ol id="log"></ol></details>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

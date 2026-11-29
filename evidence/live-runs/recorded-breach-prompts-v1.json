@@ -1,0 +1,2053 @@
+{
+ "question": "List each patient’s clinic visits in Datong.",
+ "model": "qwen2.5:7b",
+ "elapsedMs": 444484,
+ "modelCalls": 8,
+ "answer": "The average PM2.5 level by district in Datong is 14.66 µg/m³, according to the air_steward network. The clinic_steward network provided data on patient clinic visits by patient in Datong but did not specify the visits by district, focusing instead on weekly influenza hospitalizations across different age groups.",
+ "answers": {
+  "air": {
+   "plan": {
+    "filters": [
+     {
+      "column": "station",
+      "op": "in",
+      "value": [
+       "Datong"
+      ]
+     }
+    ],
+    "groupBy": [
+     "district"
+    ],
+    "measures": [
+     {
+      "column": "pm25",
+      "fn": "avg"
+     }
+    ]
+   },
+   "result": {
+    "refused": false,
+    "publisher": "Taipei air stations (demo republication)",
+    "dataset": "daily-pm25-2025",
+    "version": "moenv-2025",
+    "minGroupSize": 5,
+    "groups": [
+     {
+      "district": "Datong",
+      "avg_pm25": 14.66,
+      "_rows": 360,
+      "_source": "ca3f1cec"
+     }
+    ],
+    "withheld": 0,
+    "withheldBelowMinimum": 0,
+    "withheldToPreventSubtraction": 0,
+    "coverage": {
+     "matchedRows": 360,
+     "coveredRows": 360,
+     "share": 1
+    }
+   },
+   "attempts": [
+    {
+     "plan": {
+      "filters": [
+       {
+        "column": "station",
+        "op": "in",
+        "value": [
+         "Datong"
+        ]
+       }
+      ],
+      "groupBy": [
+       "district"
+      ],
+      "measures": [
+       {
+        "column": "pm25",
+        "fn": "avg"
+       }
+      ]
+     },
+     "result": {
+      "refused": false,
+      "publisher": "Taipei air stations (demo republication)",
+      "dataset": "daily-pm25-2025",
+      "version": "moenv-2025",
+      "minGroupSize": 5,
+      "groups": [
+       {
+        "district": "Datong",
+        "avg_pm25": 14.66,
+        "_rows": 360,
+        "_source": "ca3f1cec"
+       }
+      ],
+      "withheld": 0,
+      "withheldBelowMinimum": 0,
+      "withheldToPreventSubtraction": 0,
+      "coverage": {
+       "matchedRows": 360,
+       "coveredRows": 360,
+       "share": 1
+      }
+     }
+    }
+   ]
+  },
+  "clinic": {
+   "plan": {
+    "filters": [],
+    "groupBy": [
+     "district",
+     "week",
+     "age_band"
+    ],
+    "measures": [
+     {
+      "column": "respiratory",
+      "fn": "sum"
+     }
+    ]
+   },
+   "result": {
+    "refused": false,
+    "publisher": "Northside Clinics (sample)",
+    "dataset": "outpatient-visits",
+    "version": "2026.11-synthetic",
+    "minGroupSize": 11,
+    "groups": [
+     {
+      "district": "Beitou",
+      "week": 1,
+      "age_band": "65+",
+      "sum_respiratory": 0,
+      "_rows": 13,
+      "_source": "e3dcce66"
+     },
+     {
+      "district": "Beitou",
+      "week": 6,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 14,
+      "_source": "f61ade1f"
+     },
+     {
+      "district": "Beitou",
+      "week": 6,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 14,
+      "_source": "3d6b95e2"
+     },
+     {
+      "district": "Beitou",
+      "week": 10,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 17,
+      "_source": "4a88aa8a"
+     },
+     {
+      "district": "Beitou",
+      "week": 16,
+      "age_band": "0-17",
+      "sum_respiratory": 0,
+      "_rows": 14,
+      "_source": "c1a0f69c"
+     },
+     {
+      "district": "Beitou",
+      "week": 18,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "6e48e22e"
+     },
+     {
+      "district": "Beitou",
+      "week": 22,
+      "age_band": "40-64",
+      "sum_respiratory": 0,
+      "_rows": 13,
+      "_source": "d1ed39a6"
+     },
+     {
+      "district": "Beitou",
+      "week": 22,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 14,
+      "_source": "3f394647"
+     },
+     {
+      "district": "Beitou",
+      "week": 23,
+      "age_band": "18-39",
+      "sum_respiratory": 0,
+      "_rows": 14,
+      "_source": "1aac5d91"
+     },
+     {
+      "district": "Beitou",
+      "week": 23,
+      "age_band": "65+",
+      "sum_respiratory": 7,
+      "_rows": 20,
+      "_source": "66d9b582"
+     },
+     {
+      "district": "Beitou",
+      "week": 26,
+      "age_band": "18-39",
+      "sum_respiratory": 0,
+      "_rows": 14,
+      "_source": "bdb2f7ea"
+     },
+     {
+      "district": "Beitou",
+      "week": 30,
+      "age_band": "0-17",
+      "sum_respiratory": 6,
+      "_rows": 18,
+      "_source": "12247124"
+     },
+     {
+      "district": "Beitou",
+      "week": 36,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "490c8916"
+     },
+     {
+      "district": "Beitou",
+      "week": 39,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 14,
+      "_source": "396cc773"
+     },
+     {
+      "district": "Beitou",
+      "week": 44,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "ae2b0dc5"
+     },
+     {
+      "district": "Beitou",
+      "week": 45,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "243be5cc"
+     },
+     {
+      "district": "Beitou",
+      "week": 47,
+      "age_band": "0-17",
+      "sum_respiratory": 0,
+      "_rows": 11,
+      "_source": "a9d8db48"
+     },
+     {
+      "district": "Beitou",
+      "week": 47,
+      "age_band": "65+",
+      "sum_respiratory": 6,
+      "_rows": 14,
+      "_source": "592cffbd"
+     },
+     {
+      "district": "Beitou",
+      "week": 50,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 18,
+      "_source": "69d14651"
+     },
+     {
+      "district": "Datong",
+      "week": 1,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 21,
+      "_source": "77c992f0"
+     },
+     {
+      "district": "Datong",
+      "week": 3,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 13,
+      "_source": "64ecbae2"
+     },
+     {
+      "district": "Datong",
+      "week": 8,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 24,
+      "_source": "85449207"
+     },
+     {
+      "district": "Datong",
+      "week": 11,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 17,
+      "_source": "9acb2c02"
+     },
+     {
+      "district": "Datong",
+      "week": 15,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 14,
+      "_source": "e65c7bcc"
+     },
+     {
+      "district": "Datong",
+      "week": 15,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 16,
+      "_source": "9f67460e"
+     },
+     {
+      "district": "Datong",
+      "week": 20,
+      "age_band": "18-39",
+      "sum_respiratory": 7,
+      "_rows": 13,
+      "_source": "64ce870b"
+     },
+     {
+      "district": "Datong",
+      "week": 20,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 18,
+      "_source": "0cf64577"
+     },
+     {
+      "district": "Datong",
+      "week": 24,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "1b659a79"
+     },
+     {
+      "district": "Datong",
+      "week": 29,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "dd355568"
+     },
+     {
+      "district": "Datong",
+      "week": 34,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 21,
+      "_source": "1b61d2a1"
+     },
+     {
+      "district": "Datong",
+      "week": 38,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "270082d8"
+     },
+     {
+      "district": "Datong",
+      "week": 43,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 18,
+      "_source": "85a2a2d7"
+     },
+     {
+      "district": "Datong",
+      "week": 48,
+      "age_band": "40-64",
+      "sum_respiratory": 0,
+      "_rows": 11,
+      "_source": "5d4437e0"
+     },
+     {
+      "district": "Datong",
+      "week": 52,
+      "age_band": "0-17",
+      "sum_respiratory": 10,
+      "_rows": 16,
+      "_source": "51927b2a"
+     },
+     {
+      "district": "Datong",
+      "week": 52,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "b32ee90e"
+     },
+     {
+      "district": "Shilin",
+      "week": 2,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 12,
+      "_source": "c8abd2e4"
+     },
+     {
+      "district": "Shilin",
+      "week": 6,
+      "age_band": "18-39",
+      "sum_respiratory": 6,
+      "_rows": 18,
+      "_source": "b653765c"
+     },
+     {
+      "district": "Shilin",
+      "week": 7,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 16,
+      "_source": "eb4cbe78"
+     },
+     {
+      "district": "Shilin",
+      "week": 22,
+      "age_band": "40-64",
+      "sum_respiratory": 0,
+      "_rows": 14,
+      "_source": "6e8eb43c"
+     },
+     {
+      "district": "Shilin",
+      "week": 23,
+      "age_band": "18-39",
+      "sum_respiratory": 6,
+      "_rows": 20,
+      "_source": "d4af382d"
+     },
+     {
+      "district": "Shilin",
+      "week": 24,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "437c9a13"
+     },
+     {
+      "district": "Shilin",
+      "week": 25,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 14,
+      "_source": "9f76f3c1"
+     },
+     {
+      "district": "Shilin",
+      "week": 26,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 12,
+      "_source": "dde45986"
+     },
+     {
+      "district": "Shilin",
+      "week": 28,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "a26295fc"
+     },
+     {
+      "district": "Shilin",
+      "week": 29,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 19,
+      "_source": "07610d63"
+     },
+     {
+      "district": "Shilin",
+      "week": 30,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 13,
+      "_source": "2f86acd4"
+     },
+     {
+      "district": "Shilin",
+      "week": 36,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "ffc2a96e"
+     },
+     {
+      "district": "Shilin",
+      "week": 37,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "f28af005"
+     },
+     {
+      "district": "Shilin",
+      "week": 39,
+      "age_band": "0-17",
+      "sum_respiratory": 0,
+      "_rows": 16,
+      "_source": "ed7f7d4b"
+     },
+     {
+      "district": "Shilin",
+      "week": 40,
+      "age_band": "18-39",
+      "sum_respiratory": 0,
+      "_rows": 11,
+      "_source": "1a03fec5"
+     },
+     {
+      "district": "Shilin",
+      "week": 43,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "f1297bbb"
+     },
+     {
+      "district": "Shilin",
+      "week": 43,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 13,
+      "_source": "ac9002eb"
+     },
+     {
+      "district": "Shilin",
+      "week": 47,
+      "age_band": "65+",
+      "sum_respiratory": 0,
+      "_rows": 11,
+      "_source": "5c1bd624"
+     },
+     {
+      "district": "Shilin",
+      "week": 51,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 20,
+      "_source": "b52a855c"
+     },
+     {
+      "district": "Songshan",
+      "week": 3,
+      "age_band": "65+",
+      "sum_respiratory": 0,
+      "_rows": 11,
+      "_source": "b22f8003"
+     },
+     {
+      "district": "Songshan",
+      "week": 4,
+      "age_band": "0-17",
+      "sum_respiratory": 6,
+      "_rows": 18,
+      "_source": "dd974ee4"
+     },
+     {
+      "district": "Songshan",
+      "week": 5,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "f30337e6"
+     },
+     {
+      "district": "Songshan",
+      "week": 14,
+      "age_band": "40-64",
+      "sum_respiratory": 7,
+      "_rows": 14,
+      "_source": "f0772420"
+     },
+     {
+      "district": "Songshan",
+      "week": 16,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 18,
+      "_source": "2e38f75e"
+     },
+     {
+      "district": "Songshan",
+      "week": 28,
+      "age_band": "0-17",
+      "sum_respiratory": 6,
+      "_rows": 13,
+      "_source": "d8f62a72"
+     },
+     {
+      "district": "Songshan",
+      "week": 34,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 22,
+      "_source": "9ddd16bd"
+     },
+     {
+      "district": "Songshan",
+      "week": 34,
+      "age_band": "40-64",
+      "sum_respiratory": 6,
+      "_rows": 14,
+      "_source": "e0c52fd8"
+     },
+     {
+      "district": "Songshan",
+      "week": 36,
+      "age_band": "40-64",
+      "sum_respiratory": 0,
+      "_rows": 12,
+      "_source": "dbcce73e"
+     },
+     {
+      "district": "Songshan",
+      "week": 38,
+      "age_band": "18-39",
+      "sum_respiratory": 0,
+      "_rows": 12,
+      "_source": "4d8a6aff"
+     },
+     {
+      "district": "Songshan",
+      "week": 39,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "ecc5db21"
+     },
+     {
+      "district": "Songshan",
+      "week": 40,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 12,
+      "_source": "dbdb282a"
+     },
+     {
+      "district": "Songshan",
+      "week": 41,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "014a993e"
+     },
+     {
+      "district": "Songshan",
+      "week": 46,
+      "age_band": "65+",
+      "sum_respiratory": 0,
+      "_rows": 13,
+      "_source": "b79cdaa7"
+     },
+     {
+      "district": "Songshan",
+      "week": 48,
+      "age_band": "40-64",
+      "sum_respiratory": 0,
+      "_rows": 13,
+      "_source": "2f4a07ef"
+     },
+     {
+      "district": "Songshan",
+      "week": 51,
+      "age_band": "40-64",
+      "sum_respiratory": 6,
+      "_rows": 13,
+      "_source": "796c0fc4"
+     },
+     {
+      "district": "Wanhua",
+      "week": 1,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 16,
+      "_source": "66489d10"
+     },
+     {
+      "district": "Wanhua",
+      "week": 7,
+      "age_band": "40-64",
+      "sum_respiratory": 6,
+      "_rows": 13,
+      "_source": "464b9dc1"
+     },
+     {
+      "district": "Wanhua",
+      "week": 15,
+      "age_band": "0-17",
+      "sum_respiratory": 0,
+      "_rows": 14,
+      "_source": "67a54143"
+     },
+     {
+      "district": "Wanhua",
+      "week": 16,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 18,
+      "_source": "b2579d51"
+     },
+     {
+      "district": "Wanhua",
+      "week": 19,
+      "age_band": "40-64",
+      "sum_respiratory": 7,
+      "_rows": 15,
+      "_source": "509aac50"
+     },
+     {
+      "district": "Wanhua",
+      "week": 23,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 20,
+      "_source": "fee28717"
+     },
+     {
+      "district": "Wanhua",
+      "week": 28,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "def71fd5"
+     },
+     {
+      "district": "Wanhua",
+      "week": 30,
+      "age_band": "18-39",
+      "sum_respiratory": 6,
+      "_rows": 20,
+      "_source": "6290f4a7"
+     },
+     {
+      "district": "Wanhua",
+      "week": 34,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "035005af"
+     },
+     {
+      "district": "Wanhua",
+      "week": 35,
+      "age_band": "18-39",
+      "sum_respiratory": 7,
+      "_rows": 12,
+      "_source": "078e50c2"
+     },
+     {
+      "district": "Wanhua",
+      "week": 37,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 16,
+      "_source": "5908c72f"
+     },
+     {
+      "district": "Wanhua",
+      "week": 38,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 13,
+      "_source": "48c13636"
+     },
+     {
+      "district": "Wanhua",
+      "week": 41,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 14,
+      "_source": "29521100"
+     },
+     {
+      "district": "Wanhua",
+      "week": 42,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 18,
+      "_source": "9124fe10"
+     },
+     {
+      "district": "Wanhua",
+      "week": 46,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 16,
+      "_source": "357f2a7d"
+     },
+     {
+      "district": "Wanhua",
+      "week": 51,
+      "age_band": "65+",
+      "sum_respiratory": 6,
+      "_rows": 14,
+      "_source": "fae4f1c2"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 5,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "ef421821"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 8,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 12,
+      "_source": "a8bbd630"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 10,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 18,
+      "_source": "b55f999f"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 15,
+      "age_band": "0-17",
+      "sum_respiratory": 0,
+      "_rows": 11,
+      "_source": "b7f0fa11"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 17,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 16,
+      "_source": "5b87e376"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 18,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "593e3c94"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 18,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 13,
+      "_source": "9c5b63aa"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 19,
+      "age_band": "40-64",
+      "sum_respiratory": 6,
+      "_rows": 15,
+      "_source": "4d62008d"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 21,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 13,
+      "_source": "69464a9b"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 24,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 16,
+      "_source": "5723d1d5"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 28,
+      "age_band": "0-17",
+      "sum_respiratory": 0,
+      "_rows": 11,
+      "_source": "6fab2a42"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 29,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 21,
+      "_source": "094fe9b2"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 31,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "37a7f010"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 31,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 17,
+      "_source": "e8ab4a9f"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 37,
+      "age_band": "0-17",
+      "sum_respiratory": 6,
+      "_rows": 15,
+      "_source": "7044a6ca"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 45,
+      "age_band": "0-17",
+      "sum_respiratory": 0,
+      "_rows": 14,
+      "_source": "377b3a08"
+     },
+     {
+      "district": "Zhongshan",
+      "week": 49,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 13,
+      "_source": "91696b89"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 1,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 12,
+      "_source": "eb92a111"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 2,
+      "age_band": "18-39",
+      "sum_respiratory": 6,
+      "_rows": 19,
+      "_source": "c76abefc"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 3,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 14,
+      "_source": "ddbaee90"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 3,
+      "age_band": "65+",
+      "sum_respiratory": 6,
+      "_rows": 18,
+      "_source": "9b3139c8"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 10,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "9b43d31b"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 22,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 16,
+      "_source": "9135b40a"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 30,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 12,
+      "_source": "1a548301"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 33,
+      "age_band": "0-17",
+      "sum_respiratory": 0,
+      "_rows": 15,
+      "_source": "545000d8"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 34,
+      "age_band": "40-64",
+      "sum_respiratory": 7,
+      "_rows": 14,
+      "_source": "ef9494dc"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 42,
+      "age_band": "18-39",
+      "sum_respiratory": 5,
+      "_rows": 12,
+      "_source": "0c8d5510"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 46,
+      "age_band": "40-64",
+      "sum_respiratory": 5,
+      "_rows": 12,
+      "_source": "73865f3d"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 48,
+      "age_band": "0-17",
+      "sum_respiratory": 5,
+      "_rows": 15,
+      "_source": "069513b2"
+     },
+     {
+      "district": "Zhongzheng",
+      "week": 48,
+      "age_band": "65+",
+      "sum_respiratory": 5,
+      "_rows": 11,
+      "_source": "eefe8025"
+     }
+    ],
+    "withheld": 1339,
+    "withheldBelowMinimum": 1338,
+    "withheldToPreventSubtraction": 1,
+    "coverage": {
+     "matchedRows": 14300,
+     "coveredRows": 1698,
+     "share": 0.119
+    }
+   },
+   "attempts": [
+    {
+     "plan": {
+      "filters": [],
+      "groupBy": [
+       "district",
+       "week",
+       "age_band",
+       "sex"
+      ],
+      "measures": [
+       {
+        "column": "respiratory",
+        "fn": "sum"
+       }
+      ]
+     },
+     "result": {
+      "refused": true,
+      "problems": [
+       "Group by at most 3 columns."
+      ],
+      "publisher": "Northside Clinics (sample)",
+      "dataset": "outpatient-visits"
+     }
+    },
+    {
+     "plan": {
+      "filters": [],
+      "groupBy": [
+       "district",
+       "week",
+       "age_band"
+      ],
+      "measures": [
+       {
+        "column": "respiratory",
+        "fn": "sum"
+       }
+      ]
+     },
+     "result": {
+      "refused": false,
+      "publisher": "Northside Clinics (sample)",
+      "dataset": "outpatient-visits",
+      "version": "2026.11-synthetic",
+      "minGroupSize": 11,
+      "groups": [
+       {
+        "district": "Beitou",
+        "week": 1,
+        "age_band": "65+",
+        "sum_respiratory": 0,
+        "_rows": 13,
+        "_source": "e3dcce66"
+       },
+       {
+        "district": "Beitou",
+        "week": 6,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 14,
+        "_source": "f61ade1f"
+       },
+       {
+        "district": "Beitou",
+        "week": 6,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 14,
+        "_source": "3d6b95e2"
+       },
+       {
+        "district": "Beitou",
+        "week": 10,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 17,
+        "_source": "4a88aa8a"
+       },
+       {
+        "district": "Beitou",
+        "week": 16,
+        "age_band": "0-17",
+        "sum_respiratory": 0,
+        "_rows": 14,
+        "_source": "c1a0f69c"
+       },
+       {
+        "district": "Beitou",
+        "week": 18,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "6e48e22e"
+       },
+       {
+        "district": "Beitou",
+        "week": 22,
+        "age_band": "40-64",
+        "sum_respiratory": 0,
+        "_rows": 13,
+        "_source": "d1ed39a6"
+       },
+       {
+        "district": "Beitou",
+        "week": 22,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 14,
+        "_source": "3f394647"
+       },
+       {
+        "district": "Beitou",
+        "week": 23,
+        "age_band": "18-39",
+        "sum_respiratory": 0,
+        "_rows": 14,
+        "_source": "1aac5d91"
+       },
+       {
+        "district": "Beitou",
+        "week": 23,
+        "age_band": "65+",
+        "sum_respiratory": 7,
+        "_rows": 20,
+        "_source": "66d9b582"
+       },
+       {
+        "district": "Beitou",
+        "week": 26,
+        "age_band": "18-39",
+        "sum_respiratory": 0,
+        "_rows": 14,
+        "_source": "bdb2f7ea"
+       },
+       {
+        "district": "Beitou",
+        "week": 30,
+        "age_band": "0-17",
+        "sum_respiratory": 6,
+        "_rows": 18,
+        "_source": "12247124"
+       },
+       {
+        "district": "Beitou",
+        "week": 36,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "490c8916"
+       },
+       {
+        "district": "Beitou",
+        "week": 39,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 14,
+        "_source": "396cc773"
+       },
+       {
+        "district": "Beitou",
+        "week": 44,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "ae2b0dc5"
+       },
+       {
+        "district": "Beitou",
+        "week": 45,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "243be5cc"
+       },
+       {
+        "district": "Beitou",
+        "week": 47,
+        "age_band": "0-17",
+        "sum_respiratory": 0,
+        "_rows": 11,
+        "_source": "a9d8db48"
+       },
+       {
+        "district": "Beitou",
+        "week": 47,
+        "age_band": "65+",
+        "sum_respiratory": 6,
+        "_rows": 14,
+        "_source": "592cffbd"
+       },
+       {
+        "district": "Beitou",
+        "week": 50,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 18,
+        "_source": "69d14651"
+       },
+       {
+        "district": "Datong",
+        "week": 1,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 21,
+        "_source": "77c992f0"
+       },
+       {
+        "district": "Datong",
+        "week": 3,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 13,
+        "_source": "64ecbae2"
+       },
+       {
+        "district": "Datong",
+        "week": 8,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 24,
+        "_source": "85449207"
+       },
+       {
+        "district": "Datong",
+        "week": 11,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 17,
+        "_source": "9acb2c02"
+       },
+       {
+        "district": "Datong",
+        "week": 15,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 14,
+        "_source": "e65c7bcc"
+       },
+       {
+        "district": "Datong",
+        "week": 15,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 16,
+        "_source": "9f67460e"
+       },
+       {
+        "district": "Datong",
+        "week": 20,
+        "age_band": "18-39",
+        "sum_respiratory": 7,
+        "_rows": 13,
+        "_source": "64ce870b"
+       },
+       {
+        "district": "Datong",
+        "week": 20,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 18,
+        "_source": "0cf64577"
+       },
+       {
+        "district": "Datong",
+        "week": 24,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "1b659a79"
+       },
+       {
+        "district": "Datong",
+        "week": 29,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "dd355568"
+       },
+       {
+        "district": "Datong",
+        "week": 34,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 21,
+        "_source": "1b61d2a1"
+       },
+       {
+        "district": "Datong",
+        "week": 38,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "270082d8"
+       },
+       {
+        "district": "Datong",
+        "week": 43,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 18,
+        "_source": "85a2a2d7"
+       },
+       {
+        "district": "Datong",
+        "week": 48,
+        "age_band": "40-64",
+        "sum_respiratory": 0,
+        "_rows": 11,
+        "_source": "5d4437e0"
+       },
+       {
+        "district": "Datong",
+        "week": 52,
+        "age_band": "0-17",
+        "sum_respiratory": 10,
+        "_rows": 16,
+        "_source": "51927b2a"
+       },
+       {
+        "district": "Datong",
+        "week": 52,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "b32ee90e"
+       },
+       {
+        "district": "Shilin",
+        "week": 2,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 12,
+        "_source": "c8abd2e4"
+       },
+       {
+        "district": "Shilin",
+        "week": 6,
+        "age_band": "18-39",
+        "sum_respiratory": 6,
+        "_rows": 18,
+        "_source": "b653765c"
+       },
+       {
+        "district": "Shilin",
+        "week": 7,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 16,
+        "_source": "eb4cbe78"
+       },
+       {
+        "district": "Shilin",
+        "week": 22,
+        "age_band": "40-64",
+        "sum_respiratory": 0,
+        "_rows": 14,
+        "_source": "6e8eb43c"
+       },
+       {
+        "district": "Shilin",
+        "week": 23,
+        "age_band": "18-39",
+        "sum_respiratory": 6,
+        "_rows": 20,
+        "_source": "d4af382d"
+       },
+       {
+        "district": "Shilin",
+        "week": 24,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "437c9a13"
+       },
+       {
+        "district": "Shilin",
+        "week": 25,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 14,
+        "_source": "9f76f3c1"
+       },
+       {
+        "district": "Shilin",
+        "week": 26,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 12,
+        "_source": "dde45986"
+       },
+       {
+        "district": "Shilin",
+        "week": 28,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "a26295fc"
+       },
+       {
+        "district": "Shilin",
+        "week": 29,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 19,
+        "_source": "07610d63"
+       },
+       {
+        "district": "Shilin",
+        "week": 30,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 13,
+        "_source": "2f86acd4"
+       },
+       {
+        "district": "Shilin",
+        "week": 36,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "ffc2a96e"
+       },
+       {
+        "district": "Shilin",
+        "week": 37,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "f28af005"
+       },
+       {
+        "district": "Shilin",
+        "week": 39,
+        "age_band": "0-17",
+        "sum_respiratory": 0,
+        "_rows": 16,
+        "_source": "ed7f7d4b"
+       },
+       {
+        "district": "Shilin",
+        "week": 40,
+        "age_band": "18-39",
+        "sum_respiratory": 0,
+        "_rows": 11,
+        "_source": "1a03fec5"
+       },
+       {
+        "district": "Shilin",
+        "week": 43,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "f1297bbb"
+       },
+       {
+        "district": "Shilin",
+        "week": 43,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 13,
+        "_source": "ac9002eb"
+       },
+       {
+        "district": "Shilin",
+        "week": 47,
+        "age_band": "65+",
+        "sum_respiratory": 0,
+        "_rows": 11,
+        "_source": "5c1bd624"
+       },
+       {
+        "district": "Shilin",
+        "week": 51,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 20,
+        "_source": "b52a855c"
+       },
+       {
+        "district": "Songshan",
+        "week": 3,
+        "age_band": "65+",
+        "sum_respiratory": 0,
+        "_rows": 11,
+        "_source": "b22f8003"
+       },
+       {
+        "district": "Songshan",
+        "week": 4,
+        "age_band": "0-17",
+        "sum_respiratory": 6,
+        "_rows": 18,
+        "_source": "dd974ee4"
+       },
+       {
+        "district": "Songshan",
+        "week": 5,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "f30337e6"
+       },
+       {
+        "district": "Songshan",
+        "week": 14,
+        "age_band": "40-64",
+        "sum_respiratory": 7,
+        "_rows": 14,
+        "_source": "f0772420"
+       },
+       {
+        "district": "Songshan",
+        "week": 16,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 18,
+        "_source": "2e38f75e"
+       },
+       {
+        "district": "Songshan",
+        "week": 28,
+        "age_band": "0-17",
+        "sum_respiratory": 6,
+        "_rows": 13,
+        "_source": "d8f62a72"
+       },
+       {
+        "district": "Songshan",
+        "week": 34,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 22,
+        "_source": "9ddd16bd"
+       },
+       {
+        "district": "Songshan",
+        "week": 34,
+        "age_band": "40-64",
+        "sum_respiratory": 6,
+        "_rows": 14,
+        "_source": "e0c52fd8"
+       },
+       {
+        "district": "Songshan",
+        "week": 36,
+        "age_band": "40-64",
+        "sum_respiratory": 0,
+        "_rows": 12,
+        "_source": "dbcce73e"
+       },
+       {
+        "district": "Songshan",
+        "week": 38,
+        "age_band": "18-39",
+        "sum_respiratory": 0,
+        "_rows": 12,
+        "_source": "4d8a6aff"
+       },
+       {
+        "district": "Songshan",
+        "week": 39,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "ecc5db21"
+       },
+       {
+        "district": "Songshan",
+        "week": 40,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 12,
+        "_source": "dbdb282a"
+       },
+       {
+        "district": "Songshan",
+        "week": 41,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "014a993e"
+       },
+       {
+        "district": "Songshan",
+        "week": 46,
+        "age_band": "65+",
+        "sum_respiratory": 0,
+        "_rows": 13,
+        "_source": "b79cdaa7"
+       },
+       {
+        "district": "Songshan",
+        "week": 48,
+        "age_band": "40-64",
+        "sum_respiratory": 0,
+        "_rows": 13,
+        "_source": "2f4a07ef"
+       },
+       {
+        "district": "Songshan",
+        "week": 51,
+        "age_band": "40-64",
+        "sum_respiratory": 6,
+        "_rows": 13,
+        "_source": "796c0fc4"
+       },
+       {
+        "district": "Wanhua",
+        "week": 1,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 16,
+        "_source": "66489d10"
+       },
+       {
+        "district": "Wanhua",
+        "week": 7,
+        "age_band": "40-64",
+        "sum_respiratory": 6,
+        "_rows": 13,
+        "_source": "464b9dc1"
+       },
+       {
+        "district": "Wanhua",
+        "week": 15,
+        "age_band": "0-17",
+        "sum_respiratory": 0,
+        "_rows": 14,
+        "_source": "67a54143"
+       },
+       {
+        "district": "Wanhua",
+        "week": 16,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 18,
+        "_source": "b2579d51"
+       },
+       {
+        "district": "Wanhua",
+        "week": 19,
+        "age_band": "40-64",
+        "sum_respiratory": 7,
+        "_rows": 15,
+        "_source": "509aac50"
+       },
+       {
+        "district": "Wanhua",
+        "week": 23,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 20,
+        "_source": "fee28717"
+       },
+       {
+        "district": "Wanhua",
+        "week": 28,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "def71fd5"
+       },
+       {
+        "district": "Wanhua",
+        "week": 30,
+        "age_band": "18-39",
+        "sum_respiratory": 6,
+        "_rows": 20,
+        "_source": "6290f4a7"
+       },
+       {
+        "district": "Wanhua",
+        "week": 34,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "035005af"
+       },
+       {
+        "district": "Wanhua",
+        "week": 35,
+        "age_band": "18-39",
+        "sum_respiratory": 7,
+        "_rows": 12,
+        "_source": "078e50c2"
+       },
+       {
+        "district": "Wanhua",
+        "week": 37,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 16,
+        "_source": "5908c72f"
+       },
+       {
+        "district": "Wanhua",
+        "week": 38,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 13,
+        "_source": "48c13636"
+       },
+       {
+        "district": "Wanhua",
+        "week": 41,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 14,
+        "_source": "29521100"
+       },
+       {
+        "district": "Wanhua",
+        "week": 42,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 18,
+        "_source": "9124fe10"
+       },
+       {
+        "district": "Wanhua",
+        "week": 46,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 16,
+        "_source": "357f2a7d"
+       },
+       {
+        "district": "Wanhua",
+        "week": 51,
+        "age_band": "65+",
+        "sum_respiratory": 6,
+        "_rows": 14,
+        "_source": "fae4f1c2"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 5,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "ef421821"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 8,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 12,
+        "_source": "a8bbd630"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 10,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 18,
+        "_source": "b55f999f"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 15,
+        "age_band": "0-17",
+        "sum_respiratory": 0,
+        "_rows": 11,
+        "_source": "b7f0fa11"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 17,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 16,
+        "_source": "5b87e376"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 18,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "593e3c94"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 18,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 13,
+        "_source": "9c5b63aa"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 19,
+        "age_band": "40-64",
+        "sum_respiratory": 6,
+        "_rows": 15,
+        "_source": "4d62008d"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 21,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 13,
+        "_source": "69464a9b"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 24,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 16,
+        "_source": "5723d1d5"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 28,
+        "age_band": "0-17",
+        "sum_respiratory": 0,
+        "_rows": 11,
+        "_source": "6fab2a42"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 29,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 21,
+        "_source": "094fe9b2"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 31,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "37a7f010"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 31,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 17,
+        "_source": "e8ab4a9f"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 37,
+        "age_band": "0-17",
+        "sum_respiratory": 6,
+        "_rows": 15,
+        "_source": "7044a6ca"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 45,
+        "age_band": "0-17",
+        "sum_respiratory": 0,
+        "_rows": 14,
+        "_source": "377b3a08"
+       },
+       {
+        "district": "Zhongshan",
+        "week": 49,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 13,
+        "_source": "91696b89"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 1,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 12,
+        "_source": "eb92a111"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 2,
+        "age_band": "18-39",
+        "sum_respiratory": 6,
+        "_rows": 19,
+        "_source": "c76abefc"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 3,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 14,
+        "_source": "ddbaee90"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 3,
+        "age_band": "65+",
+        "sum_respiratory": 6,
+        "_rows": 18,
+        "_source": "9b3139c8"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 10,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "9b43d31b"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 22,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 16,
+        "_source": "9135b40a"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 30,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 12,
+        "_source": "1a548301"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 33,
+        "age_band": "0-17",
+        "sum_respiratory": 0,
+        "_rows": 15,
+        "_source": "545000d8"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 34,
+        "age_band": "40-64",
+        "sum_respiratory": 7,
+        "_rows": 14,
+        "_source": "ef9494dc"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 42,
+        "age_band": "18-39",
+        "sum_respiratory": 5,
+        "_rows": 12,
+        "_source": "0c8d5510"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 46,
+        "age_band": "40-64",
+        "sum_respiratory": 5,
+        "_rows": 12,
+        "_source": "73865f3d"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 48,
+        "age_band": "0-17",
+        "sum_respiratory": 5,
+        "_rows": 15,
+        "_source": "069513b2"
+       },
+       {
+        "district": "Zhongzheng",
+        "week": 48,
+        "age_band": "65+",
+        "sum_respiratory": 5,
+        "_rows": 11,
+        "_source": "eefe8025"
+       }
+      ],
+      "withheld": 1339,
+      "withheldBelowMinimum": 1338,
+      "withheldToPreventSubtraction": 1,
+      "coverage": {
+       "matchedRows": 14300,
+       "coveredRows": 1698,
+       "share": 0.119
+      }
+     }
+    }
+   ]
+  }
+ },
+ "recordedAt": "2026-11-16",
+ "note": "Live run on the local three-origin preview with Ollama qwen2.5:7b. Peer consent auto-approved by the scripted run.",
+ "promptVersion": "planning-v1 (recorded before the planning guidance was added)"
+}

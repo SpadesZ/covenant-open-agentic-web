@@ -1,0 +1,59 @@
+{
+  "brand": "Northside Clinics (sample)",
+  "networks": [
+    {
+      "name": "clinic_steward",
+      "front_man": "clinic_steward",
+      "hocon": "./clinic_steward.network.json",
+      "description": "Answers aggregate questions about outpatient-visits under the publisher's terms.",
+      "sample_queries": [
+        "Visits and respiratory visits by district."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "browser_mock": false,
+    "public_mcp_facade": false
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clinic_steward",
+    "front_man": "clinic_steward",
+    "available": false,
+    "reason": "Static browser site. No hosted MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clinic_steward",
+        "front_man": "clinic_steward",
+        "aliases": [
+          "clinic_steward"
+        ],
+        "url": "clinic_steward"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "coded_tools": {
+    "bundle": "./coded_tools.js",
+    "integrity": "sha384-1tdRgR1plomnyeU6vOZwFU4/OzBDj28lT9J3U3VpuYlNQQRX1FPaPAQuwvJ9AU9+"
+  }
+}

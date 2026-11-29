@@ -1,0 +1,8 @@
+{
+  "main": "https://covenant-data-desk.pages.dev",
+  "air": "https://covenant-air-site.pages.dev",
+  "clinic": "https://covenant-clinic-site.pages.dev",
+  "library": "https://covenant-library-site.pages.dev",
+  "model": "gemini-3.5-flash-lite",
+  "builtAt": "2026-11-25T09:20:52.795Z"
+}

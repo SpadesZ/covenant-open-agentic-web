@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "clinic_steward",
+  "front_man": "clinic_steward",
+  "available": false,
+  "reason": "Static browser site. No hosted MCP facade."
+}

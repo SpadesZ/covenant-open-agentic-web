@@ -1,0 +1,49 @@
+{
+  "publisher": "Northside Clinics (sample)",
+  "dataset": "outpatient-visits",
+  "version": "2026.11-synthetic",
+  "rowId": "visit_id",
+  "rowNoun": "visits",
+  "licence": "Synthetic individual-level sample. Use only in aggregate; never attempt to identify a person.",
+  "columns": {
+    "visit_id": {
+      "role": "identifier"
+    },
+    "patient_id": {
+      "role": "identifier"
+    },
+    "district": {
+      "role": "dimension"
+    },
+    "week": {
+      "role": "dimension"
+    },
+    "age_band": {
+      "role": "quasi-identifier"
+    },
+    "sex": {
+      "role": "quasi-identifier"
+    },
+    "respiratory": {
+      "role": "measure",
+      "unit": "visits"
+    }
+  },
+  "rules": {
+    "aggregateOnly": true,
+    "minGroupSize": 11,
+    "minSensitiveCount": {
+      "respiratory": 5
+    },
+    "maxGroupColumns": 3,
+    "groupable": [
+      "district",
+      "week",
+      "age_band",
+      "sex"
+    ],
+    "measurable": [
+      "respiratory"
+    ]
+  }
+}

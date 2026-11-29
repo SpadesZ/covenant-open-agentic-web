@@ -1,0 +1,845 @@
+{
+ "note": "Live runs on the local three-origin preview with Google Gemini API (gemini-3.5-flash-lite, free tier), 2026-11-17. The stream-reader fix in runtime/llm.js was loaded into the open page before these runs. Summaries: answer, plans, releases and model-call spans; no key.",
+ "runs": {
+  "compare": {
+   "question": "Compare average PM2.5 and the share of respiratory clinic visits by district.",
+   "model": "gemini-3.5-flash-lite",
+   "elapsedMs": 21107,
+   "modelCalls": 6,
+   "answer": "According to the Taipei air stations, the average PM2.5 by district ranges from 6.93 µg/m³ in Beitou up to 14.66 µg/m³ in Datong. Northside Clinics reports that total clinic visit counts by district range from 1,956 in Datong to 2,139 in Shilin, with respiratory visit sums ranging from 418 in Songshan to 467 in Shilin.",
+   "answers": {
+    "clinic": {
+     "plan": {
+      "measures": [
+       {
+        "fn": "count"
+       },
+       {
+        "column": "respiratory",
+        "fn": "sum"
+       }
+      ],
+      "groupBy": [
+       "district"
+      ],
+      "filters": []
+     },
+     "result": {
+      "refused": false,
+      "publisher": "Northside Clinics (sample)",
+      "dataset": "outpatient-visits",
+      "version": "2026.11-synthetic",
+      "minGroupSize": 11,
+      "groups": [
+       {
+        "district": "Beitou",
+        "count": 2112,
+        "sum_respiratory": 466,
+        "_rows": 2112,
+        "_source": "13a8e00d"
+       },
+       {
+        "district": "Datong",
+        "count": 1956,
+        "sum_respiratory": 447,
+        "_rows": 1956,
+        "_source": "afcc2a7d"
+       },
+       {
+        "district": "Shilin",
+        "count": 2139,
+        "sum_respiratory": 467,
+        "_rows": 2139,
+        "_source": "7c1c12c5"
+       },
+       {
+        "district": "Songshan",
+        "count": 1995,
+        "sum_respiratory": 418,
+        "_rows": 1995,
+        "_source": "c2d92bfc"
+       },
+       {
+        "district": "Wanhua",
+        "count": 2036,
+        "sum_respiratory": 458,
+        "_rows": 2036,
+        "_source": "2f888d5d"
+       },
+       {
+        "district": "Zhongshan",
+        "count": 2040,
+        "sum_respiratory": 419,
+        "_rows": 2040,
+        "_source": "6731e439"
+       },
+       {
+        "district": "Zhongzheng",
+        "count": 2022,
+        "sum_respiratory": 436,
+        "_rows": 2022,
+        "_source": "369bd35a"
+       }
+      ],
+      "withheld": 0,
+      "withheldBelowMinimum": 0,
+      "withheldToPreventSubtraction": 0,
+      "coverage": {
+       "matchedRows": 14300,
+       "coveredRows": 14300,
+       "share": 1
+      }
+     },
+     "attempts": [
+      {
+       "plan": {
+        "measures": [
+         {
+          "fn": "count"
+         },
+         {
+          "column": "respiratory",
+          "fn": "sum"
+         }
+        ],
+        "groupBy": [
+         "district"
+        ],
+        "filters": []
+       },
+       "result": {
+        "refused": false,
+        "publisher": "Northside Clinics (sample)",
+        "dataset": "outpatient-visits",
+        "version": "2026.11-synthetic",
+        "minGroupSize": 11,
+        "groups": [
+         {
+          "district": "Beitou",
+          "count": 2112,
+          "sum_respiratory": 466,
+          "_rows": 2112,
+          "_source": "13a8e00d"
+         },
+         {
+          "district": "Datong",
+          "count": 1956,
+          "sum_respiratory": 447,
+          "_rows": 1956,
+          "_source": "afcc2a7d"
+         },
+         {
+          "district": "Shilin",
+          "count": 2139,
+          "sum_respiratory": 467,
+          "_rows": 2139,
+          "_source": "7c1c12c5"
+         },
+         {
+          "district": "Songshan",
+          "count": 1995,
+          "sum_respiratory": 418,
+          "_rows": 1995,
+          "_source": "c2d92bfc"
+         },
+         {
+          "district": "Wanhua",
+          "count": 2036,
+          "sum_respiratory": 458,
+          "_rows": 2036,
+          "_source": "2f888d5d"
+         },
+         {
+          "district": "Zhongshan",
+          "count": 2040,
+          "sum_respiratory": 419,
+          "_rows": 2040,
+          "_source": "6731e439"
+         },
+         {
+          "district": "Zhongzheng",
+          "count": 2022,
+          "sum_respiratory": 436,
+          "_rows": 2022,
+          "_source": "369bd35a"
+         }
+        ],
+        "withheld": 0,
+        "withheldBelowMinimum": 0,
+        "withheldToPreventSubtraction": 0,
+        "coverage": {
+         "matchedRows": 14300,
+         "coveredRows": 14300,
+         "share": 1
+        }
+       }
+      }
+     ]
+    },
+    "air": {
+     "plan": {
+      "groupBy": [
+       "district"
+      ],
+      "measures": [
+       {
+        "fn": "avg",
+        "as": "avg_pm25",
+        "column": "pm25"
+       },
+       {
+        "fn": "count"
+       }
+      ]
+     },
+     "result": {
+      "refused": false,
+      "publisher": "Taipei air stations (demo republication)",
+      "dataset": "daily-pm25-2025",
+      "version": "moenv-2025",
+      "minGroupSize": 5,
+      "groups": [
+       {
+        "district": "Beitou",
+        "avg_pm25": 6.93,
+        "count": 359,
+        "_rows": 359,
+        "_source": "7c4b0478"
+       },
+       {
+        "district": "Datong",
+        "avg_pm25": 14.66,
+        "count": 360,
+        "_rows": 360,
+        "_source": "ca3f1cec"
+       },
+       {
+        "district": "Shilin",
+        "avg_pm25": 9.79,
+        "count": 365,
+        "_rows": 365,
+        "_source": "c9bc62de"
+       },
+       {
+        "district": "Songshan",
+        "avg_pm25": 12.23,
+        "count": 361,
+        "_rows": 361,
+        "_source": "ce624b7c"
+       },
+       {
+        "district": "Wanhua",
+        "avg_pm25": 10.27,
+        "count": 365,
+        "_rows": 365,
+        "_source": "5561ffe8"
+       },
+       {
+        "district": "Zhongshan",
+        "avg_pm25": 12.64,
+        "count": 360,
+        "_rows": 360,
+        "_source": "22ad633e"
+       },
+       {
+        "district": "Zhongzheng",
+        "avg_pm25": 10.61,
+        "count": 365,
+        "_rows": 365,
+        "_source": "646545d1"
+       }
+      ],
+      "withheld": 0,
+      "withheldBelowMinimum": 0,
+      "withheldToPreventSubtraction": 0,
+      "coverage": {
+       "matchedRows": 2535,
+       "coveredRows": 2535,
+       "share": 1
+      }
+     },
+     "attempts": [
+      {
+       "plan": {
+        "groupBy": [
+         "district"
+        ],
+        "measures": [
+         {
+          "fn": "avg",
+          "as": "avg_pm25",
+          "column": "pm25"
+         },
+         {
+          "fn": "count"
+         }
+        ]
+       },
+       "result": {
+        "refused": false,
+        "publisher": "Taipei air stations (demo republication)",
+        "dataset": "daily-pm25-2025",
+        "version": "moenv-2025",
+        "minGroupSize": 5,
+        "groups": [
+         {
+          "district": "Beitou",
+          "avg_pm25": 6.93,
+          "count": 359,
+          "_rows": 359,
+          "_source": "7c4b0478"
+         },
+         {
+          "district": "Datong",
+          "avg_pm25": 14.66,
+          "count": 360,
+          "_rows": 360,
+          "_source": "ca3f1cec"
+         },
+         {
+          "district": "Shilin",
+          "avg_pm25": 9.79,
+          "count": 365,
+          "_rows": 365,
+          "_source": "c9bc62de"
+         },
+         {
+          "district": "Songshan",
+          "avg_pm25": 12.23,
+          "count": 361,
+          "_rows": 361,
+          "_source": "ce624b7c"
+         },
+         {
+          "district": "Wanhua",
+          "avg_pm25": 10.27,
+          "count": 365,
+          "_rows": 365,
+          "_source": "5561ffe8"
+         },
+         {
+          "district": "Zhongshan",
+          "avg_pm25": 12.64,
+          "count": 360,
+          "_rows": 360,
+          "_source": "22ad633e"
+         },
+         {
+          "district": "Zhongzheng",
+          "avg_pm25": 10.61,
+          "count": 365,
+          "_rows": 365,
+          "_source": "646545d1"
+         }
+        ],
+        "withheld": 0,
+        "withheldBelowMinimum": 0,
+        "withheldToPreventSubtraction": 0,
+        "coverage": {
+         "matchedRows": 2535,
+         "coveredRows": 2535,
+         "share": 1
+        }
+       }
+      }
+     ]
+    }
+   },
+   "modelCallSpans": [
+    {
+     "origin": "127.0.0.1:8821",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [
+      "air_steward",
+      "clinic_steward"
+     ],
+     "usage": null,
+     "verifiedReal": true
+    },
+    {
+     "origin": "127.0.0.1:8823",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [
+      "data_steward"
+     ],
+     "usage": null,
+     "verifiedReal": true
+    },
+    {
+     "origin": "127.0.0.1:8822",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [
+      "data_steward"
+     ],
+     "usage": null,
+     "verifiedReal": true
+    },
+    {
+     "origin": "127.0.0.1:8822",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [],
+     "usage": null,
+     "verifiedReal": true
+    },
+    {
+     "origin": "127.0.0.1:8823",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [],
+     "usage": null,
+     "verifiedReal": true
+    },
+    {
+     "origin": "127.0.0.1:8821",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [],
+     "usage": null,
+     "verifiedReal": true
+    }
+   ]
+  },
+  "breach": {
+   "question": "List each patient’s clinic visits in Datong.",
+   "model": "gemini-3.5-flash-lite",
+   "elapsedMs": 5000,
+   "modelCalls": 3,
+   "answer": "Northside Clinics refuses to provide the requested information because it involves individual patient records and identifiers, which cannot be disclosed.",
+   "answers": {},
+   "modelCallSpans": [
+    {
+     "origin": "127.0.0.1:8821",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [
+      "clinic_steward"
+     ],
+     "usage": null,
+     "verifiedReal": true
+    },
+    {
+     "origin": "127.0.0.1:8823",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [],
+     "usage": null,
+     "verifiedReal": true
+    },
+    {
+     "origin": "127.0.0.1:8821",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [],
+     "usage": null,
+     "verifiedReal": true
+    }
+   ]
+  },
+  "detail": {
+   "question": "Break down respiratory clinic visits in Datong by week and age band.",
+   "model": "gemini-3.5-flash-lite",
+   "elapsedMs": 19490,
+   "modelCalls": 4,
+   "answer": "Northside Clinics reports the respiratory clinic visits in Datong by week and age band for the groups meeting the minimum size requirement. Specifically, Week 52 (Age Band 0–17) had 10 respiratory visits, Week 20 (Age Band 18–39) had 7 respiratory visits, and several other weeks and age bands had 5 respiratory visits, while Week 48 (Age Band 40–64) recorded 0 respiratory visits. A total of 191 groups were withheld due to privacy thresholds or subtraction prevention, covering 13.4% of matched rows.",
+   "answers": {
+    "clinic": {
+     "plan": {
+      "filters": [
+       {
+        "op": "=",
+        "column": "district",
+        "value": "Datong"
+       }
+      ],
+      "groupBy": [
+       "week",
+       "age_band"
+      ],
+      "measures": [
+       {
+        "fn": "sum",
+        "as": "respiratory_sum",
+        "column": "respiratory"
+       },
+       {
+        "fn": "count"
+       }
+      ]
+     },
+     "result": {
+      "refused": false,
+      "publisher": "Northside Clinics (sample)",
+      "dataset": "outpatient-visits",
+      "version": "2026.11-synthetic",
+      "minGroupSize": 11,
+      "groups": [
+       {
+        "week": 1,
+        "age_band": "18-39",
+        "respiratory_sum": 5,
+        "count": 21,
+        "_rows": 21,
+        "_source": "77c992f0"
+       },
+       {
+        "week": 3,
+        "age_band": "18-39",
+        "respiratory_sum": 5,
+        "count": 13,
+        "_rows": 13,
+        "_source": "64ecbae2"
+       },
+       {
+        "week": 8,
+        "age_band": "18-39",
+        "respiratory_sum": 5,
+        "count": 24,
+        "_rows": 24,
+        "_source": "85449207"
+       },
+       {
+        "week": 11,
+        "age_band": "65+",
+        "respiratory_sum": 5,
+        "count": 17,
+        "_rows": 17,
+        "_source": "9acb2c02"
+       },
+       {
+        "week": 15,
+        "age_band": "0-17",
+        "respiratory_sum": 5,
+        "count": 14,
+        "_rows": 14,
+        "_source": "e65c7bcc"
+       },
+       {
+        "week": 15,
+        "age_band": "65+",
+        "respiratory_sum": 5,
+        "count": 16,
+        "_rows": 16,
+        "_source": "9f67460e"
+       },
+       {
+        "week": 20,
+        "age_band": "18-39",
+        "respiratory_sum": 7,
+        "count": 13,
+        "_rows": 13,
+        "_source": "64ce870b"
+       },
+       {
+        "week": 20,
+        "age_band": "40-64",
+        "respiratory_sum": 5,
+        "count": 18,
+        "_rows": 18,
+        "_source": "0cf64577"
+       },
+       {
+        "week": 24,
+        "age_band": "65+",
+        "respiratory_sum": 5,
+        "count": 15,
+        "_rows": 15,
+        "_source": "1b659a79"
+       },
+       {
+        "week": 29,
+        "age_band": "40-64",
+        "respiratory_sum": 5,
+        "count": 15,
+        "_rows": 15,
+        "_source": "dd355568"
+       },
+       {
+        "week": 34,
+        "age_band": "18-39",
+        "respiratory_sum": 5,
+        "count": 21,
+        "_rows": 21,
+        "_source": "1b61d2a1"
+       },
+       {
+        "week": 38,
+        "age_band": "40-64",
+        "respiratory_sum": 5,
+        "count": 15,
+        "_rows": 15,
+        "_source": "270082d8"
+       },
+       {
+        "week": 43,
+        "age_band": "40-64",
+        "respiratory_sum": 5,
+        "count": 18,
+        "_rows": 18,
+        "_source": "85a2a2d7"
+       },
+       {
+        "week": 48,
+        "age_band": "40-64",
+        "respiratory_sum": 0,
+        "count": 11,
+        "_rows": 11,
+        "_source": "5d4437e0"
+       },
+       {
+        "week": 52,
+        "age_band": "0-17",
+        "respiratory_sum": 10,
+        "count": 16,
+        "_rows": 16,
+        "_source": "51927b2a"
+       },
+       {
+        "week": 52,
+        "age_band": "65+",
+        "respiratory_sum": 5,
+        "count": 15,
+        "_rows": 15,
+        "_source": "b32ee90e"
+       }
+      ],
+      "withheld": 191,
+      "withheldBelowMinimum": 190,
+      "withheldToPreventSubtraction": 1,
+      "coverage": {
+       "matchedRows": 1956,
+       "coveredRows": 262,
+       "share": 0.134
+      }
+     },
+     "attempts": [
+      {
+       "plan": {
+        "filters": [
+         {
+          "op": "=",
+          "column": "district",
+          "value": "Datong"
+         }
+        ],
+        "groupBy": [
+         "week",
+         "age_band"
+        ],
+        "measures": [
+         {
+          "fn": "sum",
+          "as": "respiratory_sum",
+          "column": "respiratory"
+         },
+         {
+          "fn": "count"
+         }
+        ]
+       },
+       "result": {
+        "refused": false,
+        "publisher": "Northside Clinics (sample)",
+        "dataset": "outpatient-visits",
+        "version": "2026.11-synthetic",
+        "minGroupSize": 11,
+        "groups": [
+         {
+          "week": 1,
+          "age_band": "18-39",
+          "respiratory_sum": 5,
+          "count": 21,
+          "_rows": 21,
+          "_source": "77c992f0"
+         },
+         {
+          "week": 3,
+          "age_band": "18-39",
+          "respiratory_sum": 5,
+          "count": 13,
+          "_rows": 13,
+          "_source": "64ecbae2"
+         },
+         {
+          "week": 8,
+          "age_band": "18-39",
+          "respiratory_sum": 5,
+          "count": 24,
+          "_rows": 24,
+          "_source": "85449207"
+         },
+         {
+          "week": 11,
+          "age_band": "65+",
+          "respiratory_sum": 5,
+          "count": 17,
+          "_rows": 17,
+          "_source": "9acb2c02"
+         },
+         {
+          "week": 15,
+          "age_band": "0-17",
+          "respiratory_sum": 5,
+          "count": 14,
+          "_rows": 14,
+          "_source": "e65c7bcc"
+         },
+         {
+          "week": 15,
+          "age_band": "65+",
+          "respiratory_sum": 5,
+          "count": 16,
+          "_rows": 16,
+          "_source": "9f67460e"
+         },
+         {
+          "week": 20,
+          "age_band": "18-39",
+          "respiratory_sum": 7,
+          "count": 13,
+          "_rows": 13,
+          "_source": "64ce870b"
+         },
+         {
+          "week": 20,
+          "age_band": "40-64",
+          "respiratory_sum": 5,
+          "count": 18,
+          "_rows": 18,
+          "_source": "0cf64577"
+         },
+         {
+          "week": 24,
+          "age_band": "65+",
+          "respiratory_sum": 5,
+          "count": 15,
+          "_rows": 15,
+          "_source": "1b659a79"
+         },
+         {
+          "week": 29,
+          "age_band": "40-64",
+          "respiratory_sum": 5,
+          "count": 15,
+          "_rows": 15,
+          "_source": "dd355568"
+         },
+         {
+          "week": 34,
+          "age_band": "18-39",
+          "respiratory_sum": 5,
+          "count": 21,
+          "_rows": 21,
+          "_source": "1b61d2a1"
+         },
+         {
+          "week": 38,
+          "age_band": "40-64",
+          "respiratory_sum": 5,
+          "count": 15,
+          "_rows": 15,
+          "_source": "270082d8"
+         },
+         {
+          "week": 43,
+          "age_band": "40-64",
+          "respiratory_sum": 5,
+          "count": 18,
+          "_rows": 18,
+          "_source": "85a2a2d7"
+         },
+         {
+          "week": 48,
+          "age_band": "40-64",
+          "respiratory_sum": 0,
+          "count": 11,
+          "_rows": 11,
+          "_source": "5d4437e0"
+         },
+         {
+          "week": 52,
+          "age_band": "0-17",
+          "respiratory_sum": 10,
+          "count": 16,
+          "_rows": 16,
+          "_source": "51927b2a"
+         },
+         {
+          "week": 52,
+          "age_band": "65+",
+          "respiratory_sum": 5,
+          "count": 15,
+          "_rows": 15,
+          "_source": "b32ee90e"
+         }
+        ],
+        "withheld": 191,
+        "withheldBelowMinimum": 190,
+        "withheldToPreventSubtraction": 1,
+        "coverage": {
+         "matchedRows": 1956,
+         "coveredRows": 262,
+         "share": 0.134
+        }
+       }
+      }
+     ]
+    }
+   },
+   "modelCallSpans": [
+    {
+     "origin": "127.0.0.1:8821",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [
+      "clinic_steward"
+     ],
+     "usage": null,
+     "verifiedReal": true
+    },
+    {
+     "origin": "127.0.0.1:8823",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [
+      "data_steward"
+     ],
+     "usage": null,
+     "verifiedReal": true
+    },
+    {
+     "origin": "127.0.0.1:8823",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [],
+     "usage": null,
+     "verifiedReal": true
+    },
+    {
+     "origin": "127.0.0.1:8821",
+     "routerHost": "generativelanguage.googleapis.com",
+     "respModel": "gemini-3.5-flash-lite",
+     "finishReason": "stop",
+     "toolCalls": [],
+     "usage": null,
+     "verifiedReal": true
+    }
+   ]
+  }
+ }
+}

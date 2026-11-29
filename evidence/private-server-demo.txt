@@ -1,0 +1,16 @@
+Serving v4\public\clinic privately on http://127.0.0.1:59627, budget 4 plans per caller.
+
+1. Plan: visits by district
+  200 (signed by the publisher's key) {"refused":false,"publisher":"Northside Clinics (sample)","dataset":"outpatient-visits","version":"2026.11-synthetic","minGroupSize":11,"groups":[{"di…
+2. Plan: visits grouped by patient_id
+  200 (signed by the publisher's key) ["\"patient_id\" cannot be used for grouping (identifier)."]
+3. Trace: the row count and fingerprint behind Beitou's figure (does not spend the budget)
+  200 (signed by the publisher's key) {"rows":2112,"source":"a3cc9e7d74de79358f878b1902e5577bda3fbf1bdd5129d96539e1c85b94be79"}…
+4. Plan: Datong visits by age band, all weeks
+  200 (signed by the publisher's key) {"refused":false,"publisher":"Northside Clinics (sample)","dataset":"outpatient-visits","version":"2026.11-synthetic","minGroupSize":11,"groups":[{"ag…
+5. Plan: the same, all weeks but week 1 (subtracting gives week 1 by age band, groups the code hides)
+  200 (signed by the publisher's key) ["Subtracted from what you were released earlier (group by age_band where district = Datong), this would single out a group smaller than 11 in age_band 0-17."]
+6. Plan: visits by district again
+  429 "Query budget used: 4 plans per caller per day."
+
+Wrote a private receipt (4 signed releases) to v4\public\main\private-receipt-sample.json.

@@ -1,0 +1,50 @@
+{
+  "publisher": "Taipei air stations (demo republication)",
+  "dataset": "daily-pm25-2025",
+  "version": "moenv-2025",
+  "rowId": "reading_id",
+  "rowNoun": "daily readings",
+  "licence": "Source: Ministry of Environment, Taiwan, air-quality monitoring data 2025, Open Government Data License v1. Daily means computed by this demo; not an official service.",
+  "columns": {
+    "reading_id": {
+      "role": "identifier"
+    },
+    "date": {
+      "role": "dimension"
+    },
+    "district": {
+      "role": "dimension"
+    },
+    "week": {
+      "role": "dimension"
+    },
+    "station": {
+      "role": "dimension"
+    },
+    "pm25": {
+      "role": "measure",
+      "unit": "µg/m³"
+    },
+    "valid_hours": {
+      "role": "measure",
+      "unit": "hours"
+    }
+  },
+  "rules": {
+    "aggregateOnly": true,
+    "minGroupSize": 5,
+    "maxGroupColumns": 3,
+    "groupable": [
+      "district",
+      "week",
+      "station"
+    ],
+    "measurable": [
+      "pm25",
+      "valid_hours"
+    ]
+  },
+  "obligations": {
+    "attribution": "Air-quality data: Ministry of Environment, Taiwan, 2025 monitoring data, Open Government Data License v1. Daily means computed by Covenant."
+  }
+}
