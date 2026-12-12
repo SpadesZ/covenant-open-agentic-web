@@ -1,0 +1,6 @@
+{
+  "enabled": false,
+  "baseUrl": "",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "Google Gemini, free tier, through Covenant’s own proxy"
+}

@@ -1,0 +1,23 @@
+# Covenant free demo model (Cloudflare Worker). Deploy: npx wrangler deploy  (from this folder)
+# The Gemini key is a secret, never in this file:  npx wrangler secret put GEMINI_API_KEY
+name = "covenant-free-model"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+FREE_MODEL_ENABLED = "true"
+MODEL = "gemini-3.5-flash-lite"
+ALLOWED_ORIGINS = "https://covenant-data-desk.pages.dev"
+# Model calls per visitor per day (one question uses about 3 to 6 calls).
+PER_VISITOR_DAILY = "60"
+# Model calls for everyone per day. Keep it under the free tier's daily limit for the model.
+GLOBAL_DAILY = "800"
+MAX_TOKENS = "2048"
+
+[[durable_objects.bindings]]
+name = "USAGE"
+class_name = "UsageCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UsageCounter"]

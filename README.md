@@ -43,6 +43,8 @@ node --test v4/tests/*.test.mjs
 
 `v4/build-origins.json` records the production build. To deploy elsewhere, build with your own origins (`--main`, `--air`, `--clinic`, `--library`, `--model`); each site must be on its own origin, and the desk's `vendor/runtime/sandbox-worker.js` must be served with `Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'`. The build writes a `_headers` file per site for Cloudflare Pages.
 
+Free demo model: `v4/free-model/` is a small Cloudflare Worker that holds the site's own Gemini key, so visitors can run live without a key, within daily limits. The desk shows it only when `v4/public/main/free-model.json` is switched on; the recorded run stays available. Setup is in `v4/free-model/README.md`.
+
 Private rows: `node v4/tessera-pack/serve-private.mjs --site v4/public/clinic --port 8830 --budget 20` serves the same bundle with Ed25519-signed releases and a per-caller budget. Each signature covers the plan, the time and the release together, and `/trace` answers only for groups that caller was released. `demo-private.mjs` generates a fresh demo key when none is given; the key behind the clinic's `/.well-known/tessera-key` and `v4/public/main/private-receipt-sample.json` is not in this repository. `evidence/private-receipt-sample.json` is the earlier v1 receipt, kept as a record; the desk now reads it as an old format whose plans are not covered by the signature.
 
 ## Data

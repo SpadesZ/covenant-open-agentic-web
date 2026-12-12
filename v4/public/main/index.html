@@ -47,6 +47,10 @@
       <button id="run-live" class="secondary">Run live</button>
       <details class="settings" id="settings">
         <summary>Model settings</summary>
+        <div id="free-model" class="free-model" hidden>
+          <p><strong>Free demo model, no key needed.</strong> <span id="free-model-text"></span> There is a daily limit. Google may use free-tier requests to improve its products, so do not type personal information.</p>
+          <button type="button" id="use-free-model" class="text-button">Use the free demo model</button>
+        </div>
         <p>Live runs send your question and the sites’ released aggregates to the model provider you choose. Keys stay in this tab.</p>
         <label>OpenAI-compatible base URL<input id="router" list="routers" placeholder="https://api.example.com/v1" spellcheck="false"></label>
         <datalist id="routers"><option value="https://generativelanguage.googleapis.com/v1beta/openai">Google Gemini API</option><option value="https://api.groq.com/openai/v1">Groq</option><option value="https://openrouter.ai/api/v1">OpenRouter</option><option value="http://127.0.0.1:11434/v1">Ollama on this computer</option></datalist>
@@ -72,7 +76,7 @@
       <div class="check-row"><p id="answer-check" class="check"></p><button id="show-wrong" class="text-button" hidden>See a wrong answer caught: swap two districts’ figures in a copy</button></div>
       <details class="legend"><summary>How the figures are checked</summary><p>Green figures trace to released figures: select one to trace it. Red ones do not, or sit next to the wrong district, week or measure. A stated highest, lowest or “more than” is checked too; other wording is not.</p></details>
       <p id="attribution" class="attribution" hidden></p>
-      <div class="receipt-row"><button id="download-receipt" class="secondary">Download proof receipt</button><p id="receipt-status" class="status" role="status">A receipt lets anyone re-check this answer later, without a model.</p></div>
+      <div class="receipt-row"><button id="download-receipt" class="secondary">Download receipt</button><p id="receipt-status" class="status" role="status">A receipt lets anyone re-check this answer later, without a model.</p></div>
     </div>
 
     <div class="released" aria-labelledby="released-title">

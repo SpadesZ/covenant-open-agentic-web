@@ -272,3 +272,9 @@ export function releaseMatches(again, recorded) {
 export function signedMessage({ route, request, issuedAt, body }) {
   return JSON.stringify({ format: 'tessera-signed/v2', route, request, issuedAt, body: String(body) });
 }
+
+/** A private receipt is checked release by release, up to this many; a receipt with more does not pass. */
+export const PRIVATE_RELEASE_LIMIT = 20;
+export function releaseCountProblem(count, limit = PRIVATE_RELEASE_LIMIT) {
+  return count > limit ? `This receipt holds ${count} releases; the desk checks at most ${limit}, so it cannot vouch for the rest and does not pass the receipt.` : null;
+}

@@ -63,8 +63,7 @@ test('C-03: the desk page contacts no other site until the visitor agrees, and h
   const app = fs.readFileSync(path.join(v4, 'public/main/app.js'), 'utf8');
   assert.doesNotMatch(app, /__autoConsent/, 'no global that skips the consent dialog');
   assert.doesNotMatch(app, /^loadSites\(\)/m, 'peer terms are not fetched on page load');
-  // Every function that fetches a peer origin goes through ensureSites() or askContact() first.
-  for (const name of ['loadSites', 'checkPrivateReceipt', 'checkReceipt']) assert.match(app, new RegExp(`${name}[\\s\\S]{0,40}`));
+  // The check that every click reaching a data site asks first is in review-fixes.test.mjs ("review 3").
   assert.match(app, /async function ensureSites\(/);
   assert.equal(fs.readFileSync(path.join(v4, 'main/consent.js'), 'utf8'), fs.readFileSync(path.join(v4, 'public/main/consent.js'), 'utf8'), 'the published copy is the tested one');
 });

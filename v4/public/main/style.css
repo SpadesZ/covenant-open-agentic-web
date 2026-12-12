@@ -254,3 +254,6 @@ table.no-share th:nth-child(4), table.no-share td:nth-child(4) { display: none; 
 .open-site-row label, .open-site-plan { display: grid; gap: 4px; font-size: 13px; flex: 1 1 260px; }
 .open-site-row input, .open-site-plan textarea { font: 13px var(--mono, ui-monospace, monospace); padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; width: 100%; }
 .open-site-plan { margin: 10px 0; }
+
+.free-model { border: 1px solid currentColor; border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0.4rem 0 0.8rem; }
+.free-model p { margin: 0 0 0.3rem; }

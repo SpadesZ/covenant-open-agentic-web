@@ -1,4 +1,4 @@
-import { crossSiteJoin, checkNumbers, checkLabels, checkComparisons, allowedNumbers, releasedLabels, receiptVerdict, releaseMatches, signedMessage } from './verify.js';
+import { crossSiteJoin, checkNumbers, checkLabels, checkComparisons, allowedNumbers, releasedLabels, receiptVerdict, releaseMatches, signedMessage, releaseCountProblem, PRIVATE_RELEASE_LIMIT } from './verify.js';
 import { createConsent } from './consent.js';
 
 const $ = id => document.getElementById(id);
@@ -591,7 +591,7 @@ $('run-live').addEventListener('click', async () => {
   const button = $('run-live');
   if (!$('router').value.trim() || !$('model').value.trim()) {
     $('settings').open = true;
-    $('run-status').textContent = 'Live runs use your own model. Enter an OpenAI-compatible base URL, a model and, if needed, a key. Or open the recorded run.';
+    $('run-status').textContent = freeModel ? 'Choose a model first: use the free demo model, or enter your own. Or open the recorded run.' : 'Live runs use your own model. Enter an OpenAI-compatible base URL, a model and, if needed, a key. Or open the recorded run.';
     $('router').focus();
     return;
   }
@@ -636,7 +636,9 @@ $('run-live').addEventListener('click', async () => {
     $('run-status').textContent = `Live run · ${run.model} · ${(run.elapsedMs / 1000).toFixed(1)} s · ${run.modelCalls} model calls.`;
     render(run);
   } catch (error) {
-    $('run-status').textContent = `Run stopped: ${error.message}`;
+    // The free model's own message ("today's limit", "busy") is plain words: show it without the HTTP wrapper.
+    const freeMessage = usingFreeModel() && /LLM HTTP (429|502|503)/.test(error.message) ? (() => { try { return JSON.parse(error.message.replace(/^LLM HTTP \d+: /, '')).error.message; } catch { return null; } })() : null;
+    $('run-status').textContent = freeMessage ?? `Run stopped: ${error.message}`;
     setState('main', 'Stopped', 'bad');
     log(`error ${error.message}`);
   } finally { button.disabled = false; }
@@ -681,6 +683,7 @@ $('download-receipt').addEventListener('click', async () => {
   status.dataset.tone = '';
   status.textContent = 'Re-running each site’s plan in the sandbox before sealing the receipt…';
   try {
+    if (!await ensureSites()) throw new Error('sealing a receipt re-runs the publishers’ code from their sites, and you did not allow that.');
     const receiptSites = {};
     for (const key of ['air', 'clinic']) {
       const answer = run.answers[key];
@@ -745,7 +748,9 @@ async function checkPrivateReceipt(receipt) {
     : `${receipt.publisher ?? 'The receipt’s publisher'} is not one of this desk’s sites, so there is no published key to check its signatures against.`);
   const releases = [];
   if (receipt.format === PRIVATE_FORMAT_V1) add(false, 'This receipt uses the old format, whose signatures cover each release but not the plan beside it, so the plans it shows are not proven. Ask the publisher for a new receipt.');
-  for (const entry of receipt.releases.slice(0, 20)) {
+  const tooMany = releaseCountProblem(receipt.releases.length);
+  if (tooMany) add(false, tooMany);
+  for (const entry of receipt.releases.slice(0, PRIVATE_RELEASE_LIMIT)) {
     let ok = false;
     // The signature covers the plan, the time and the body together: changing any one of them breaks it.
     const message = signedMessage({ route: '/plan', request: { plan: entry.plan }, issuedAt: entry.issuedAt, body: entry.body });
@@ -866,6 +871,26 @@ if (['127.0.0.1', 'localhost'].includes(location.hostname)) {
   $('model').value = 'qwen2.5:7b';
 }
 
+// The free demo model: a proxy this site runs, holding its own Gemini key, so a visitor can run live without a key.
+// free-model.json names it; nothing is contacted until the visitor presses Run live. The recorded run stays the fallback.
+let freeModel = null;
+const usingFreeModel = () => Boolean(freeModel && $('router').value.trim() === freeModel.baseUrl && $('model').value.trim() === freeModel.model);
+function useFreeModel() {
+  $('router').value = freeModel.baseUrl;
+  $('model').value = freeModel.model;
+  $('key').value = '';
+  $('run-status').textContent = `Free demo model selected: ${freeModel.model} through ${new URL(freeModel.baseUrl).host}. Press Run live, or open the recorded run.`;
+}
+fetch('./free-model.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : null).then(config => {
+  if (!config?.enabled || !/^https:\/\//.test(config.baseUrl ?? '') || !config.model) return;
+  freeModel = { baseUrl: config.baseUrl.replace(/\/$/, ''), model: config.model };
+  $('free-model').hidden = false;
+  $('free-model-text').textContent = `Questions go to ${config.provider ?? 'the site’s proxy'} (${new URL(freeModel.baseUrl).host}).`;
+  $('use-free-model').addEventListener('click', useFreeModel);
+  // On the public site, start with the free model filled in, so Run live works for anyone.
+  if (!$('router').value.trim() && !$('model').value.trim()) useFreeModel();
+}).catch(() => {});
+
 // Page load contacts no other site. The panel names them and waits for the visitor.
 $('main-origin').textContent = location.host;
 readSiteUrls().then(urls => { $('consent-origins').textContent = Object.values(urls).map(url => new URL(url).host).join(' and '); }).catch(() => {});
@@ -975,7 +1000,8 @@ $('open-site-load').addEventListener('click', async () => {
   } catch (error) { openSite = null; $('open-site-run').disabled = true; $('open-site-result').dataset.tone = 'bad'; $('open-site-result').textContent = `Could not load that site: ${error.message}`; }
 });
 $('open-site-run').addEventListener('click', async () => {
-  if (!openSite) return;
+  // Only a site the visitor allowed when loading it (openSite is set only after that) is contacted again.
+  if (!openSite || !consent.approved(openSite.origin)) return;
   $('open-site-result').textContent = 'Running its pinned code in the sandbox…';
   $('open-site-table').hidden = true;
   try {
