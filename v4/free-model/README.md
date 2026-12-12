@@ -12,12 +12,15 @@ What it enforces (`proxy.mjs`, tested in `v4/tests/free-model.test.mjs`):
   - per visitor per day (`PER_VISITOR_DAILY`). A visitor is their IPv4 address, or their IPv6 /64 network, since one
     IPv6 user usually holds a whole /64. It is stored only as a hash with the day; no address, question or answer is
     stored or logged.
-  - for everyone per hour (`GLOBAL_HOURLY`), so one person cannot use up the whole day: at most one hour's share,
-    and the next hour has room again.
+  - per IPv6 /48 per day: three visitors' worth, so swapping /64s inside one /48 does not multiply the allowance.
+  - for everyone per hour (`GLOBAL_HOURLY`). One visitor is held to at most a third of an hour, so others always get
+    answers that hour. Someone using many separate networks for many hours can still use up a day; the recorded run
+    stays free for everyone when that happens.
   - for everyone per day (`GLOBAL_DAILY`). Keep it under the free tier's daily limit for the model.
   - During the judging window (`JUDGING_START` to `JUDGING_END`, default Taipei 1/12 02:00 to 1/19 09:00) each
     visitor gets `JUDGING_PER_VISITOR_DAILY` and the hourly limit is `JUDGING_GLOBAL_HOURLY`.
-  - A call Google does not answer is not counted. When Google's own daily free quota runs out, the page says so
+  - A call Google could not serve (an outage, a network error or its own rate limit) is not counted. A request Google
+    rejects as malformed is counted, and the proxy checks the request's settings before anything goes to Google. When Google's own daily free quota runs out, the page says so
     instead of "try again in a minute".
 - No Turnstile or judge code: either would add a step (or a third-party script and a contact with another site
   before consent) for judges, and the rules ask for access "without any restriction". The hourly limit and the
@@ -32,7 +35,8 @@ What it enforces (`proxy.mjs`, tested in `v4/tests/free-model.test.mjs`):
 2. From this folder: `npx wrangler login`, then `npx wrangler secret put GEMINI_API_KEY` (paste the key when asked),
    then `npx wrangler deploy`. Wrangler prints the Worker's address, for example
    `https://covenant-free-model.<your-subdomain>.workers.dev`.
-3. Check it: open `<that address>/health`; it should say `"enabled":true`.
+3. Check it: open `<that address>/health`; it should say `"ok":true`, `"enabled":true` and no `problems`
+   (a mistyped setting, such as the judging window, is listed there and switches the proxy off).
 4. In `v4/public/main/free-model.json`, set `"enabled": true` and `"baseUrl": "<that address>/v1"`, then deploy the desk.
 
 ## Moving to a paid key later

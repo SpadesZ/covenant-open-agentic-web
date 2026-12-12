@@ -56,10 +56,10 @@ test('the judging window (Taipei 1/12 02:00 to 1/19 09:00) uses its own, higher 
   assert.equal(limitsAt(config, config.judgingStart).judging, true);
 });
 
-test('a failed upstream call does not use up anyone’s allowance', async () => {
+test('an upstream outage or network error does not use up anyone’s allowance (a malformed request does, see review 3)', async () => {
   const counter = store();
   const config = readConfig({ GEMINI_API_KEY: 'k', PER_VISITOR_DAILY: '2', GLOBAL_DAILY: '10', GLOBAL_HOURLY: '10' });
-  for (const fail of [async () => new Response('x', { status: 500 }), async () => { throw new Error('network'); }, async () => new Response('{}', { status: 400 })]) {
+  for (const fail of [async () => new Response('x', { status: 500 }), async () => { throw new Error('network'); }, async () => new Response('{}', { status: 503 })]) {
     assert.notEqual((await handleRequest(chat('192.0.2.7'), config, { counter, fetchImpl: fail, now: BEFORE })).status, 200);
   }
   assert.ok([...counter.map.values()].every(value => value === 0), 'all counts back to zero');

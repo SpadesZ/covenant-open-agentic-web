@@ -19,8 +19,18 @@ export const MESSAGES = {
 
 /** Read the Worker's settings, with safe defaults. */
 export function readConfig(env = {}) {
+  const problems = [];
   const number = (value, fallback) => { const n = Number.parseInt(value, 10); return Number.isFinite(n) && n >= 0 ? n : fallback; };
+  const time = (name, fallback) => {
+    const value = Date.parse(env[name] || fallback);
+    if (Number.isNaN(value)) problems.push(`${name} is not a valid time (use the form 2027-01-11T18:00:00Z).`);
+    return value;
+  };
+  const judgingStart = time('JUDGING_START', '2027-01-11T18:00:00Z');
+  const judgingEnd = time('JUDGING_END', '2027-01-19T01:00:00Z');
+  if (!problems.length && judgingEnd <= judgingStart) problems.push('JUDGING_END must be after JUDGING_START.');
   return {
+    problems,
     enabled: String(env.FREE_MODEL_ENABLED ?? 'true') !== 'false',
     key: env.GEMINI_API_KEY || '',
     model: env.MODEL || 'gemini-3.5-flash-lite',
@@ -29,13 +39,30 @@ export function readConfig(env = {}) {
     globalDaily: number(env.GLOBAL_DAILY, 800),
     globalHourly: number(env.GLOBAL_HOURLY, 100),
     // The judging window (rules: free and unrestricted until judging ends). Default: Taipei 1/12 02:00 to 1/19 09:00.
-    judgingStart: Date.parse(env.JUDGING_START || '2027-01-11T18:00:00Z'),
-    judgingEnd: Date.parse(env.JUDGING_END || '2027-01-19T01:00:00Z'),
-    judgingPerVisitorDaily: number(env.JUDGING_PER_VISITOR_DAILY, 150),
+    judgingStart,
+    judgingEnd,
+    judgingPerVisitorDaily: number(env.JUDGING_PER_VISITOR_DAILY, 50),
     judgingGlobalHourly: number(env.JUDGING_GLOBAL_HOURLY, 150),
     maxBodyBytes: number(env.MAX_BODY_BYTES, 200_000),
     maxTokens: number(env.MAX_TOKENS, 2048)
   };
+}
+
+const ROLES = new Set(['system', 'user', 'assistant', 'tool']);
+/** Check the request's settings here, so a request Google would reject never reaches it with the site's key. */
+export function checkFields(body) {
+  if (body.messages.length > 100) return 'too many messages.';
+  for (const message of body.messages) {
+    if (!message || typeof message !== 'object' || !ROLES.has(message.role)) return 'a message has an unknown role.';
+    const content = message.content;
+    if (!(typeof content === 'string' || content === null || (Array.isArray(content) && content.every(part => part && typeof part === 'object' && part.type === 'text' && typeof part.text === 'string')))) return 'a message has content that is not text.';
+    if (message.role === 'assistant' && message.content === null && !Array.isArray(message.tool_calls)) return 'an empty message.';
+  }
+  if ('stream' in body && typeof body.stream !== 'boolean') return 'stream must be true or false.';
+  if ('temperature' in body && !(typeof body.temperature === 'number' && body.temperature >= 0 && body.temperature <= 2)) return 'temperature must be a number from 0 to 2.';
+  if ('tools' in body && !(Array.isArray(body.tools) && body.tools.length <= 20 && body.tools.every(tool => tool?.type === 'function' && typeof tool.function?.name === 'string'))) return 'tools must be up to 20 functions.';
+  if ('tool_choice' in body && !(['auto', 'none', 'required'].includes(body.tool_choice) || (body.tool_choice?.type === 'function' && typeof body.tool_choice.function?.name === 'string'))) return 'tool_choice is not one the model accepts.';
+  return null;
 }
 
 const today = now => new Date(now).toISOString().slice(0, 10);
@@ -44,12 +71,10 @@ const thisHour = now => new Date(now).toISOString().slice(0, 13);
 /** The limits that hold at a moment: higher per visitor, and per hour, during the judging window. */
 export function limitsAt(config, now) {
   const judging = now >= config.judgingStart && now < config.judgingEnd;
-  return {
-    judging,
-    perVisitor: judging ? config.judgingPerVisitorDaily : config.perVisitorDaily,
-    hourly: judging ? Math.max(config.judgingGlobalHourly, config.globalHourly) : config.globalHourly,
-    daily: config.globalDaily
-  };
+  const hourly = judging ? Math.max(config.judgingGlobalHourly, config.globalHourly) : config.globalHourly;
+  // One visitor may never take more than a third of an hour, whatever the settings say, so others always get answers.
+  const perVisitor = Math.min(judging ? config.judgingPerVisitorDaily : config.perVisitorDaily, Math.floor(hourly / 3));
+  return { judging, perVisitor, perGroup: perVisitor * 3, hourly, daily: config.globalDaily };
 }
 
 /**
@@ -73,6 +98,16 @@ async function sha256(text) {
   return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
 }
 
+/**
+ * The larger network an IPv6 visitor belongs to (/48, often one site or customer), so swapping /64s inside it does not
+ * multiply the allowance. IPv4 has none: many people can share one IPv4 address or block.
+ */
+export function groupOf(ip) {
+  const network = networkOf(ip);
+  if (!network.endsWith('::/64')) return null;
+  return `${network.slice(0, -5).split(':').slice(0, 3).join(':')}::/48`;
+}
+
 /** A visitor's counter key: the address is hashed with the day, so the store never holds an IP address. */
 export async function visitorKey(ip, day) { return `v:${day}:${(await sha256(`${day}|${networkOf(ip)}`)).slice(0, 32)}`; }
 
@@ -94,12 +129,12 @@ export async function handleRequest(request, config, { counter, fetchImpl = fetc
   const origin = request.headers.get('Origin') || '';
   const allowed = config.origins.has(origin);
 
-  if (url.pathname === '/health') return new Response(JSON.stringify({ ok: true, enabled: config.enabled && Boolean(config.key), model: config.model }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...(allowed ? cors(origin) : {}) } });
+  if (url.pathname === '/health') return new Response(JSON.stringify({ ok: !config.problems?.length, enabled: config.enabled && Boolean(config.key) && !config.problems?.length, model: config.model, judging: limitsAt(config, now).judging, problems: config.problems ?? [] }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...(allowed ? cors(origin) : {}) } });
   if (url.pathname !== '/v1/chat/completions') return error(404, 'Not found.');
   if (!allowed) return error(403, 'This free demo model only answers the Covenant site.');
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
   if (request.method !== 'POST') return error(405, 'Use POST.', cors(origin));
-  if (!config.enabled || !config.key) return error(503, MESSAGES.off, cors(origin));
+  if (!config.enabled || !config.key || config.problems?.length) return error(503, MESSAGES.off, cors(origin));
 
   const declared = Number(request.headers.get('Content-Length') || 0);
   if (declared > config.maxBodyBytes) return error(413, 'The request is too large for the free demo model.', cors(origin));
@@ -108,6 +143,8 @@ export async function handleRequest(request, config, { counter, fetchImpl = fetc
   let body;
   try { body = JSON.parse(raw); } catch { return error(400, 'The request is not valid JSON.', cors(origin)); }
   if (!body || typeof body !== 'object' || !Array.isArray(body.messages) || !body.messages.length) return error(400, 'The request has no messages.', cors(origin));
+  const invalid = checkFields(body);
+  if (invalid) return error(400, `The free demo model cannot take this request: ${invalid}`, cors(origin));
   if (body.model !== config.model) return error(400, `The free demo model is ${config.model}. Use that model ID, or your own key for another model.`, cors(origin));
 
   // Only the fields a chat request needs go on, with a cap on the answer length.
@@ -122,10 +159,13 @@ export async function handleRequest(request, config, { counter, fetchImpl = fetc
   const visitor = await visitorKey(request.headers.get('CF-Connecting-IP'), day);
   const hour = `h:${thisHour(now)}`;
   const all = `all:${day}`;
-  const keys = [visitor, hour, all];
-  const taken = await counter.take(keys, { [visitor]: limits.perVisitor, [hour]: limits.hourly, [all]: limits.daily });
-  if (!taken.ok) return error(429, taken.key === visitor ? MESSAGES.dailyVisitor : taken.key === hour ? MESSAGES.hourAll : MESSAGES.dailyAll, { ...cors(origin), 'Retry-After': taken.key === hour ? '600' : '3600' });
-  // A call Google did not answer is not counted against anyone.
+  const ip = request.headers.get('CF-Connecting-IP');
+  const group = groupOf(ip) ? `g:${day}:${(await sha256(`${day}|${groupOf(ip)}`)).slice(0, 32)}` : null;
+  const keys = [visitor, ...(group ? [group] : []), hour, all];
+  const taken = await counter.take(keys, { [visitor]: limits.perVisitor, ...(group ? { [group]: limits.perGroup } : {}), [hour]: limits.hourly, [all]: limits.daily });
+  if (!taken.ok) return error(429, taken.key === visitor || taken.key === group ? MESSAGES.dailyVisitor : taken.key === hour ? MESSAGES.hourAll : MESSAGES.dailyAll, { ...cors(origin), 'Retry-After': taken.key === hour ? '600' : '3600' });
+  // A call Google could not serve (outage, network, its own rate limit) is not counted against anyone. A request Google
+  // rejects as malformed is counted, so it cannot be repeated without limit with the site's key.
   const refund = async () => { try { await counter.giveBack?.(keys); } catch { /* counting is best effort */ } };
 
   let upstream;
@@ -139,7 +179,7 @@ export async function handleRequest(request, config, { counter, fetchImpl = fetc
     const detail = await upstream.text().catch(() => '');
     return /PerDay/i.test(detail) ? error(429, MESSAGES.dailyAll, { ...cors(origin), 'Retry-After': '3600' }) : error(429, MESSAGES.busy, { ...cors(origin), 'Retry-After': '60' });
   }
-  if (!upstream.ok) { await refund(); return error(502, MESSAGES.upstream, cors(origin)); }
+  if (!upstream.ok) { if (upstream.status >= 500) await refund(); return error(502, MESSAGES.upstream, cors(origin)); }
 
   return new Response(upstream.body, { status: 200, headers: { 'Content-Type': upstream.headers.get('Content-Type') || 'text/event-stream', 'Cache-Control': 'no-store', 'X-Nsdeploy-LLM-Route': 'covenant-free-demo', 'Access-Control-Expose-Headers': 'X-Nsdeploy-LLM-Route', ...cors(origin) } });
 }

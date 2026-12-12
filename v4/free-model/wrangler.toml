@@ -8,8 +8,8 @@ compatibility_date = "2026-12-01"
 FREE_MODEL_ENABLED = "true"
 MODEL = "gemini-3.5-flash-lite"
 ALLOWED_ORIGINS = "https://covenant-data-desk.pages.dev"
-# Model calls per visitor per day (one question uses about 3 to 6 calls).
-PER_VISITOR_DAILY = "60"
+# Model calls per visitor per day (one question uses about 3 to 6 calls). Held to at most a third of the hourly limit.
+PER_VISITOR_DAILY = "30"
 # Model calls for everyone per day. Keep it under the free tier's daily limit for the model (AI Studio shows it).
 GLOBAL_DAILY = "800"
 # Model calls for everyone per hour, so one network can use at most one hour's share.
@@ -17,7 +17,7 @@ GLOBAL_HOURLY = "100"
 # Judging window (rules: free and unrestricted until judging ends): Taipei 2027-01-12 02:00 to 2027-01-19 09:00.
 JUDGING_START = "2027-01-11T18:00:00Z"
 JUDGING_END = "2027-01-19T01:00:00Z"
-JUDGING_PER_VISITOR_DAILY = "150"
+JUDGING_PER_VISITOR_DAILY = "50"
 JUDGING_GLOBAL_HOURLY = "150"
 MAX_TOKENS = "2048"
 

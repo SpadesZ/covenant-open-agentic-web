@@ -637,8 +637,8 @@ $('run-live').addEventListener('click', async () => {
     render(run);
   } catch (error) {
     // The free model's own message ("today's limit", "busy") is plain words: show it without the HTTP wrapper.
-    const freeMessage = usingFreeModel() && /LLM HTTP (429|502|503)/.test(error.message) ? (() => { try { return JSON.parse(error.message.replace(/^LLM HTTP \d+: /, '')).error.message; } catch { return null; } })() : null;
-    $('run-status').textContent = freeMessage ?? (usingFreeModel() ? `The free demo model could not answer (${error.message}). Open the recorded run, or add your own key under Model settings.` : `Run stopped: ${error.message}`);
+    const freeMessage = usingFreeModel() && /LLM HTTP \d{3}/.test(error.message) ? (() => { try { return JSON.parse(error.message.replace(/^LLM HTTP \d+: /, '')).error.message; } catch { return null; } })() : null;
+    $('run-status').textContent = freeMessage ? (/recorded run/.test(freeMessage) ? freeMessage : `${freeMessage} Open the recorded run, or add your own key under Model settings.`) : (usingFreeModel() ? `The free demo model could not answer (${error.message}). Open the recorded run, or add your own key under Model settings.` : `Run stopped: ${error.message}`);
     setState('main', 'Stopped', 'bad');
     log(`error ${error.message}`);
   } finally { button.disabled = false; }
