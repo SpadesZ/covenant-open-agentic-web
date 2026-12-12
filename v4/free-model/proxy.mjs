@@ -20,7 +20,20 @@ export const MESSAGES = {
 /** Read the Worker's settings, with safe defaults. */
 export function readConfig(env = {}) {
   const problems = [];
-  const number = (value, fallback) => { const n = Number.parseInt(value, 10); return Number.isFinite(n) && n >= 0 ? n : fallback; };
+  // A setting that is set but mistyped (such as "1OO" with letter O) is reported and switches the proxy off, so a deploy
+  // never runs on a silently different limit. A setting left out uses its default.
+  const number = (name, fallback) => {
+    if (env[name] === undefined) return fallback;
+    if (!/^\d+$/.test(String(env[name]).trim())) { problems.push(`${name} must be a whole number of 0 or more, not ${JSON.stringify(env[name])}.`); return fallback; }
+    return Number.parseInt(env[name], 10);
+  };
+  const enabledText = String(env.FREE_MODEL_ENABLED ?? 'true');
+  if (!['true', 'false'].includes(enabledText)) problems.push(`FREE_MODEL_ENABLED must be "true" or "false", not ${JSON.stringify(enabledText)}.`);
+  const origins = String(env.ALLOWED_ORIGINS || 'https://covenant-data-desk.pages.dev').split(',').map(item => item.trim()).filter(Boolean);
+  for (const origin of origins) {
+    let parsed = null; try { parsed = new URL(origin).origin; } catch { /* reported below */ }
+    if (parsed !== origin) problems.push(`ALLOWED_ORIGINS has ${JSON.stringify(origin)}; each entry must be like https://covenant-data-desk.pages.dev (no path or ending slash).`);
+  }
   const time = (name, fallback) => {
     const value = Date.parse(env[name] || fallback);
     if (Number.isNaN(value)) problems.push(`${name} is not a valid time (use the form 2027-01-11T18:00:00Z).`);
@@ -28,24 +41,34 @@ export function readConfig(env = {}) {
   };
   const judgingStart = time('JUDGING_START', '2027-01-11T18:00:00Z');
   const judgingEnd = time('JUDGING_END', '2027-01-19T01:00:00Z');
-  if (!problems.length && judgingEnd <= judgingStart) problems.push('JUDGING_END must be after JUDGING_START.');
-  return {
+  if (Number.isFinite(judgingStart) && Number.isFinite(judgingEnd) && judgingEnd <= judgingStart) problems.push('JUDGING_END must be after JUDGING_START.');
+  const config = {
     problems,
-    enabled: String(env.FREE_MODEL_ENABLED ?? 'true') !== 'false',
+    enabled: enabledText === 'true',
     key: env.GEMINI_API_KEY || '',
     model: env.MODEL || 'gemini-3.5-flash-lite',
-    origins: new Set(String(env.ALLOWED_ORIGINS || 'https://covenant-data-desk.pages.dev').split(',').map(item => item.trim()).filter(Boolean)),
-    perVisitorDaily: number(env.PER_VISITOR_DAILY, 60),
-    globalDaily: number(env.GLOBAL_DAILY, 800),
-    globalHourly: number(env.GLOBAL_HOURLY, 100),
+    origins: new Set(origins),
+    perVisitorDaily: number('PER_VISITOR_DAILY', 30),
+    globalDaily: number('GLOBAL_DAILY', 800),
+    globalHourly: number('GLOBAL_HOURLY', 100),
     // The judging window (rules: free and unrestricted until judging ends). Default: Taipei 1/12 02:00 to 1/19 09:00.
     judgingStart,
     judgingEnd,
-    judgingPerVisitorDaily: number(env.JUDGING_PER_VISITOR_DAILY, 50),
-    judgingGlobalHourly: number(env.JUDGING_GLOBAL_HOURLY, 150),
-    maxBodyBytes: number(env.MAX_BODY_BYTES, 200_000),
-    maxTokens: number(env.MAX_TOKENS, 2048)
+    judgingPerVisitorDaily: number('JUDGING_PER_VISITOR_DAILY', 50),
+    judgingGlobalHourly: number('JUDGING_GLOBAL_HOURLY', 150),
+    maxBodyBytes: number('MAX_BODY_BYTES', 200_000),
+    maxTokens: number('MAX_TOKENS', 2048)
   };
+  // With fewer than 3 calls an hour, the one-third rule leaves every visitor with 0 calls.
+  for (const name of ['GLOBAL_HOURLY', 'JUDGING_GLOBAL_HOURLY']) if (env[name] !== undefined && /^\d+$/.test(String(env[name]).trim()) && Number(env[name]) < 3) problems.push(`${name} must be 3 or more, or every visitor gets 0 calls.`);
+  if (config.maxTokens < 1) problems.push('MAX_TOKENS must be 1 or more.');
+  return config;
+}
+
+/** The limits in force in normal times and in the judging window, shown on /health so a deploy can be checked at a glance. */
+export function limitsSummary(config) {
+  const pick = ({ perVisitor, perGroup, hourly, daily }) => ({ perVisitor, perGroup, hourly, daily });
+  return { normal: pick(limitsAt(config, config.judgingStart - 1)), judging: pick(limitsAt(config, config.judgingStart)) };
 }
 
 const ROLES = new Set(['system', 'user', 'assistant', 'tool']);
@@ -74,7 +97,8 @@ export function limitsAt(config, now) {
   const hourly = judging ? Math.max(config.judgingGlobalHourly, config.globalHourly) : config.globalHourly;
   // One visitor may never take more than a third of an hour, whatever the settings say, so others always get answers.
   const perVisitor = Math.min(judging ? config.judgingPerVisitorDaily : config.perVisitorDaily, Math.floor(hourly / 3));
-  return { judging, perVisitor, perGroup: perVisitor * 3, hourly, daily: config.globalDaily };
+  // An IPv6 /48 gets three visitors' worth, but always under half the hour, so other judges are still answered.
+  return { judging, perVisitor, perGroup: Math.min(perVisitor * 3, Math.ceil(hourly / 2) - 1), hourly, daily: config.globalDaily };
 }
 
 /**
@@ -129,8 +153,11 @@ export async function handleRequest(request, config, { counter, fetchImpl = fetc
   const origin = request.headers.get('Origin') || '';
   const allowed = config.origins.has(origin);
 
-  if (url.pathname === '/health') return new Response(JSON.stringify({ ok: !config.problems?.length, enabled: config.enabled && Boolean(config.key) && !config.problems?.length, model: config.model, judging: limitsAt(config, now).judging, problems: config.problems ?? [] }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...(allowed ? cors(origin) : {}) } });
+  if (url.pathname === '/health') return new Response(JSON.stringify({ ok: !config.problems?.length, enabled: config.enabled && Boolean(config.key) && !config.problems?.length, model: config.model, judging: limitsAt(config, now).judging, limits: limitsSummary(config), problems: config.problems ?? [] }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...(allowed ? cors(origin) : {}) } });
   if (url.pathname !== '/v1/chat/completions') return error(404, 'Not found.');
+  // A mistyped setting switches the proxy off for everyone, with the plain "switched off" text the page can show, even
+  // when the mistake is in ALLOWED_ORIGINS. The answer holds no data, so it may be read from any page.
+  if (config.problems?.length) return request.method === 'OPTIONS' ? new Response(null, { status: 204, headers: cors(origin) }) : error(503, MESSAGES.off, cors(origin));
   if (!allowed) return error(403, 'This free demo model only answers the Covenant site.');
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
   if (request.method !== 'POST') return error(405, 'Use POST.', cors(origin));
@@ -152,8 +179,8 @@ export async function handleRequest(request, config, { counter, fetchImpl = fetc
   const asked = Number(body.max_tokens);
   forward.max_tokens = Number.isInteger(asked) && asked > 0 ? Math.min(asked, config.maxTokens) : config.maxTokens;
 
-  // Three counters: this visitor's network today, everyone this hour, everyone today. The hourly one means a single
-  // network can use at most one hour's share, and the next hour has room for others again.
+  // Counters: this visitor's network today, its IPv6 /48 today, everyone this hour, everyone today. One visitor gets at
+  // most a third of an hour and one /48 under half, so others are still answered that hour.
   const day = today(now);
   const limits = limitsAt(config, now);
   const visitor = await visitorKey(request.headers.get('CF-Connecting-IP'), day);
@@ -164,9 +191,11 @@ export async function handleRequest(request, config, { counter, fetchImpl = fetc
   const keys = [visitor, ...(group ? [group] : []), hour, all];
   const taken = await counter.take(keys, { [visitor]: limits.perVisitor, ...(group ? { [group]: limits.perGroup } : {}), [hour]: limits.hourly, [all]: limits.daily });
   if (!taken.ok) return error(429, taken.key === visitor || taken.key === group ? MESSAGES.dailyVisitor : taken.key === hour ? MESSAGES.hourAll : MESSAGES.dailyAll, { ...cors(origin), 'Retry-After': taken.key === hour ? '600' : '3600' });
-  // A call Google could not serve (outage, network, its own rate limit) is not counted against anyone. A request Google
-  // rejects as malformed is counted, so it cannot be repeated without limit with the site's key.
-  const refund = async () => { try { await counter.giveBack?.(keys); } catch { /* counting is best effort */ } };
+  // A call Google could not serve (outage, network) is not counted against anyone. When Google rate-limits, only the
+  // shared hour and day totals are refunded: the visitor's own counters keep it, so nobody can loop on the site's key.
+  // A request Google rejects as malformed is counted in full.
+  const refundKeys = async list => { try { await counter.giveBack?.(list); } catch { /* counting is best effort */ } };
+  const refund = () => refundKeys(keys);
 
   let upstream;
   try {
@@ -174,7 +203,7 @@ export async function handleRequest(request, config, { counter, fetchImpl = fetc
     upstream = await fetchImpl(UPSTREAM, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${config.key}` }, body: JSON.stringify(forward) });
   } catch { await refund(); return error(502, MESSAGES.upstream, cors(origin)); }
   if (upstream.status === 429) {
-    await refund();
+    await refundKeys([hour, all]);
     // Google's free tier has per-minute and per-day quotas; only the per-minute one is worth waiting for.
     const detail = await upstream.text().catch(() => '');
     return /PerDay/i.test(detail) ? error(429, MESSAGES.dailyAll, { ...cors(origin), 'Retry-After': '3600' }) : error(429, MESSAGES.busy, { ...cors(origin), 'Retry-After': '60' });

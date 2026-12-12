@@ -12,7 +12,7 @@ ALLOWED_ORIGINS = "https://covenant-data-desk.pages.dev"
 PER_VISITOR_DAILY = "30"
 # Model calls for everyone per day. Keep it under the free tier's daily limit for the model (AI Studio shows it).
 GLOBAL_DAILY = "800"
-# Model calls for everyone per hour, so one network can use at most one hour's share.
+# Model calls for everyone per hour. One visitor gets at most a third of it, one IPv6 /48 under half.
 GLOBAL_HOURLY = "100"
 # Judging window (rules: free and unrestricted until judging ends): Taipei 2027-01-12 02:00 to 2027-01-19 09:00.
 JUDGING_START = "2027-01-11T18:00:00Z"

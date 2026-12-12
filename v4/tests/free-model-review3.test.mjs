@@ -53,7 +53,9 @@ test('review 3.2: a request Google rejects as malformed is counted; only outages
   for (const [status, label] of [[500, '5xx'], [503, '5xx'], [429, 'rate limit']]) {
     const fresh = store();
     for (let i = 0; i < 5; i++) await handleRequest(chat('198.51.100.21'), config, { counter: fresh, fetchImpl: async () => new Response('{}', { status }), now: BEFORE });
-    assert.ok([...fresh.map.values()].every(value => value === 0), `${label} is refunded`);
+    // Since review 4 (D2), a Google rate limit refunds only the shared hour and day totals; see free-model-review4.test.mjs.
+    const shared = [...fresh.map.entries()].filter(([key]) => status !== 429 || key.startsWith('h:') || key.startsWith('all:'));
+    assert.ok(shared.every(([, value]) => value === 0), `${label} is refunded`);
   }
 });
 
