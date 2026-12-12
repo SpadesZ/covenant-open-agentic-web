@@ -9,7 +9,7 @@ Built for the Open Agentic Web Challenge.
 
 ## Try it in two minutes, no model needed
 
-1. Open the data desk. The cards show each site's publisher, terms and the SHA-384 hash pinning its code.
+1. Open the data desk. It contacts no other site until you select **Allow and load their terms**, which names the two data sites and why. The cards then show each site's publisher, terms and the SHA-384 hash pinning its code.
 2. Keep the first question and select **Open recorded run** (recorded live with gemini-3.5-flash-lite). Every figure in the answer is checked; select a green figure, then **Re-derive in the publisher's sandbox**: your browser fetches that site's code, checks its hash, re-runs the plan and gets the same row fingerprint.
 3. **See a wrong answer caught** swaps two districts' figures in a copy of the answer: both turn red, and the copy gets no receipt.
 4. **Try the clinic's code yourself** sends three plans straight to the clinic's pinned code: a patient list is refused, a week × age band × sex split hides every group, district totals are released.
@@ -43,7 +43,7 @@ node --test v4/tests/*.test.mjs
 
 `v4/build-origins.json` records the production build. To deploy elsewhere, build with your own origins (`--main`, `--air`, `--clinic`, `--library`, `--model`); each site must be on its own origin, and the desk's `vendor/runtime/sandbox-worker.js` must be served with `Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'`. The build writes a `_headers` file per site for Cloudflare Pages.
 
-Private rows: `node v4/tessera-pack/serve-private.mjs --site v4/public/clinic --port 8830 --budget 20` serves the same bundle with Ed25519-signed releases and a per-caller budget. `demo-private.mjs` generates a fresh demo key when none is given; the key behind the deployed clinic's `/.well-known/tessera-key` and the sample receipt in `evidence/` is not in this repository.
+Private rows: `node v4/tessera-pack/serve-private.mjs --site v4/public/clinic --port 8830 --budget 20` serves the same bundle with Ed25519-signed releases and a per-caller budget. Each signature covers the plan, the time and the release together, and `/trace` answers only for groups that caller was released. `demo-private.mjs` generates a fresh demo key when none is given; the key behind the clinic's `/.well-known/tessera-key` and `v4/public/main/private-receipt-sample.json` is not in this repository. `evidence/private-receipt-sample.json` is the earlier v1 receipt, kept as a record; the desk now reads it as an old format whose plans are not covered by the signature.
 
 ## Data
 

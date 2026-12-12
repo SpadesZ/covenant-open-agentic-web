@@ -18,5 +18,8 @@ export function writeNetwork(dir, { brand, name, network, allowedPeers = [], cod
     linking: { protocol: 'nsdeploy-link/v1', exports: [{ network: name, front_man: name, aliases: [name], url: name }], imports: [], link_updates: { mode: 'browser-local' } }
   };
   if (codedTools) manifest.coded_tools = codedTools;
+  // MVP Profile 0.2 §3.3: links.json is one of the minimum public files. These networks name their peers by full URL,
+  // so there are no symbolic references to bind; the file still says so, and a runtime that reads it gets valid JSON.
+  fs.writeFileSync(path.join(dir, 'links.json'), JSON.stringify({ version: 1, networks: { [name]: {} } }, null, 2) + '\n');
   fs.writeFileSync(path.join(dir, 'agent-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 }

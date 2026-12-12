@@ -5,7 +5,15 @@ async (page) => {
   const shots = 'v4/screenshots'; // relative to the repository root
   const expect = (condition, message) => { if (!condition) throw new Error(message); };
   await page.setViewportSize({ width: 1280, height: 900 });
+  const peerRequests = [];
+  page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:8821/')) peerRequests.push(request.url()); });
   await page.goto('http://127.0.0.1:8821/');
+  await page.waitForLoadState('networkidle');
+  // Consent before contact (C-03): nothing is fetched from the data sites until the visitor allows it.
+  expect(!peerRequests.length, `No other site may be contacted before consent: ${peerRequests.join(', ')}`);
+  expect(await page.locator('#consent-panel').isVisible(), 'The consent panel names the data sites before any contact');
+  await page.screenshot({ path: `${shots}/main-consent.png`, fullPage: true });
+  await page.locator('#consent-allow').click();
   await page.waitForFunction(() => document.querySelector('#site-clinic [data-field=state]').textContent === 'Terms loaded');
   await page.screenshot({ path: `${shots}/main-start.png`, fullPage: true });
   expect(!(await page.locator('#results').isVisible()), 'Empty result sections show before any run');

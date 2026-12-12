@@ -148,7 +148,7 @@ test('another agent can use a site with no web page: the pin is checked, then th
 test('a private server signs each release; a caller holding the pinned key can prove later it was released unchanged', async () => {
   const crypto = await import('node:crypto');
   const { loadBundle, createServer } = await import('../tessera-pack/serve-private.mjs');
-  const { queryPrivate, verifySigned } = await import('../tessera-pack/query-site.mjs');
+  const { queryPrivate, verifyRelease } = await import('../tessera-pack/query-site.mjs');
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-signed-'));
   packSite({ name: 'library', terms, rows, out });
   const { privateKey } = crypto.generateKeyPairSync('ed25519');
@@ -160,8 +160,8 @@ test('a private server signs each release; a caller holding the pinned key can p
     const plan = { groupBy: ['branch'], measures: [{ fn: 'count' }] };
     const { release, signed } = await queryPrivate(url, plan, { caller: 'agent-1', publicKey });
     assert.equal(release.refused, false);
-    assert.equal(verifySigned(signed.body, signed.signature, publicKey), true, 'the signed body verifies later, without the server');
-    assert.equal(verifySigned(signed.body.replace(/"count":(\d+)/, (_, n) => `"count":${Number(n) + 1}`), signed.signature, publicKey), false, 'a changed figure no longer verifies');
+    assert.equal(verifyRelease(signed, publicKey), true, 'the signed release verifies later, without the server');
+    assert.equal(verifyRelease({ ...signed, body: signed.body.replace(/"count":(\d+)/, (_, n) => `"count":${Number(n) + 1}`) }, publicKey), false, 'a changed figure no longer verifies');
     const other = crypto.generateKeyPairSync('ed25519').publicKey.export({ type: 'spki', format: 'der' }).toString('base64');
     await assert.rejects(queryPrivate(url, plan, { caller: 'agent-1', publicKey: other }), /not signed with the pinned key/);
   } finally { server.close(); }

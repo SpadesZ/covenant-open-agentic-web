@@ -3,8 +3,10 @@ async (page) => {
   // counter-offer by itself? Peer consent is auto-approved for this scripted run only.
   page.setDefaultTimeout(1200000);
   await page.goto('http://127.0.0.1:8821/');
+  // Consent before contact: nothing is fetched from the data sites until the visitor allows it.
+  await page.locator('#consent-allow').click();
   await page.waitForFunction(() => document.querySelector('#site-clinic [data-field=state]').textContent === 'Terms loaded');
-  await page.evaluate(() => { window.__autoConsent = true; });
+  page.on('dialog', dialog => dialog.accept()); // the runtime's own consent dialog before each peer network runs
   await page.locator('#question').selectOption('custom');
   await page.locator('#custom-question').fill('Break down respiratory clinic visits in Datong by week and age band, or as finely as the clinic’s terms allow.');
   await page.locator('#run-live').click();

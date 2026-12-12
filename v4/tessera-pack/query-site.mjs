@@ -9,6 +9,7 @@
 import crypto from 'node:crypto';
 import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
+import { signedMessage } from '../main/verify.js';
 
 /** Fetch a site's pinned bundle, refusing it unless its SHA-384 matches the manifest. */
 export async function loadPinned(siteUrl, fetchImpl = fetch) {
@@ -38,12 +39,23 @@ export async function queryPrivate(serverUrl, plan, { caller, publicKey, fetchIm
   const response = await fetchImpl(new URL('/plan', serverUrl).href, { method: 'POST', headers: { 'content-type': 'application/json', 'x-caller-id': caller }, body: JSON.stringify({ plan }) });
   const body = await response.text();
   const signature = response.headers.get('x-tessera-signature');
+  const issuedAt = response.headers.get('x-tessera-issued-at');
   if (!response.ok) throw new Error(`The server answered ${response.status}: ${body}`);
-  if (!verifySigned(body, signature, publicKey)) throw new Error('The release is not signed with the pinned key, so it was not used.');
-  return { release: JSON.parse(body), signed: { body, signature, publicKey } };
+  const signed = { plan, issuedAt, body, signature, publicKey };
+  if (!verifyRelease(signed, publicKey)) throw new Error('The release is not signed with the pinned key, so it was not used.');
+  return { release: JSON.parse(body), signed };
 }
 
-/** True when signature is the pinned key's Ed25519 signature of exactly this body. */
+/**
+ * True when entry ({ plan, issuedAt, body, signature }) is a /plan answer signed with the pinned key: the signature covers
+ * the plan, the time and the exact body together (main/verify.js signedMessage), so none can be changed alone.
+ */
+export function verifyRelease(entry, publicKey) {
+  if (!entry?.issuedAt) return false;
+  return verifySigned(signedMessage({ route: '/plan', request: { plan: entry.plan }, issuedAt: entry.issuedAt, body: entry.body }), entry.signature, publicKey);
+}
+
+/** True when signature is the pinned key's Ed25519 signature of exactly these bytes. */
 export function verifySigned(body, signature, publicKey) {
   if (!signature || !publicKey) return false;
   try {

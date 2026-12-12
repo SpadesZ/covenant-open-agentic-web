@@ -19,6 +19,8 @@ async (page) => {
     await route.fulfill({ json: { ...original, answers: { ...original.answers, clinic: { ...attempts[1], attempts } } } });
   });
   await page.goto('http://127.0.0.1:8821/');
+  // Consent before contact: nothing is fetched from the data sites until the visitor allows it.
+  await page.locator('#consent-allow').click();
   await page.waitForFunction(() => document.querySelector('#site-clinic [data-field=state]').textContent === 'Terms loaded');
   await page.locator('#question').selectOption('detail');
   await page.locator('#open-recorded').click();

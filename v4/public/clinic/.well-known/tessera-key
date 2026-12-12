@@ -1,5 +1,5 @@
 {
   "alg": "Ed25519",
-  "publicKey": "MCowBQYDK2VwAyEAV52r12L/H5Q2kklJMW5yh3fKVuN7kiEAxDCx9PDPXiU=",
+  "publicKey": "MCowBQYDK2VwAyEA3F/uc7NPi8xm7TmADT69kcsFlKKQDefydzd6JhlVlwY=",
   "note": "Demo publisher key for the private-server receipts; the private half is tessera-pack/example/demo-publisher-key.pem, for the demo only."
 }

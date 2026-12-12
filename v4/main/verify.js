@@ -236,3 +236,39 @@ export function allowedNumbers(answers, computed = []) {
   }
   return values;
 }
+
+/**
+ * The receipt's verdict on its own answer (audit C-04). A receipt is issued for any model answer whose releases the
+ * publishers' code reproduces, so a wrong answer can still be shown to be wrong later; but its status says "traced" only
+ * when every figure traces, and otherwise names what does not. check: the result of the desk's answer check.
+ */
+export function receiptVerdict(check) {
+  const figures = n => `${n} figure${n === 1 ? '' : 's'}`;
+  const problems = [
+    check.unverified ? `${figures(check.unverified)} cannot be traced to a release` : '',
+    check.mislabeled ? `${figures(check.mislabeled)} ${check.mislabeled === 1 ? 'sits' : 'sit'} next to the wrong name` : '',
+    check.wrongComparisons ? `${check.wrongComparisons} stated comparison${check.wrongComparisons === 1 ? '' : 's'} ${check.wrongComparisons === 1 ? 'contradicts' : 'contradict'} the releases` : ''
+  ].filter(Boolean);
+  return problems.length
+    ? { passed: false, text: `Receipt issued, and it records that this answer fails the check: ${problems.join('; ')}. Anyone checking the receipt sees the same.` }
+    : { passed: true, text: `Receipt issued: every release was reproduced by the publishers’ pinned code, and all ${figures(check.figures)} in the answer trace to a release.` };
+}
+
+/**
+ * Does a re-run of a plan give the release a receipt recorded? A recorded refusal matches only a re-run that is refused
+ * too (audit C-04: otherwise a receipt could claim "refused" for a plan the code would release, and skip the re-run).
+ */
+export function releaseMatches(again, recorded) {
+  if (!again || !recorded) return false;
+  if (recorded.refused || again.refused) return Boolean(recorded.refused) && Boolean(again.refused);
+  return JSON.stringify(again.groups) === JSON.stringify(recorded.groups) && again.withheld === recorded.withheld && again.withheldToPreventSubtraction === recorded.withheldToPreventSubtraction;
+}
+
+/**
+ * The exact bytes a private Tessera server signs (audit C-06): the route, the request it answered (the plan), the time
+ * it answered and the body it sent. A receipt that keeps these four can be checked later; changing the plan beside a
+ * release, or its time, breaks the signature, not only changing the release.
+ */
+export function signedMessage({ route, request, issuedAt, body }) {
+  return JSON.stringify({ format: 'tessera-signed/v2', route, request, issuedAt, body: String(body) });
+}

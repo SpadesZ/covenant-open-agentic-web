@@ -41,6 +41,10 @@ h3 { font-size: 16px; margin: 0 0 6px; }
 .pill { justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 4px; background: #e9edef; color: var(--muted); }
 .pill[data-tone=ok] { background: var(--accent-soft); color: var(--accent); }
 .pill[data-tone=bad] { background: var(--bad-soft); color: var(--bad); }
+.consent { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 12px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; }
+.consent p { flex: 1 1 420px; margin: 0; font-size: 14px; color: var(--muted); }
+.consent strong { color: var(--ink); }
+.consent[hidden] { display: none; }
 
 .ask { padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .question select { width: 100%; min-height: 46px; font: inherit; font-size: 17px; padding: 8px 10px; border: 1px solid #9aa6b1; border-radius: 6px; background: #fff; color: var(--ink); }

@@ -11,7 +11,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { loadBundle, createServer } from './serve-private.mjs';
-import { verifySigned } from './query-site.mjs';
+import { verifyRelease, verifySigned } from './query-site.mjs';
+import { signedMessage } from '../main/verify.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const arg = (name, fallback) => { const at = process.argv.indexOf(`--${name}`); return at === -1 ? fallback : process.argv[at + 1]; };
@@ -29,8 +30,11 @@ const post = async (route, body) => {
   const response = await fetch(base + route, { method: 'POST', headers: { 'content-type': 'application/json', 'x-caller-id': 'agent-1' }, body: JSON.stringify(body) });
   const text = await response.text();
   const signature = response.headers.get('x-tessera-signature');
-  const signed = verifySigned(text, signature, publicKey);
-  if (signed && route === '/plan') kept.push({ plan: body.plan, body: text, signature });
+  const issuedAt = response.headers.get('x-tessera-issued-at');
+  // The signature covers the route, the request, the time and the body together.
+  const signed = route === '/plan' ? verifyRelease({ plan: body.plan, issuedAt, body: text, signature }, publicKey)
+    : verifySigned(signedMessage({ route, request: { group: body.group, filters: body.filters ?? [] }, issuedAt, body: text }), signature, publicKey);
+  if (signed && route === '/plan') kept.push({ plan: body.plan, issuedAt, body: text, signature });
   return { status: response.status, body: JSON.parse(text), signed };
 };
 const kept = []; // the signed plan releases, for --receipt
@@ -53,7 +57,7 @@ if (receiptFile) {
   const first = JSON.parse(kept[0].body);
   const [a, b] = first.groups;
   const answer = `${a.district} had ${a.count.toLocaleString('en-US')} visits, ${a.sum_respiratory} of them respiratory; ${b.district} had ${b.count.toLocaleString('en-US')}, ${b.sum_respiratory} respiratory.`;
-  const receipt = { format: 'tessera-private-receipt/v1', issuedAt: new Date().toISOString(), publisher: first.publisher, server: base, publicKey, note: 'Each body is exactly what the server sent; its signature covers that body. The plan beside it is the caller\'s own record.', answer, answerFrom: 0, releases: kept };
+  const receipt = { format: 'tessera-private-receipt/v2', issuedAt: new Date().toISOString(), publisher: first.publisher, server: base, publicKey, note: 'Each body is exactly what the server sent. Its signature covers the plan, the time (issuedAt) and that body together, so none of them can be changed alone.', answer, answerFrom: 0, releases: kept };
   fs.writeFileSync(receiptFile, JSON.stringify(receipt, null, 2) + '\n');
   console.log(`\nWrote a private receipt (${kept.length} signed releases) to ${path.relative(process.cwd(), receiptFile)}.`);
 }

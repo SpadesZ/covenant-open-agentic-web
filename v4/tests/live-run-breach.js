@@ -4,8 +4,10 @@ async (page) => {
   const question = 'breach';
   page.setDefaultTimeout(600000);
   await page.goto('http://127.0.0.1:8821/');
+  // Consent before contact: nothing is fetched from the data sites until the visitor allows it.
+  await page.locator('#consent-allow').click();
   await page.waitForFunction(() => document.querySelector('#site-clinic [data-field=state]').textContent === 'Terms loaded');
-  await page.evaluate(() => { window.__autoConsent = true; });
+  page.on('dialog', dialog => dialog.accept()); // the runtime's own consent dialog before each peer network runs
   await page.locator('#question').selectOption(question);
   await page.locator('#run-live').click();
   await page.waitForFunction(() => window.__lastRun || /Run stopped/.test(document.querySelector('#run-status').textContent), null, { timeout: 600000 });

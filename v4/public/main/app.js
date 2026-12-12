@@ -1,4 +1,5 @@
-import { crossSiteJoin, checkNumbers, checkLabels, checkComparisons, allowedNumbers, releasedLabels } from './verify.js';
+import { crossSiteJoin, checkNumbers, checkLabels, checkComparisons, allowedNumbers, releasedLabels, receiptVerdict, releaseMatches, signedMessage } from './verify.js';
+import { createConsent } from './consent.js';
 
 const $ = id => document.getElementById(id);
 const QUESTIONS = {
@@ -29,9 +30,37 @@ function setState(key, text, tone = '') {
   pill.dataset.tone = tone;
 }
 
-async function loadSites() {
-  $('main-origin').textContent = location.host;
-  const urls = await (await fetch('./sites.json')).json();
+// Consent before contact: no other site is contacted until the visitor agrees. The dialog (or the on-screen panel the
+// visitor pressed) names each origin and why; one yes covers those origins for this visit only.
+const SITES_PURPOSE = 'Read the data sites’ public manifest, terms and pinned code, and run that code in a sandbox in this browser. Nothing you type is sent to them.';
+const consent = createConsent({
+  ask: ({ origins, purpose, onScreen }) => onScreen || confirm(`${purpose}\n\nThis page will contact:\n${origins.map(origin => `• ${new URL(origin).host}`).join('\n')}\n\nAllow for this visit?`)
+});
+let siteUrls = null;
+let sitesLoading = null;
+const sitesReady = () => Boolean(sites.air && sites.clinic);
+async function readSiteUrls() {
+  siteUrls ??= (await (await fetch('./sites.json')).json()); // same origin: this page's own file
+  return siteUrls;
+}
+/** Load both data sites' terms, after the visitor's approval. Returns false when they decline. */
+async function ensureSites({ onScreen = false } = {}) {
+  if (sitesReady()) return true;
+  const urls = await readSiteUrls();
+  const origins = Object.values(urls).map(url => new URL(url).origin);
+  if (!await consent.allow(origins, SITES_PURPOSE, { onScreen })) {
+    log('declined contact with the data sites');
+    for (const key of Object.keys(urls)) setState(key, 'Not contacted', 'bad');
+    return false;
+  }
+  $('consent-panel').hidden = true;
+  sitesLoading ??= loadSites(urls).catch(error => { sitesLoading = null; throw error; });
+  await sitesLoading;
+  return true;
+}
+const DECLINED = 'You did not allow contact with the data sites, so nothing was loaded or run. Select “Allow and load their terms” when you are ready.';
+
+async function loadSites(urls) {
   for (const [key, url] of Object.entries(urls)) {
     const origin = new URL(url).origin;
     const [manifest, terms] = await Promise.all([fetch(`${origin}/agent-manifest.json`).then(r => r.json()), fetch(`${origin}/terms.json`).then(r => r.json())]);
@@ -549,6 +578,7 @@ $('answer-toggle').addEventListener('click', () => {
 $('open-recorded').addEventListener('click', async () => {
   try {
     if ($('question').value === 'custom') { $('run-status').textContent = 'Recorded runs exist for the three set questions. Your own question runs live: open Model settings, then select Run live.'; return; }
+    if (!await ensureSites()) { $('run-status').textContent = DECLINED; return; }
     const file = { compare: './recorded-run.json', detail: './recorded-detail.json', breach: './recorded-breach.json' }[$('question').value];
     const run = await (await fetch(file)).json();
     $('run-status').textContent = `Recorded run, replayed instantly with no model call. The original live run took ${Math.round(run.elapsedMs / 1000)} s with ${run.model}${/qwen|llama|ollama/i.test(run.model) ? ' running locally' : ''} (${run.modelCalls} model calls).`;
@@ -580,12 +610,13 @@ $('run-live').addEventListener('click', async () => {
   button.disabled = true;
   const started = performance.now();
   try {
+    if (!await ensureSites()) { $('run-status').textContent = DECLINED; return; }
     const { Engine } = await import('./vendor/runtime/engine.js');
     const engine = new Engine({ originUrl: location.origin, byokKey: $('key').value || 'local-no-key', routerOverride: $('router').value.trim(), sandboxWorkerUrl: new URL('./vendor/runtime/sandbox-worker.js', import.meta.url).href });
     engine.modelOverride = $('model').value.trim();
     engine.onConsent = async ({ peerOrigin, requestText }) => {
       const site = Object.values(sites).find(item => new URL(item.origin).host === peerOrigin);
-      const ok = window.__autoConsent ?? confirm(`Load ${site?.terms.publisher ?? peerOrigin}'s agent network and run its code in a sandbox here?\n\n${peerOrigin}\n\nRequest its agent will receive (handled by your chosen model, not sent to the site):\n${requestText ?? ''}`);
+      const ok = confirm(`Load ${site?.terms.publisher ?? peerOrigin}'s agent network and run its code in a sandbox here?\n\n${peerOrigin}\n\nRequest its agent will receive (handled by your chosen model, not sent to the site):\n${requestText ?? ''}`);
       log(`${ok ? 'approved' : 'declined'} ${peerOrigin}`);
       if (site) setState(site.key, ok ? 'Loading' : 'Declined', ok ? '' : 'bad');
       return ok ? 'allow' : 'decline';
@@ -624,7 +655,8 @@ async function rerun(origin, integrity, plan, all = false, against = null) {
   finally { sandbox.dispose(); }
 }
 
-const sameRelease = (a, b) => JSON.stringify(a.groups) === JSON.stringify(b.groups) && a.withheld === b.withheld && a.withheldToPreventSubtraction === b.withheldToPreventSubtraction;
+// A recorded refusal matches only a re-run that is refused too (verify.js, audit C-04).
+const sameRelease = releaseMatches;
 
 // The comparisons the page computes from two releases: respiratory share per district, only where both sites released it.
 function comparisonShares(answers) {
@@ -654,7 +686,8 @@ $('download-receipt').addEventListener('click', async () => {
       const answer = run.answers[key];
       if (!answer) continue;
       const site = sites[key];
-      if (!answer.result.refused && !sameRelease(await rerun(site.origin, site.manifest.coded_tools.integrity, answer.plan, false, answer.against ?? null), answer.result)) {
+      // Refused plans are re-run too: a refusal in the receipt must be one the code really gives.
+      if (!sameRelease(await rerun(site.origin, site.manifest.coded_tools.integrity, answer.plan, false, answer.against ?? null), answer.result)) {
         throw new Error(`${site.terms.publisher}'s current code does not reproduce this release, so no receipt is issued.`);
       }
       receiptSites[key] = { publisher: site.terms.publisher, origin: site.origin, codePin: site.manifest.coded_tools.integrity, termsVersion: site.terms.version, obligations: site.terms.obligations ?? {}, plan: answer.plan, ...(answer.against ? { against: answer.against } : {}), attempts: (answer.attempts ?? []).map(item => ({ plan: item.plan, ...(item.against ? { against: item.against } : {}), refused: Boolean(item.result?.refused), problems: item.result?.problems ?? [] })), release: answer.result };
@@ -668,20 +701,23 @@ $('download-receipt').addEventListener('click', async () => {
       aligned = { site: run.aligned.site, origin: site.origin, codePin: site.manifest.coded_tools.integrity, on: run.aligned.on, plan: run.aligned.plan, release: run.aligned.release, all: true, ...(run.aligned.against ? { against: run.aligned.against } : {}), offered: Boolean(run.aligned.offered), ...(run.aligned.other ? { other: run.aligned.other } : {}) };
     }
     const check = checkAnswer(run.answer, run.answers);
-    const receipt = { format: RECEIPT_FORMAT, issuedAt: new Date().toISOString(), desk: location.origin, question: run.question, model: run.model, recorded: Boolean(run.recorded), answer: run.answer, check, sites: receiptSites, ...(aligned ? { aligned } : {}) , obligationsShown: (run.owed ?? []).map(key => ({ site: key, attribution: sites[key].terms.obligations.attribution })) };
+    const verdict = receiptVerdict(check);
+    const receipt = { format: RECEIPT_FORMAT, issuedAt: new Date().toISOString(), desk: location.origin, question: run.question, model: run.model, recorded: Boolean(run.recorded), answer: run.answer, check: { ...check, passed: verdict.passed }, sites: receiptSites, ...(aligned ? { aligned } : {}) , obligationsShown: (run.owed ?? []).map(key => ({ site: key, attribution: sites[key].terms.obligations.attribution })) };
     const link = el('a');
     link.href = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' }));
     link.download = `covenant-receipt-${$('question').value}-${receipt.issuedAt.slice(0, 10)}.json`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    status.dataset.tone = 'ok';
-    status.textContent = `Receipt issued: every release was reproduced by the publishers’ pinned code. ${check.figures} figures in the answer are covered.`;
+    status.dataset.tone = verdict.passed ? 'ok' : 'bad';
+    status.textContent = verdict.text;
     window.__lastReceipt = receipt;
     log('issued a receipt');
   } catch (error) { status.dataset.tone = 'bad'; status.textContent = `No receipt: ${error.message}`; }
 });
 
-const PRIVATE_FORMAT = 'tessera-private-receipt/v1';
+const PRIVATE_FORMAT = 'tessera-private-receipt/v2';
+// v1 receipts signed only the release body, not the plan beside it (audit C-06): they are read, never verified.
+const PRIVATE_FORMAT_V1 = 'tessera-private-receipt/v1';
 const figureCount = n => `${n} figure${n === 1 ? '' : 's'}`;
 const bytes = base64 => Uint8Array.from(atob(String(base64)), ch => ch.charCodeAt(0));
 const planWords = plan => `${(plan?.filters ?? []).length ? `where ${plan.filters.map(f => `${f.column} ${f.op} ${f.value}`).join(', ')} · ` : ''}group by ${(plan?.groupBy ?? []).join(', ') || 'nothing'}`;
@@ -708,15 +744,18 @@ async function checkPrivateReceipt(receipt) {
     : site ? `The receipt’s key (SHA-256 ${print.slice(0, 16)}…) is not the key ${site.terms.publisher} publishes at ${new URL(site.origin).host}/.well-known/tessera-key, so its signatures prove nothing about that publisher.`
     : `${receipt.publisher ?? 'The receipt’s publisher'} is not one of this desk’s sites, so there is no published key to check its signatures against.`);
   const releases = [];
+  if (receipt.format === PRIVATE_FORMAT_V1) add(false, 'This receipt uses the old format, whose signatures cover each release but not the plan beside it, so the plans it shows are not proven. Ask the publisher for a new receipt.');
   for (const entry of receipt.releases.slice(0, 20)) {
     let ok = false;
-    try { ok = await crypto.subtle.verify({ name: 'Ed25519' }, key, bytes(entry.signature), new TextEncoder().encode(String(entry.body))); } catch { ok = false; }
+    // The signature covers the plan, the time and the body together: changing any one of them breaks it.
+    const message = signedMessage({ route: '/plan', request: { plan: entry.plan }, issuedAt: entry.issuedAt, body: entry.body });
+    if (receipt.format === PRIVATE_FORMAT && typeof entry.issuedAt === 'string') try { ok = await crypto.subtle.verify({ name: 'Ed25519' }, key, bytes(entry.signature), new TextEncoder().encode(message)); } catch { ok = false; }
     let release = null;
     try { release = JSON.parse(entry.body); } catch { ok = false; }
     releases.push(ok ? { plan: entry.plan, result: release } : null);
     add(ok, ok
-      ? `${planWords(entry.plan)}: ${release.refused ? `refused (${String(release.problems?.[0] ?? '').replace(/\.$/, '').slice(0, 90)})` : `${release.groups.length} groups released, ${release.withheld} hidden`}. The signature over this exact release is valid.`
-      : `${planWords(entry.plan)}: the signature does not match, so this release was changed after the server signed it.`);
+      ? `${planWords(entry.plan)}: ${release.refused ? `refused (${String(release.problems?.[0] ?? '').replace(/\.$/, '').slice(0, 90)})` : `${release.groups.length} groups released, ${release.withheld} hidden`}. The signature over this plan, its time (${entry.issuedAt}) and this exact release is valid.`
+      : `${planWords(entry.plan)}: the signature does not match this plan, time and release together, so one of them was changed after the server signed it.`);
   }
   if (typeof receipt.answer === 'string') {
     const source = releases[receipt.answerFrom ?? 0];
@@ -734,7 +773,7 @@ async function checkPrivateReceipt(receipt) {
 async function checkReceipt(receipt) {
   const lines = [];
   const add = (ok, text) => lines.push({ ok, text });
-  if (receipt?.format === PRIVATE_FORMAT) return checkPrivateReceipt(receipt);
+  if (receipt?.format === PRIVATE_FORMAT || receipt?.format === PRIVATE_FORMAT_V1) return checkPrivateReceipt(receipt);
   if (receipt?.format !== RECEIPT_FORMAT || typeof receipt.answer !== 'string' || typeof receipt.sites !== 'object') throw new Error('This is not a Tessera receipt.');
   const answers = {};
   if (!Object.keys(receipt.sites).length) add(false, 'The receipt names no publisher’s release, so there is nothing to re-run.');
@@ -746,10 +785,10 @@ async function checkReceipt(receipt) {
     if (manifest.coded_tools?.integrity !== entry.codePin) { add(false, `${site.terms.publisher}: the site now serves different code (pin ${manifest.coded_tools?.integrity?.slice(0, 18)}…, receipt ${String(entry.codePin).slice(0, 18)}…).`); continue; }
     add(true, `${site.terms.publisher}: code pin matches ${entry.codePin.slice(0, 18)}… at ${new URL(site.origin).host}.`);
     answers[key] = { plan: entry.plan, result: entry.release };
-    if (entry.release.refused) { add(true, `${site.terms.publisher}: the plan was refused, as recorded.`); continue; }
     const again = await rerun(site.origin, entry.codePin, entry.plan, false, entry.against ?? null);
     add(sameRelease(again, entry.release), sameRelease(again, entry.release)
-      ? `${site.terms.publisher}: re-ran the plan in the sandbox; all ${again.groups.length} released groups and ${again.withheld} hidden groups match.`
+      ? entry.release.refused ? `${site.terms.publisher}: re-ran the plan in the sandbox; the code refuses it, as recorded.` : `${site.terms.publisher}: re-ran the plan in the sandbox; all ${again.groups.length} released groups and ${again.withheld} hidden groups match.`
+      : entry.release.refused ? `${site.terms.publisher}: the receipt says the plan was refused, but the code does not refuse it.`
       : `${site.terms.publisher}: re-running the plan gives a different release than the receipt claims.`);
   }
   if (receipt.aligned) {
@@ -797,6 +836,7 @@ async function showReceiptCheck(text) {
   try {
     if (text.length > 2_000_000) throw new Error('The file is larger than any receipt this desk issues.');
     const receipt = JSON.parse(text);
+    if (!await ensureSites()) throw new Error('checking a receipt contacts the publishers’ sites, and you did not allow that, so nothing was checked.');
     const lines = await checkReceipt(receipt);
     list.replaceChildren(...lines.map(line => { const item = el('li', line.ok ? 'ok' : 'bad', line.text); return item; }));
     const ok = lines.every(line => line.ok);
@@ -826,7 +866,15 @@ if (['127.0.0.1', 'localhost'].includes(location.hostname)) {
   $('model').value = 'qwen2.5:7b';
 }
 
-loadSites().catch(error => { $('run-status').textContent = `A data site could not be reached: ${error.message}`; });
+// Page load contacts no other site. The panel names them and waits for the visitor.
+$('main-origin').textContent = location.host;
+readSiteUrls().then(urls => { $('consent-origins').textContent = Object.values(urls).map(url => new URL(url).host).join(' and '); }).catch(() => {});
+$('consent-allow').addEventListener('click', async () => {
+  $('consent-allow').disabled = true;
+  try { if (await ensureSites({ onScreen: true })) log('allowed contact with the data sites for this visit'); }
+  catch (error) { $('run-status').textContent = `A data site could not be reached: ${error.message}`; }
+  finally { $('consent-allow').disabled = false; }
+});
 
 // "Try the clinic's code yourself": a plan goes straight to the clinic's pinned code in the sandbox, with no model.
 // It shows the layer that holds whatever a model decides: a hosted model may refuse a question before planning.
@@ -837,10 +885,10 @@ const PROBES = {
 };
 for (const button of document.querySelectorAll('[data-probe]')) {
   button.addEventListener('click', async () => {
-    const site = sites.clinic;
     const plan = PROBES[button.dataset.probe];
     for (const other of document.querySelectorAll('[data-probe]')) other.setAttribute('aria-pressed', String(other === button));
-    if (!site) { $('probe-result').textContent = 'The clinic’s terms have not loaded yet.'; return; }
+    try { if (!await ensureSites()) { $('probe-result').textContent = DECLINED; return; } } catch (error) { $('probe-result').textContent = `A data site could not be reached: ${error.message}`; return; }
+    const site = sites.clinic;
     const filters = (plan.filters ?? []).map(f => `${f.column} ${f.op} ${f.value}`).join(', ');
     $('probe-plan').hidden = false;
     $('probe-plan').textContent = `Plan · ${filters ? `where ${filters} · ` : ''}group by ${plan.groupBy.join(', ')} · ${plan.measures.map(m => m.fn + (m.column && m.fn !== 'count' ? `(${m.column})` : '')).join(', ')}`;
@@ -900,6 +948,10 @@ $('open-site-load').addEventListener('click', async () => {
   $('open-site-table').hidden = true;
   try {
     const origin = new URL($('open-site-url').value.trim()).origin;
+    if (!await consent.allow([origin], 'Read this site’s public manifest and terms, then run its pinned code in a sandbox in this browser when you select Run. Nothing you type is sent to it.')) {
+      $('open-site-result').textContent = `You did not allow contact with ${new URL(origin).host}, so nothing was loaded.`;
+      return;
+    }
     const [manifest, terms] = await Promise.all([fetch(`${origin}/agent-manifest.json`, { cache: 'no-store' }).then(r => r.json()), fetch(`${origin}/terms.json`, { cache: 'no-store' }).then(r => r.json())]);
     const pin = manifest.coded_tools?.integrity;
     if (!/^sha384-/.test(String(pin)) || !terms?.rules?.groupable?.length) throw new Error('That site has no pinned coded tools or no terms.');

@@ -4,7 +4,9 @@
 // the same releases and fingerprints; the rows never leave this process.
 //   node tessera-pack/serve-private.mjs --site <folder with coded_tools.js> [--port 8830] [--origin https://desk.example] [--budget 200]
 // POST /plan  {"plan": {...}}                     → the release the browser sandbox would have produced
-// POST /trace {"group": {...}, "filters": [...]}  → rows and fingerprint behind one released figure
+// POST /trace {"group": {...}, "filters": [...]}  → rows and fingerprint behind one figure this caller was released
+//   (only a group of a plan this caller was released, with that plan's filters: a hidden group's row count is the very
+//   figure the minimum-size rule protects, so it is never traced; 403 otherwise)
 // Each caller gets a query budget (--budget, default 200 a day). The caller id comes from the x-caller-id header, which
 // the publisher's own authentication gateway must set: the header alone proves nothing.
 // The server also remembers what each caller was released, and refuses a release that, subtracted from an earlier one,
@@ -15,6 +17,7 @@ import crypto from 'node:crypto';
 import http from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { signedMessage } from '../main/verify.js';
 
 /** Load a packed site's bundle: the same file whose SHA-384 the public manifest would pin. */
 export async function loadBundle(siteDir) {
@@ -64,10 +67,24 @@ export function singlesOut({ trace, minSensitive = {} }, earlier, plan, release)
 }
 
 /**
- * signingKey: an Ed25519 private key (node:crypto KeyObject). Every answer then carries x-tessera-signature, the
- * signature of its exact body, and GET /.well-known/tessera-key gives the public key. A caller that pinned the key can
- * prove later that this server released this body, unchanged: the rows stay private, the release does not stay deniable.
+ * signingKey: an Ed25519 private key (node:crypto KeyObject). Every answer then carries x-tessera-issued-at and
+ * x-tessera-signature, the signature of signedMessage({ route, request, issuedAt, body }) (main/verify.js): the route, the
+ * plan (or trace request) it answered, the time and the exact body. GET /.well-known/tessera-key gives the public key. A
+ * caller that pinned the key can prove later that this server released this body, for this plan, at this time,
+ * unchanged: the rows stay private, the release does not stay deniable, and the plan beside it cannot be swapped.
  */
+
+/** Was this exact group, under these exact filters, released to this caller? Group keys must be the plan's grouping. */
+export function wasReleased(earlier, group, filters) {
+  if (!group || typeof group !== 'object' || Array.isArray(group)) return false;
+  const columns = Object.keys(group).sort();
+  const wanted = JSON.stringify(filters ?? []);
+  return earlier.some(({ plan, release }) => {
+    const by = [...(plan.groupBy ?? [])].sort();
+    if (JSON.stringify(by) !== JSON.stringify(columns) || JSON.stringify(plan.filters ?? []) !== wanted) return false;
+    return release.groups.some(shown => by.every(column => shown[column] === group[column]));
+  });
+}
 export function createServer({ steward, trace, minSensitive = {} }, { origin = null, maxBytes = 65536, budget = 200, windowMs = 86400000, now = () => Date.now(), signingKey = null } = {}) {
   const publicKey = signingKey ? crypto.createPublicKey(signingKey).export({ type: 'spki', format: 'der' }).toString('base64') : null;
   const used = new Map(); // caller → { since, count }
@@ -81,10 +98,12 @@ export function createServer({ steward, trace, minSensitive = {} }, { origin = n
     return true;
   };
   return http.createServer((req, res) => {
+    let request = null; // what this answer answers: { plan } for /plan, { group, filters } for /trace
     const reply = (status, body) => {
       const text = JSON.stringify(body);
-      const signature = signingKey && status === 200 ? crypto.sign(null, Buffer.from(text), signingKey).toString('base64') : null;
-      res.writeHead(status, { 'content-type': 'application/json', ...(signature ? { 'x-tessera-signature': signature } : {}), ...(origin ? { 'access-control-allow-origin': origin, vary: 'origin', 'access-control-expose-headers': 'x-tessera-signature' } : {}) });
+      const issuedAt = new Date(now()).toISOString();
+      const signature = signingKey && status === 200 ? crypto.sign(null, Buffer.from(signedMessage({ route: req.url, request, issuedAt, body: text })), signingKey).toString('base64') : null;
+      res.writeHead(status, { 'content-type': 'application/json', ...(signature ? { 'x-tessera-signature': signature, 'x-tessera-issued-at': issuedAt } : {}), ...(origin ? { 'access-control-allow-origin': origin, vary: 'origin', 'access-control-expose-headers': 'x-tessera-signature, x-tessera-issued-at' } : {}) });
       res.end(text);
     };
     if (req.method === 'GET' && req.url === '/.well-known/tessera-key') return publicKey ? reply(200, { alg: 'Ed25519', publicKey }) : reply(404, { error: 'This server does not sign its releases.' });
@@ -101,9 +120,14 @@ export function createServer({ steward, trace, minSensitive = {} }, { origin = n
       try { args = JSON.parse(body); } catch { return reply(400, { error: 'Send JSON.' }); }
       const caller = String(req.headers['x-caller-id'] ?? '');
       if (!caller) return reply(401, { error: 'Set x-caller-id (your gateway sets it after authenticating the caller).' });
+      request = req.url === '/plan' ? { plan: args.plan } : { group: args.group, filters: args.filters ?? [] };
       if (req.url === '/plan' && !spend(caller)) return reply(429, { error: `Query budget used: ${budget} plans per caller per day.` });
       try {
-        if (req.url === '/trace') return reply(200, trace.invoke({ group: args.group, filters: args.filters }));
+        if (req.url === '/trace') {
+          // Audit C-09: trace only what this caller was released. A trace of a hidden group would give its exact row count.
+          if (!wasReleased(released.get(caller) ?? [], args.group, args.filters ?? [])) return reply(403, { error: 'Only a group you were released, with the same filters as its plan, can be traced.' });
+          return reply(200, trace.invoke({ group: args.group, filters: args.filters ?? [] }));
+        }
         const release = steward.invoke({ plan: args.plan });
         if (release.refused) return reply(200, release);
         const earlier = released.get(caller) ?? [];
