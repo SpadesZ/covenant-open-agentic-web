@@ -638,7 +638,7 @@ $('run-live').addEventListener('click', async () => {
   } catch (error) {
     // The free model's own message ("today's limit", "busy") is plain words: show it without the HTTP wrapper.
     const freeMessage = usingFreeModel() && /LLM HTTP (429|502|503)/.test(error.message) ? (() => { try { return JSON.parse(error.message.replace(/^LLM HTTP \d+: /, '')).error.message; } catch { return null; } })() : null;
-    $('run-status').textContent = freeMessage ?? `Run stopped: ${error.message}`;
+    $('run-status').textContent = freeMessage ?? (usingFreeModel() ? `The free demo model could not answer (${error.message}). Open the recorded run, or add your own key under Model settings.` : `Run stopped: ${error.message}`);
     setState('main', 'Stopped', 'bad');
     log(`error ${error.message}`);
   } finally { button.disabled = false; }
@@ -865,7 +865,8 @@ $('private-sample').addEventListener('click', async () => {
   await showReceiptCheck(await (await fetch('./private-receipt-sample.json', { cache: 'no-store' })).text());
 });
 
-// Local preview defaults to a local Ollama; the public site starts empty so nobody's request goes anywhere unexpected.
+// Local preview defaults to a local Ollama. The public site starts with no model unless the free demo model below is
+// switched on in free-model.json; either way nothing is contacted until the visitor presses Run live.
 if (['127.0.0.1', 'localhost'].includes(location.hostname)) {
   $('router').value = 'http://127.0.0.1:11434/v1';
   $('model').value = 'qwen2.5:7b';
@@ -875,10 +876,13 @@ if (['127.0.0.1', 'localhost'].includes(location.hostname)) {
 // free-model.json names it; nothing is contacted until the visitor presses Run live. The recorded run stays the fallback.
 let freeModel = null;
 const usingFreeModel = () => Boolean(freeModel && $('router').value.trim() === freeModel.baseUrl && $('model').value.trim() === freeModel.model);
+const showFreeModelNotice = () => { $('free-model-notice').hidden = !usingFreeModel(); };
+for (const id of ['router', 'model']) $(id).addEventListener('input', showFreeModelNotice);
 function useFreeModel() {
   $('router').value = freeModel.baseUrl;
   $('model').value = freeModel.model;
   $('key').value = '';
+  showFreeModelNotice();
   $('run-status').textContent = `Free demo model selected: ${freeModel.model} through ${new URL(freeModel.baseUrl).host}. Press Run live, or open the recorded run.`;
 }
 fetch('./free-model.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : null).then(config => {
@@ -961,6 +965,7 @@ $('question').addEventListener('change', () => {
 $('preset-gemini').addEventListener('click', () => {
   $('router').value = 'https://generativelanguage.googleapis.com/v1beta/openai';
   $('model').value = 'gemini-3.5-flash-lite';
+  showFreeModelNotice();
   $('key').focus();
 });
 

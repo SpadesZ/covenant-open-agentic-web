@@ -8,9 +8,20 @@ What it enforces (`proxy.mjs`, tested in `v4/tests/free-model.test.mjs`):
 
 - Only the desk's origin (`ALLOWED_ORIGINS`) and only `POST /v1/chat/completions`.
 - Only one model (`MODEL`); only chat fields are passed on; answers capped at `MAX_TOKENS`.
-- Daily limits per visitor (`PER_VISITOR_DAILY`) and for everyone (`GLOBAL_DAILY`), counted in model calls
-  (one question is about 3 to 6 calls). Visitors are counted by a hash of their address and the day; no address,
-  question or answer is stored or logged.
+- Limits, counted in model calls (one question is about 3 to 6 calls):
+  - per visitor per day (`PER_VISITOR_DAILY`). A visitor is their IPv4 address, or their IPv6 /64 network, since one
+    IPv6 user usually holds a whole /64. It is stored only as a hash with the day; no address, question or answer is
+    stored or logged.
+  - for everyone per hour (`GLOBAL_HOURLY`), so one person cannot use up the whole day: at most one hour's share,
+    and the next hour has room again.
+  - for everyone per day (`GLOBAL_DAILY`). Keep it under the free tier's daily limit for the model.
+  - During the judging window (`JUDGING_START` to `JUDGING_END`, default Taipei 1/12 02:00 to 1/19 09:00) each
+    visitor gets `JUDGING_PER_VISITOR_DAILY` and the hourly limit is `JUDGING_GLOBAL_HOURLY`.
+  - A call Google does not answer is not counted. When Google's own daily free quota runs out, the page says so
+    instead of "try again in a minute".
+- No Turnstile or judge code: either would add a step (or a third-party script and a contact with another site
+  before consent) for judges, and the rules ask for access "without any restriction". The hourly limit and the
+  per-network limit keep the free model usable without it.
 - The key is a Worker secret. It is never in the page, this repository or any response.
 - `FREE_MODEL_ENABLED = "false"` switches it off at once; the page then shows a plain message and the recorded run.
 

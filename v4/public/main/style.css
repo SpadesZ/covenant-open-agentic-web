@@ -257,3 +257,4 @@ table.no-share th:nth-child(4), table.no-share td:nth-child(4) { display: none; 
 
 .free-model { border: 1px solid currentColor; border-radius: 8px; padding: 0.6rem 0.8rem; margin: 0.4rem 0 0.8rem; }
 .free-model p { margin: 0 0 0.3rem; }
+.free-model-notice { flex-basis: 100%; }
