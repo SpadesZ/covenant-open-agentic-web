@@ -16,7 +16,7 @@ Built for the Open Agentic Web Challenge.
 5. **Check a proof receipt** verifies a downloaded receipt by re-running the pinned code, or the private server's sample receipt by the clinic's Ed25519 key published at `/.well-known/tessera-key`.
 6. **Ask any Tessera site** loads the library site by its address and runs a plan with its own pinned code.
 
-For a live run, open **Model settings**, select **Fill in Google's Gemini API** and paste your own key (any OpenAI-compatible provider works). The key stays in the page's memory and is sent only to your provider.
+For a live run, select **Run live**. When the free demo model is switched on, no key is needed: a note under the question says so, and asks you not to type personal information, because Google may use free-tier requests to improve its products. Each visitor has a daily limit; the recorded run always works. To use your own key instead, open **Model settings**, select **Fill in Google's Gemini API** and paste it (any OpenAI-compatible provider works). Your key stays in the page's memory and is sent only to your provider.
 
 ## Repository
 
@@ -28,7 +28,7 @@ For a live run, open **Model settings**, select **Fill in Google's Gemini API** 
 | `v4/scripts` | Builds all sites (`build-all.mjs`), prepares the air data (`prepare_air.py`) |
 | `v4/steward` | The data steward that enforces each publisher's terms (`evaluate.js`, inlined into every site's pinned bundle) and the planning guidance shared by site agents |
 | `v4/main` | The desk's caller-side checks (`verify.js`): code computes every derived number and checks each figure in the answer |
-| `v4/tests` | Unit tests (`node --test v4/tests/*.test.mjs`, 58 tests) and browser checks |
+| `v4/tests` | Unit tests (`node --test v4/tests/*.test.mjs`, 104 tests) and browser checks |
 | `v4/data` | Air-quality source data and its preparation notes |
 | `v4/eval`, `evidence/` | The 30-question evaluation (contract, questions, runs, scores) and live-run traces |
 | `app/vendor` | The organisers' browser runtime and build script, with original licences and `UPSTREAM_CHANGES.md` |
