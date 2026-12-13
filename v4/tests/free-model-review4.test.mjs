@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { handleRequest, readConfig, takeFrom, giveBack, limitsAt } from '../free-model/proxy.mjs';
+import { handleRequest, readConfig, takeFrom, giveBack, limitsAt, BUSY_GRACE } from '../free-model/proxy.mjs';
 
 const SITE = 'https://covenant-data-desk.pages.dev';
 const JUDGING = Date.parse('2027-01-14T03:00:00Z');
@@ -32,7 +32,8 @@ test('review 4 D2: when Google rate-limits, only the shared counters are refunde
   let upstream = 0;
   const limited = async () => { upstream++; return new Response('{"error":{"code":429}}', { status: 429 }); };
   for (let i = 0; i < 500; i++) await handleRequest(chat('2001:db8:bb:1::1'), config, { counter, fetchImpl: limited, now: JUDGING });
-  assert.equal(upstream, limitsAt(config, JUDGING).perVisitor);
+  // Since review 5 (E2), the visitor's own count also comes back BUSY_GRACE times a day, then no more.
+  assert.equal(upstream, limitsAt(config, JUDGING).perVisitor + BUSY_GRACE);
   const counts = [...counter.map.entries()];
   assert.ok(counts.filter(([k]) => k.startsWith('h:') || k.startsWith('all:')).every(([, v]) => v === 0), 'hour and day totals refunded');
   assert.ok(counts.filter(([k]) => k.startsWith('v:') || k.startsWith('g:')).every(([, v]) => v === limitsAt(config, JUDGING).perVisitor), 'own counters kept');

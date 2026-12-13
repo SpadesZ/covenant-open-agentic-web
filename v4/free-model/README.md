@@ -20,8 +20,9 @@ What it enforces (`proxy.mjs`, tested in `v4/tests/free-model.test.mjs`):
   - for everyone per day (`GLOBAL_DAILY`). Keep it under the free tier's daily limit for the model.
   - During the judging window (`JUDGING_START` to `JUDGING_END`, default Taipei 1/12 02:00 to 1/19 09:00) each
     visitor gets `JUDGING_PER_VISITOR_DAILY` and the hourly limit is `JUDGING_GLOBAL_HOURLY`.
-  - A call Google could not serve (an outage or a network error) is not counted. When Google rate-limits, only the
-    shared hour and day totals are given back; the visitor's own count keeps it, so no one can loop on the key. A request Google
+  - A call Google could not serve (an outage or a network error) is not counted. When Google rate-limits ("busy"), the
+    shared hour and day totals are given back, and the visitor's own count too, up to 10 times a day per visitor or
+    IPv6 /48. So a judge who meets Google's per-minute limit keeps their runs, and no one can loop on the key. A request Google
     rejects as malformed is counted, and the proxy checks the request's settings before anything goes to Google. When Google's own daily free quota runs out, the page says so
     instead of "try again in a minute".
 - No Turnstile or judge code: either would add a step (or a third-party script and a contact with another site
@@ -38,8 +39,8 @@ What it enforces (`proxy.mjs`, tested in `v4/tests/free-model.test.mjs`):
    then `npx wrangler deploy`. Wrangler prints the Worker's address, for example
    `https://covenant-free-model.<your-subdomain>.workers.dev`.
 3. Check it: open `<that address>/health`; it should say `"ok":true`, `"enabled":true` and no `problems`
-   (any mistyped setting, such as a number with a letter in it or the judging window, is listed there and switches
-   the proxy off). `limits` there shows the per-visitor, per-/48, hourly and daily limits for normal times and judging.
+   (any mistyped setting, such as a number with a letter in it, a limit of 0 or the judging window, is listed there
+   and switches the proxy off; to switch the model off on purpose, set `FREE_MODEL_ENABLED` to "false"). `limits` there shows the per-visitor, per-/48, hourly and daily limits for normal times and judging.
 4. In `v4/public/main/free-model.json`, set `"enabled": true` and `"baseUrl": "<that address>/v1"`, then deploy the desk.
 
 ## Moving to a paid key later

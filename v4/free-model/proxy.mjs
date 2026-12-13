@@ -62,6 +62,11 @@ export function readConfig(env = {}) {
   // With fewer than 3 calls an hour, the one-third rule leaves every visitor with 0 calls.
   for (const name of ['GLOBAL_HOURLY', 'JUDGING_GLOBAL_HOURLY']) if (env[name] !== undefined && /^\d+$/.test(String(env[name]).trim()) && Number(env[name]) < 3) problems.push(`${name} must be 3 or more, or every visitor gets 0 calls.`);
   if (config.maxTokens < 1) problems.push('MAX_TOKENS must be 1 or more.');
+  // A 0 here would tell every visitor they had used up their runs. To switch the model off, use FREE_MODEL_ENABLED.
+  for (const [name, value] of [['PER_VISITOR_DAILY', config.perVisitorDaily], ['JUDGING_PER_VISITOR_DAILY', config.judgingPerVisitorDaily], ['GLOBAL_DAILY', config.globalDaily]]) {
+    if (value < 1) problems.push(`${name} must be 1 or more; to switch the free model off, set FREE_MODEL_ENABLED to "false".`);
+  }
+  if (config.maxBodyBytes < 10_000) problems.push('MAX_BODY_BYTES must be 10000 or more, or ordinary questions are refused as too large.');
   return config;
 }
 
@@ -70,6 +75,13 @@ export function limitsSummary(config) {
   const pick = ({ perVisitor, perGroup, hourly, daily }) => ({ perVisitor, perGroup, hourly, daily });
   return { normal: pick(limitsAt(config, config.judgingStart - 1)), judging: pick(limitsAt(config, config.judgingStart)) };
 }
+
+/**
+ * How many times a day one visitor (or one IPv6 /48) gets their own count back when Google answers "busy" (429).
+ * A judge who meets Google's per-minute limit keeps their runs; someone looping on it reaches Google at most this many
+ * extra times. The shared hour and day totals are always given back.
+ */
+export const BUSY_GRACE = 10;
 
 const ROLES = new Set(['system', 'user', 'assistant', 'tool']);
 /** Check the request's settings here, so a request Google would reject never reaches it with the site's key. */
@@ -106,15 +118,25 @@ export function limitsAt(config, now) {
  * one person take a new allowance with every address; IPv4 addresses (and IPv4 written as IPv6) count as they are.
  */
 export function networkOf(ip) {
-  const text = String(ip || '').trim().toLowerCase();
-  const mapped = text.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-  if (mapped) return mapped[1];
+  const text = String(ip || '').trim().toLowerCase().replace(/%.*$/, '');
   if (!text.includes(':')) return text || 'unknown';
   const [head, tail = ''] = text.split('::');
   const left = head ? head.split(':') : [];
-  const right = text.includes('::') && tail ? tail.split(':') : [];
-  const groups = text.includes('::') ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right] : left;
-  return `${groups.slice(0, 4).map(group => (group.replace(/^0+(?=.)/, '') || '0')).join(':')}::/64`;
+  let right = text.includes('::') && tail ? tail.split(':') : [];
+  // A dotted IPv4 ending (::ffff:192.0.2.9) stands for the last two groups.
+  const dotted = (right.length ? right : left).at(-1)?.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
+  const hex = n => Number(n).toString(16);
+  const lastTwo = dotted ? [hex(dotted[1] * 256 + Number(dotted[2])), hex(dotted[3] * 256 + Number(dotted[4]))] : null;
+  const leftGroups = dotted && !right.length ? [...left.slice(0, -1), ...lastTwo] : left;
+  if (dotted && right.length) right = [...right.slice(0, -1), ...lastTwo];
+  const groups = (text.includes('::') ? [...leftGroups, ...Array(Math.max(0, 8 - leftGroups.length - right.length)).fill('0'), ...right] : leftGroups)
+    .map(group => (group.replace(/^0+(?=.)/, '') || '0'));
+  // An IPv4-mapped address (::ffff:a.b.c.d, in any spelling) is that IPv4 address.
+  if (groups.length === 8 && groups.slice(0, 5).every(group => group === '0') && groups[5] === 'ffff') {
+    const a = Number.parseInt(groups[6], 16), b = Number.parseInt(groups[7], 16);
+    if (a <= 0xffff && b <= 0xffff) return [a >> 8, a & 255, b >> 8, b & 255].join('.');
+  }
+  return `${groups.slice(0, 4).join(':')}::/64`;
 }
 
 async function sha256(text) {
@@ -191,8 +213,9 @@ export async function handleRequest(request, config, { counter, fetchImpl = fetc
   const keys = [visitor, ...(group ? [group] : []), hour, all];
   const taken = await counter.take(keys, { [visitor]: limits.perVisitor, ...(group ? { [group]: limits.perGroup } : {}), [hour]: limits.hourly, [all]: limits.daily });
   if (!taken.ok) return error(429, taken.key === visitor || taken.key === group ? MESSAGES.dailyVisitor : taken.key === hour ? MESSAGES.hourAll : MESSAGES.dailyAll, { ...cors(origin), 'Retry-After': taken.key === hour ? '600' : '3600' });
-  // A call Google could not serve (outage, network) is not counted against anyone. When Google rate-limits, only the
-  // shared hour and day totals are refunded: the visitor's own counters keep it, so nobody can loop on the site's key.
+  // A call Google could not serve (outage, network) is not counted against anyone. When Google rate-limits, the shared
+  // hour and day totals are refunded, and the visitor's own counters only BUSY_GRACE times a day, so nobody can loop on
+  // the site's key.
   // A request Google rejects as malformed is counted in full.
   const refundKeys = async list => { try { await counter.giveBack?.(list); } catch { /* counting is best effort */ } };
   const refund = () => refundKeys(keys);
@@ -204,6 +227,10 @@ export async function handleRequest(request, config, { counter, fetchImpl = fetc
   } catch { await refund(); return error(502, MESSAGES.upstream, cors(origin)); }
   if (upstream.status === 429) {
     await refundKeys([hour, all]);
+    try {
+      const grace = `r:${group ?? visitor}`;
+      if ((await counter.take([grace], { [grace]: BUSY_GRACE })).ok) await refundKeys(group ? [visitor, group] : [visitor]);
+    } catch { /* counting is best effort */ }
     // Google's free tier has per-minute and per-day quotas; only the per-minute one is worth waiting for.
     const detail = await upstream.text().catch(() => '');
     return /PerDay/i.test(detail) ? error(429, MESSAGES.dailyAll, { ...cors(origin), 'Retry-After': '3600' }) : error(429, MESSAGES.busy, { ...cors(origin), 'Retry-After': '60' });
