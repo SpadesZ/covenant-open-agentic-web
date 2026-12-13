@@ -16,7 +16,7 @@ Built for the Open Agentic Web Challenge.
 5. **Check a proof receipt** verifies a downloaded receipt by re-running the pinned code, or the private server's sample receipt by the clinic's Ed25519 key published at `/.well-known/tessera-key`.
 6. **Ask any Tessera site** loads the library site by its address and runs a plan with its own pinned code.
 
-For a live run, select **Run live**. When the free demo model is switched on, no key is needed: a note under the question says so, and asks you not to type personal information, because Google may use free-tier requests to improve its products. Each visitor has a daily limit; the recorded run always works. To use your own key instead, open **Model settings**, select **Fill in Google's Gemini API** and paste it (any OpenAI-compatible provider works). Your key stays in the page's memory and is sent only to your provider.
+For a live run, select **Run live**. When the free demo model is switched on, no key is needed: a note on the page says so, and asks you not to type personal information, because Google may use free-tier requests to improve its products. Each visitor has a daily limit; the recorded run always works. To use your own key instead, open **Model settings**, select **Fill in Google's Gemini API** and paste it (any OpenAI-compatible provider works). Your key stays in the page's memory and is sent only to your provider.
 
 ## Repository
 
