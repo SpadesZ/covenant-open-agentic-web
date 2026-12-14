@@ -22,6 +22,10 @@ test('a refusal for a measure with no column reads as plain words, not "undefine
   // Other problems pass through unchanged.
   assert.equal(readableProblem('"patient_id" cannot be used for grouping.', plan), '"patient_id" cannot be used for grouping.');
   assert.equal(readableProblem('"pm10" is not a released measure.', plan), '"pm10" is not a released measure.');
+  // Each function reads as English, and a measure with neither function nor column still makes a sentence (review 7, L1).
+  assert.match(readableProblem('"undefined" is not a released measure.', { measures: [{ fn: 'avg' }] }), /an average/);
+  assert.doesNotMatch(readableProblem('"undefined" is not a released measure.', { measures: [{ fn: 'avg' }] }), /\ba avg\b/);
+  assert.doesNotMatch(readableProblem('"undefined" is not a released measure.', { measures: [{}] }), /plan but/);
   // With no plan at hand, still no "undefined".
   assert.doesNotMatch(readableProblem('"undefined" is not a released measure.'), /undefined/);
   assert.deepEqual(readableProblems({ problems: ['a.', '"undefined" is not a released measure.'] }, plan).length, 2);
@@ -74,18 +78,33 @@ test('no stray text before a run: the attribution label is written by the page w
 });
 
 test('each data site has a home page that names it and links its public files', async () => {
-  const { sitePage } = await import('../scripts/site-pages.mjs');
+  const { sitePage, notFoundPage } = await import('../scripts/site-pages.mjs');
   const origins = JSON.parse(read('build-origins.json'));
   for (const site of ['air', 'clinic', 'library']) {
     const terms = JSON.parse(read(`public/${site}/terms.json`));
     const manifest = JSON.parse(read(`public/${site}/agent-manifest.json`));
     const html = read(`public/${site}/index.html`);
-    assert.equal(html, sitePage({ terms, manifest, desk: origins.main }), `${site}: index.html is what the build writes`);
+    assert.equal(html, sitePage({ terms, manifest, desk: origins.main, askAnySite: site === 'library' }), `${site}: index.html is what the build writes`);
     assert.ok(html.includes(terms.publisher.replaceAll('&', '&amp;')), `${site}: names the publisher`);
     for (const file of ['agent-manifest.json', 'terms.json', 'links.json', 'coded_tools.js']) assert.match(html, new RegExp(`href="\\./${file.replace('.', '\\.')}"`), `${site}: links ${file}`);
     assert.ok(html.includes(manifest.coded_tools.integrity), `${site}: shows the code pin`);
     assert.ok(html.includes(`href="${origins.main}/"`), `${site}: links back to the desk`);
     assert.doesNotMatch(html, /<script/i, `${site}: a static page, no script`);
+    // Without a 404.html, Cloudflare Pages answers every missing path with index.html and HTTP 200 (review 7, M1).
+    const missing = read(`public/${site}/404.html`);
+    assert.equal(missing, notFoundPage({ terms }), `${site}: 404.html is what the build writes`);
+    assert.match(missing, /not found/i);
+    assert.match(missing, /href="\.\/"/, `${site}: links to the site's home page`);
+    assert.doesNotMatch(missing, /<script/i, `${site}: 404 page has no script`);
   }
+  // The library is not one of the desk's question sites: its button says where on the desk to try it (review 7, L3).
+  assert.match(read('public/library/index.html'), /Ask any Tessera site/);
+  assert.doesNotMatch(read('public/air/index.html'), /Ask any Tessera site/);
   assert.match(read('scripts/build-all.mjs'), /site-pages\.mjs/, 'the full build rewrites them');
+});
+
+test('public build code has English comments only (review 7, L4)', () => {
+  for (const file of ['scripts/build-main.mjs', 'scripts/build-all.mjs', 'scripts/build-sites.mjs', 'scripts/site-pages.mjs', 'scripts/discovery-files.mjs']) {
+    assert.doesNotMatch(read(file), /[\u4e00-\u9fff]/, file);
+  }
 });

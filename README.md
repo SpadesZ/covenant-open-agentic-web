@@ -28,7 +28,7 @@ For a live run, select **Run live**. When the free demo model is switched on, no
 | `v4/scripts` | Builds all sites (`build-all.mjs`), prepares the air data (`prepare_air.py`) |
 | `v4/steward` | The data steward that enforces each publisher's terms (`evaluate.js`, inlined into every site's pinned bundle) and the planning guidance shared by site agents |
 | `v4/main` | The desk's caller-side checks (`verify.js`): code computes every derived number and checks each figure in the answer |
-| `v4/tests` | Unit tests (`node --test v4/tests/*.test.mjs`, 110 tests) and browser checks |
+| `v4/tests` | Unit tests (`node --test v4/tests/*.test.mjs`, 111 tests) and browser checks |
 | `v4/data` | Air-quality source data and its preparation notes |
 | `v4/eval`, `evidence/` | The 30-question evaluation (contract, questions, runs, scores) and live-run traces |
 | `app/vendor` | The organisers' browser runtime and build script, with original licences and `UPSTREAM_CHANGES.md` |
@@ -55,7 +55,7 @@ Private rows: `node v4/tessera-pack/serve-private.mjs --site v4/public/clinic --
 
 ## Limits
 
-The organisers' builder (`build_network.mjs --check`) reports the data sites' coded tools as an error ("toolbox/class tools cannot run in a static browser bundle"), although the spec allows coded-tool bundles (MVP Profile 0.2). The coded tool is the publisher's pinned code, the core of this design, so it stays; `v4/scripts/discovery-files.mjs` runs the builder on a copy without it to write the data sites' discovery files, and the desk itself passes the builder as is. The terms govern well-behaved agents; they are not access control: each site's bundle is public. Suppression rules are standard heuristics, not a formal privacy guarantee. A receipt proves an answer is reproducible from the publishers' code as pinned, not that the data is true. More in the submission text.
+The organisers' builder (`build_network.mjs --check`) reports the data sites' coded tools as an error ("toolbox/class tools cannot run in a static browser bundle"), although the spec allows them (MVP Profile 0.3, §2.2 and §3.2: coded-tool bundles are optional and allowed). The latest upstream builder (13 Dec 2026) gives the same error. The coded tool is the publisher's pinned code, the core of this design, so it stays; `v4/scripts/discovery-files.mjs` runs the builder on a copy without it to write the data sites' discovery files, and the desk itself passes the builder as is. The terms govern well-behaved agents; they are not access control: each site's bundle is public. Suppression rules are standard heuristics, not a formal privacy guarantee. A receipt proves an answer is reproducible from the publishers' code as pinned, not that the data is true. More in the submission text.
 
 ## Licence
 

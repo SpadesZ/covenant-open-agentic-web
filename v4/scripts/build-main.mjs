@@ -26,7 +26,7 @@ fs.writeFileSync(path.join(out, 'sites.json'), JSON.stringify(sites, null, 2) + 
 writeNetwork(out, { brand: 'Covenant', name: 'data_desk', allowedPeers: [air, clinic], network: {
   metadata: { description: 'A coordinator that asks independent data sites for aggregates and reports only what they release.', sample_queries: ['Compare average PM2.5 and the share of respiratory clinic visits by district.', 'Which districts had the highest average PM2.5 in 2025?'] },
   llm_config: { model_name: model, temperature: 0 }, max_steps: 6,
-  // 使用實際站址作為同意卡標籤的索引，讓本機與正式站共用設定。
+  // Consent-card labels are keyed by each site's real address, so the local preview and production share one setting.
   link_labels: { [sites.air]: 'Air quality', [sites.clinic]: 'Clinic visits' },
   tools: [{
     name: 'data_desk',

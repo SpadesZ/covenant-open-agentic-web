@@ -1,5 +1,5 @@
-// The organisers' builder refuses `class` (coded) tools, although the spec allows coded-tool bundles (MVP Profile 0.2,
-// coded-tool sections). To still publish its discovery files for the data sites, run it on a copy whose network omits the
+// The organisers' builder refuses `class` (coded) tools, although the spec allows coded-tool bundles (MVP Profile 0.3,
+// §2.2 and §3.2). To still publish its discovery files for the data sites, run it on a copy whose network omits the
 // coded tools, then copy back only agent-mcp.json and .well-known/. The published network keeps its coded tools.
 import fs from 'node:fs';
 import os from 'node:os';

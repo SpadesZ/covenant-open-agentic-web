@@ -7,12 +7,28 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITES = ['air', 'clinic', 'library'];
+const ASK_ANY_SITE = ['library']; // not part of the desk's network
+
+const STYLE = `<style>
+body { margin: 0; font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: #14212b; background: #f6f7f5; line-height: 1.5; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 5vw 64px; }
+h1 { font-size: 32px; line-height: 1.15; margin: 4px 0 12px; }
+h2 { font-size: 18px; margin: 28px 0 8px; }
+.kind { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #556270; }
+.lead { font-size: 18px; color: #556270; margin: 0; }
+ul { padding-left: 20px; }
+a { color: #0d6b5f; }
+code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.desk { display: inline-block; margin-top: 24px; padding: 10px 16px; border-radius: 6px; background: #14212b; color: #fff; text-decoration: none; }
+</style>
+`;
 
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const words = list => list.map(name => name.replaceAll('_', ' ')).join(', ');
 
-/** The home page of one data site, from its terms.json and agent-manifest.json. */
-export function sitePage({ terms, manifest, desk }) {
+/** The home page of one data site, from its terms.json and agent-manifest.json. askAnySite: the desk offers this site only
+ * in its "Ask any Tessera site" panel, not among its question's sites, so the button says where to try it. */
+export function sitePage({ terms, manifest, desk, askAnySite = false }) {
   const rules = terms.rules ?? {};
   const network = manifest.networks?.[0] ?? {};
   const ruleLines = [
@@ -38,19 +54,7 @@ export function sitePage({ terms, manifest, desk }) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(terms.publisher)} · Covenant data site</title>
 <link rel="icon" href="data:,">
-<style>
-body { margin: 0; font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: #14212b; background: #f6f7f5; line-height: 1.5; }
-main { max-width: 760px; margin: 0 auto; padding: 40px 5vw 64px; }
-h1 { font-size: 32px; line-height: 1.15; margin: 4px 0 12px; }
-h2 { font-size: 18px; margin: 28px 0 8px; }
-.kind { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #556270; }
-.lead { font-size: 18px; color: #556270; margin: 0; }
-ul { padding-left: 20px; }
-a { color: #0d6b5f; }
-code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
-.desk { display: inline-block; margin-top: 24px; padding: 10px 16px; border-radius: 6px; background: #14212b; color: #fff; text-decoration: none; }
-</style>
-</head>
+${STYLE}</head>
 <body>
 <main>
 <p class="kind">Covenant data site</p>
@@ -66,7 +70,29 @@ ${ruleLines.map(line => `<li>${esc(line)}</li>`).join('\n')}
 ${files.map(([file, label]) => `<li><a href="./${esc(file)}">${esc(file)}</a> · ${esc(label)}</li>`).join('\n')}
 </ul>
 <p>Code pin: <code>${esc(manifest.coded_tools?.integrity ?? 'none')}</code></p>
-<a class="desk" href="${esc(desk)}/">Ask it questions on the Covenant data desk</a>
+<a class="desk" href="${esc(desk)}/">${askAnySite ? 'Try it on the Covenant data desk (Ask any Tessera site)' : 'Ask it questions on the Covenant data desk'}</a>
+</main>
+</body>
+</html>
+`;
+}
+
+/** The page for a path the site does not have. With it, Cloudflare Pages answers a missing path with 404, not the home page. */
+export function notFoundPage({ terms }) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Not found · ${esc(terms.publisher)}</title>
+<link rel="icon" href="data:,">
+${STYLE}</head>
+<body>
+<main>
+<p class="kind">Covenant data site</p>
+<h1>Not found</h1>
+<p class="lead">${esc(terms.publisher)} has no file at this address.</p>
+<p><a href="./">See this site’s terms and public files</a></p>
 </main>
 </body>
 </html>
@@ -78,7 +104,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const site of SITES) {
     const dir = path.join(root, 'public', site);
     const read = file => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
-    fs.writeFileSync(path.join(dir, 'index.html'), sitePage({ terms: read('terms.json'), manifest: read('agent-manifest.json'), desk }));
-    console.log(`${site}: index.html written`);
+    const terms = read('terms.json');
+    fs.writeFileSync(path.join(dir, 'index.html'), sitePage({ terms, manifest: read('agent-manifest.json'), desk, askAnySite: ASK_ANY_SITE.includes(site) }));
+    fs.writeFileSync(path.join(dir, '404.html'), notFoundPage({ terms }));
+    console.log(`${site}: index.html and 404.html written`);
   }
 }
