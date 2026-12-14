@@ -2,6 +2,26 @@
 
 Start at [the data desk](https://covenant-data-desk.pages.dev/#ask-title). Select **Open recorded run** and check the two hosts in the consent prompt. Choose **Allow for this visit**. Select a green figure and re-derive it. Now try **See a wrong answer caught**. The same numbers turn red when they move to the wrong districts.
 
+## Alternative website-action build (isolated)
+
+The same three publishers can expose a read-only website action. On 14 December 2026 the unmodified [upstream builder and runtime](https://github.com/cognizant-ai-labs/agentic-web/tree/bbd9712293abd9cb47142a9da3a5a60f4d977c56) built and checked all four temporary sites. Chrome used the upstream action registry and cross-origin bridge to run the original pinned publisher code.
+
+| Publisher | Released groups | Identifier query | Altered bundle |
+|---|---:|---|---|
+| Air | 7 | Refused | Integrity check failed as expected |
+| Clinic | 7 | Refused | Integrity check failed as expected |
+| Library | 4 | Refused | Integrity check failed as expected |
+
+Use a local checkout of the upstream revision above. With Playwright available to Node and Chrome installed, run the following from the Covenant repository root.
+
+~~~sh
+node v4/tests/website-action.cjs /path/to/agentic-web/skills/agentify-website
+~~~
+
+The test creates a temporary edition, changes the agent's tool to website_data_steward, registers one read-only action per publisher and limits callers to the test desk. Each action still uses the original SHA-384 pin and worker. The browser serves the files under separate .test origins with Playwright routing. The check exercises action dispatch directly, without an LLM. It removes its temporary directory after the run.
+
+**Deployment boundary.** This edition hands the query plan to a publisher-origin iframe. The live desk keeps plans in its own sandbox. Switching the live desk would require new consent wording, an updated receipt trace and a live model evaluation. The production builder results below still apply.
+
 ## Two different compatibility tests
 
 The desk builds with the unmodified upstream static builder. The three publishers use the optional coded-tool profile. The builder rejects their DataSteward class. A client without support for that profile cannot execute these publishers. The browser test below uses the real worker to check what clients with support receive.
