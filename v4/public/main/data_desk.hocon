@@ -11,6 +11,10 @@
     "temperature": 0
   },
   "max_steps": 6,
+  "link_labels": {
+    "https://covenant-air-site.pages.dev/air_steward": "Air quality",
+    "https://covenant-clinic-site.pages.dev/clinic_steward": "Clinic visits"
+  },
   "tools": [
     {
       "name": "data_desk",
