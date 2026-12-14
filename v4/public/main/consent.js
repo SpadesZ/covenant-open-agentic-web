@@ -1,4 +1,4 @@
-// Consent before contact (MVP Profile 0.2: an interactive runtime identifies the external origin and the purpose of
+// Consent before contact (MVP Profile 0.3: an interactive runtime identifies the external origin and the purpose of
 // the contact and gets the visitor's approval first; any relaxation must be the visitor's own explicit choice).
 // One approval covers the origins it named for the rest of this visit, because the visitor chose that on the dialog
 // that listed them. A new origin is asked about separately. Nothing is stored: a reload asks again.

@@ -78,7 +78,7 @@ test('no stray text before a run: the attribution label is written by the page w
 });
 
 test('each data site has a home page that names it and links its public files', async () => {
-  const { sitePage, notFoundPage } = await import('../scripts/site-pages.mjs');
+  const { sitePage, notFoundPage, deskNotFoundPage } = await import('../scripts/site-pages.mjs');
   const origins = JSON.parse(read('build-origins.json'));
   for (const site of ['air', 'clinic', 'library']) {
     const terms = JSON.parse(read(`public/${site}/terms.json`));
@@ -88,18 +88,26 @@ test('each data site has a home page that names it and links its public files', 
     assert.ok(html.includes(terms.publisher.replaceAll('&', '&amp;')), `${site}: names the publisher`);
     for (const file of ['agent-manifest.json', 'terms.json', 'links.json', 'coded_tools.js']) assert.match(html, new RegExp(`href="\\./${file.replace('.', '\\.')}"`), `${site}: links ${file}`);
     assert.ok(html.includes(manifest.coded_tools.integrity), `${site}: shows the code pin`);
-    assert.ok(html.includes(`href="${origins.main}/"`), `${site}: links back to the desk`);
+    // The library's button opens the desk at the panel it names (review 8, L3).
+    assert.ok(html.includes(site === 'library' ? `href="${origins.main}/#open-site-title"` : `href="${origins.main}/"`), `${site}: links back to the desk`);
     assert.doesNotMatch(html, /<script/i, `${site}: a static page, no script`);
     // Without a 404.html, Cloudflare Pages answers every missing path with index.html and HTTP 200 (review 7, M1).
     const missing = read(`public/${site}/404.html`);
     assert.equal(missing, notFoundPage({ terms }), `${site}: 404.html is what the build writes`);
     assert.match(missing, /not found/i);
-    assert.match(missing, /href="\.\/"/, `${site}: links to the site's home page`);
+    assert.match(missing, /href="\/"/, `${site}: links to the site root, so a nested missing path does not lead to another 404 (review 8, L1)`);
     assert.doesNotMatch(missing, /<script/i, `${site}: 404 page has no script`);
   }
   // The library is not one of the desk's question sites: its button says where on the desk to try it (review 7, L3).
   assert.match(read('public/library/index.html'), /Ask any Tessera site/);
   assert.doesNotMatch(read('public/air/index.html'), /Ask any Tessera site/);
+  assert.match(read('public/main/index.html'), /id="open-site-title"/, 'the panel the library button opens');
+  // The desk gets a 404 page too (review 8, L2).
+  const deskMissing = read('public/main/404.html');
+  assert.equal(deskMissing, deskNotFoundPage());
+  assert.match(deskMissing, /not found/i);
+  assert.match(deskMissing, /href="\/"/);
+  assert.doesNotMatch(deskMissing, /<script/i);
   assert.match(read('scripts/build-all.mjs'), /site-pages\.mjs/, 'the full build rewrites them');
 });
 

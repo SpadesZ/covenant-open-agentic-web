@@ -70,7 +70,7 @@ ${ruleLines.map(line => `<li>${esc(line)}</li>`).join('\n')}
 ${files.map(([file, label]) => `<li><a href="./${esc(file)}">${esc(file)}</a> · ${esc(label)}</li>`).join('\n')}
 </ul>
 <p>Code pin: <code>${esc(manifest.coded_tools?.integrity ?? 'none')}</code></p>
-<a class="desk" href="${esc(desk)}/">${askAnySite ? 'Try it on the Covenant data desk (Ask any Tessera site)' : 'Ask it questions on the Covenant data desk'}</a>
+<a class="desk" href="${esc(desk)}/${askAnySite ? '#open-site-title' : ''}">${askAnySite ? 'Try it on the Covenant data desk (Ask any Tessera site)' : 'Ask it questions on the Covenant data desk'}</a>
 </main>
 </body>
 </html>
@@ -92,7 +92,29 @@ ${STYLE}</head>
 <p class="kind">Covenant data site</p>
 <h1>Not found</h1>
 <p class="lead">${esc(terms.publisher)} has no file at this address.</p>
-<p><a href="./">See this site’s terms and public files</a></p>
+<p><a href="/">See this site’s terms and public files</a></p>
+</main>
+</body>
+</html>
+`;
+}
+
+/** The desk's page for a path it does not have, for the same reason. */
+export function deskNotFoundPage() {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Not found · Covenant data desk</title>
+<link rel="icon" href="data:,">
+${STYLE}</head>
+<body>
+<main>
+<p class="kind">Covenant</p>
+<h1>Not found</h1>
+<p class="lead">The Covenant data desk has no page or file at this address.</p>
+<p><a href="/">Open the data desk</a></p>
 </main>
 </body>
 </html>
@@ -109,4 +131,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     fs.writeFileSync(path.join(dir, '404.html'), notFoundPage({ terms }));
     console.log(`${site}: index.html and 404.html written`);
   }
+  fs.writeFileSync(path.join(root, 'public/main/404.html'), deskNotFoundPage());
+  console.log('main: 404.html written');
 }
