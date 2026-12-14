@@ -24,6 +24,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 44px 5vw 64px; }
 h1 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 16px; font-weight: 650; }
 h2 { font-size: 20px; margin: 0 0 12px; letter-spacing: -.01em; }
 h3 { font-size: 16px; margin: 0 0 6px; }
+.intro .scope, .intro .start { margin-top: 12px; font-size: 16px; color: var(--ink); }
 .intro p { max-width: 720px; font-size: 18px; color: var(--muted); margin: 0; }
 .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 
