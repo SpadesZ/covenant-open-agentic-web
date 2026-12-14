@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "library_steward",
+  "front_man": "library_steward",
+  "available": false,
+  "reason": "Static browser site. No hosted MCP facade."
+}

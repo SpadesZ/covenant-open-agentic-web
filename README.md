@@ -55,7 +55,7 @@ Private rows: `node v4/tessera-pack/serve-private.mjs --site v4/public/clinic --
 
 ## Limits
 
-The organisers' builder (`build_network.mjs --check`) reports the data sites' coded tools as an error ("toolbox/class tools cannot run in a static browser bundle"), although the spec allows them (MVP Profile 0.3, §2.2 and §3.2: coded-tool bundles are optional and allowed). The latest upstream builder (13 Dec 2026) gives the same error. The coded tool is the publisher's pinned code, the core of this design, so it stays; `v4/scripts/discovery-files.mjs` runs the builder on a copy without it to write the data sites' discovery files, and the desk itself passes the builder as is. The terms govern well-behaved agents; they are not access control: each site's bundle is public. Suppression rules are standard heuristics, not a formal privacy guarantee. A receipt proves an answer is reproducible from the publishers' code as pinned, not that the data is true. More in the submission text.
+The data desk passes the upstream static builder. Each data site uses an optional pinned tool that the browser executes but the static builder rejects. [Run the compatibility checks](COMPATIBILITY.md) to see the exact results and reproduce them. Public demo rows are readable directly. For private rows, run the release code on the publisher’s server.
 
 ## Licence
 

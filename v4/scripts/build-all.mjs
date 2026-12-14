@@ -18,9 +18,9 @@ const run = (script, extra = []) => {
 };
 run('build-sites.mjs', ['--model', model]);
 run('build-main.mjs', ['--air', origins.air, '--clinic', origins.clinic, '--model', model]);
-run('discovery-files.mjs');
 const packed = spawnSync(process.execPath, [path.join(root, 'tessera-pack/pack.mjs'), '--name', 'library', '--csv', path.join(root, 'tessera-pack/example/library-loans.csv'), '--terms', path.join(root, 'tessera-pack/example/library-loans.terms.json'), '--out', path.join(root, 'public/library'), '--model', model], { stdio: 'inherit' });
 if (packed.status !== 0) throw new Error('pack.mjs failed for the library site');
+run('discovery-files.mjs');
 fs.writeFileSync(path.join(root, 'public/main/other-sites.json'), `${JSON.stringify({ library: origins.library }, null, 2)}\n`);
 // The main site passes the organisers' builder as is; let it (re)write its agent-mcp.json and .well-known files.
 const organiser = spawnSync(process.execPath, [path.resolve(root, '../app/vendor/scripts/build_network.mjs'), path.join(root, 'public/main/data_desk.hocon'), '--manifest', path.join(root, 'public/main/agent-manifest.json'), '--runtime', path.join(root, 'public/main/vendor/runtime')], { encoding: 'utf8' });

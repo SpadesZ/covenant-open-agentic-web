@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "library_steward",
+      "front_man": "library_steward",
+      "aliases": [
+        "library_steward"
+      ],
+      "url": "library_steward"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
