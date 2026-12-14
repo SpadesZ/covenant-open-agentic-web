@@ -45,4 +45,5 @@ const firebase = {
 };
 fs.writeFileSync(path.join(root, 'firebase.json'), JSON.stringify(firebase, null, 2) + '\n');
 fs.writeFileSync(path.join(root, 'build-origins.json'), JSON.stringify({ ...origins, model, builtAt: new Date().toISOString() }, null, 2) + '\n');
+run('site-pages.mjs'); // each data site's home page, linking back to this build's desk
 console.log(`built for ${JSON.stringify(origins)}`);

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taipei air stations (demo republication) · Covenant data site</title>
+<link rel="icon" href="data:,">
+<style>
+body { margin: 0; font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; color: #14212b; background: #f6f7f5; line-height: 1.5; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 5vw 64px; }
+h1 { font-size: 32px; line-height: 1.15; margin: 4px 0 12px; }
+h2 { font-size: 18px; margin: 28px 0 8px; }
+.kind { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #556270; }
+.lead { font-size: 18px; color: #556270; margin: 0; }
+ul { padding-left: 20px; }
+a { color: #0d6b5f; }
+code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.desk { display: inline-block; margin-top: 24px; padding: 10px 16px; border-radius: 6px; background: #14212b; color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<p class="kind">Covenant data site</p>
+<h1>Taipei air stations (demo republication)</h1>
+<p class="lead">This site publishes daily-pm25-2025 (version moenv-2025) for agents. It has no pages to browse: agents read the files below, and the site’s pinned code decides what any plan may release.</p>
+<p>Source: Ministry of Environment, Taiwan, air-quality monitoring data 2025, Open Government Data License v1. Daily means computed by this demo; not an official service.</p>
+<h2>Terms its code enforces</h2>
+<ul>
+<li>Aggregates only: no single row is ever released.</li>
+<li>Groups of fewer than 5 daily readings are hidden.</li>
+<li>Group by at most 3 of: district, week, station.</li>
+<li>Measures released: pm25, valid hours.</li>
+<li>Identifiers cannot be grouped or filtered on.</li>
+<li>Attribution required: Air-quality data: Ministry of Environment, Taiwan, 2025 monitoring data, Open Government Data License v1. Daily means computed by Covenant.</li>
+</ul>
+<h2>Public files</h2>
+<ul>
+<li><a href="./agent-manifest.json">agent-manifest.json</a> · Agent manifest: the network and the pin of its code</li>
+<li><a href="./air_steward.network.json">air_steward.network.json</a> · Agent network</li>
+<li><a href="./terms.json">terms.json</a> · Terms: what the code releases and what users owe</li>
+<li><a href="./coded_tools.js">coded_tools.js</a> · Pinned code: the data and the rules that enforce the terms, in one bundle</li>
+<li><a href="./links.json">links.json</a> · Links: the networks this site shares</li>
+</ul>
+<p>Code pin: <code>sha384-hEF3eU+PC5xe7Ozq9rHuczDb+XXzMap+yM2mDVigDeVN9pLyD6hw/0A8QuZ8yUyU</code></p>
+<a class="desk" href="https://covenant-data-desk.pages.dev/">Ask it questions on the Covenant data desk</a>
+</main>
+</body>
+</html>

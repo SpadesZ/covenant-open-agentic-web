@@ -1,5 +1,6 @@
 import { crossSiteJoin, checkNumbers, checkLabels, checkComparisons, allowedNumbers, releasedLabels, receiptVerdict, releaseMatches, signedMessage, releaseCountProblem, PRIVATE_RELEASE_LIMIT } from './verify.js';
 import { createConsent } from './consent.js';
+import { readableProblems } from './problems.js';
 
 const $ = id => document.getElementById(id);
 const QUESTIONS = {
@@ -33,8 +34,27 @@ function setState(key, text, tone = '') {
 // Consent before contact: no other site is contacted until the visitor agrees. The dialog (or the on-screen panel the
 // visitor pressed) names each origin and why; one yes covers those origins for this visit only.
 const SITES_PURPOSE = 'Read the data sites’ public manifest, terms and pinned code, and run that code in a sandbox in this browser. Nothing you type is sent to them.';
+// The question is asked on the page itself (a <dialog>), not in a browser pop-up. Only "Allow for this visit" says yes;
+// "Not now", Esc or closing it any other way is a no. Asks wait their turn, so two are never on screen at once.
+let asking = Promise.resolve();
+function askOnPage({ title, purpose, hosts, detail = '' }) {
+  const next = asking.then(() => new Promise(resolve => {
+    const dialog = $('consent-dialog');
+    $('consent-dialog-title').textContent = title;
+    $('consent-dialog-purpose').textContent = purpose;
+    $('consent-dialog-hosts').replaceChildren(...hosts.map(host => el('li', '', host)));
+    $('consent-dialog-detail').textContent = detail;
+    $('consent-dialog-detail').hidden = !detail;
+    dialog.returnValue = 'decline';
+    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'allow'), { once: true });
+    dialog.showModal();
+  }));
+  asking = next.catch(() => {});
+  return next;
+}
+$('consent-dialog').addEventListener('cancel', () => { $('consent-dialog').returnValue = 'decline'; });
 const consent = createConsent({
-  ask: ({ origins, purpose, onScreen }) => onScreen || confirm(`${purpose}\n\nThis page will contact:\n${origins.map(origin => `• ${new URL(origin).host}`).join('\n')}\n\nAllow for this visit?`)
+  ask: ({ origins, purpose, onScreen }) => onScreen || askOnPage({ title: 'Allow this page to contact other sites?', purpose, hosts: origins.map(origin => new URL(origin).host) })
 });
 let siteUrls = null;
 let sitesLoading = null;
@@ -136,7 +156,7 @@ function render(run) {
 
   // What the publishers' code did in this run, above the answer: refused plans and hidden groups.
   // Each refusal with the code's own reason: a malformed plan is not a privacy refusal, and the summary must not read as one.
-  const refusals = ['air', 'clinic'].flatMap(key => (run.answers[key]?.attempts ?? [run.answers[key]]).filter(attempt => attempt?.result?.refused).map(attempt => `${sites[key]?.terms.publisher ?? key} refused a plan grouping by ${(attempt.plan?.groupBy ?? []).join(', ') || 'nothing'} (${String(attempt.result.problems?.[0] ?? '').replace(/\.$/, '')})`));
+  const refusals = ['air', 'clinic'].flatMap(key => (run.answers[key]?.attempts ?? [run.answers[key]]).filter(attempt => attempt?.result?.refused).map(attempt => `${sites[key]?.terms.publisher ?? key} refused a plan grouping by ${(attempt.plan?.groupBy ?? []).join(', ') || 'nothing'} (${String(readableProblems(attempt.result, attempt.plan)[0] ?? '').replace(/\.$/, '')})`));
   const hidden = ['air', 'clinic'].map(key => {
     const answer = run.answers[key];
     const result = answer?.result;
@@ -191,7 +211,7 @@ function render(run) {
     const { result, plan } = answer;
     const refusedBefore = (answer.attempts ?? []).slice(0, -1).filter(item => item.result?.refused);
     for (const attempt of refusedBefore) {
-      card.append(el('p', 'refused-attempt', `Earlier plan refused · group by ${(attempt.plan?.groupBy ?? []).join(', ')} · ${attempt.result.problems.join(' ')}`));
+      card.append(el('p', 'refused-attempt', `Earlier plan refused · group by ${(attempt.plan?.groupBy ?? []).join(', ')} · ${readableProblems(attempt.result, attempt.plan).join(' ')}`));
     }
     // The agent took a counter-offer: an earlier plan's release offered exactly the plan it ran next.
     const offeredBy = (answer.attempts ?? []).slice(0, -1).find(item => !item.result?.refused && (item.result?.counterOffers ?? []).some(offer => JSON.stringify(offer.groupBy) === JSON.stringify(plan?.groupBy ?? [])));
@@ -205,7 +225,7 @@ function render(run) {
     card.append(el('p', 'plan', `${refusedBefore.length || offeredBy ? 'Then the agent ran' : 'Plan'} · ${filters ? `where ${filters} · ` : ''}group by ${(plan?.groupBy ?? []).join(', ') || 'nothing'} · ${(plan?.measures ?? []).map(m => m.fn + (m.column && m.fn !== 'count' ? `(${m.column})` : '')).join(', ') || 'no measures'}`));
     if (result.refused) {
       card.dataset.tone = 'bad';
-      card.append(el('p', 'refused', 'Refused by the publisher’s code'), ...result.problems.map(problem => el('p', 'problem', problem)));
+      card.append(el('p', 'refused', 'Refused by the publisher’s code'), ...readableProblems(result, plan).map(problem => el('p', 'problem', problem)));
       setState(key, 'Refused', 'bad');
       return card;
     }
@@ -356,7 +376,7 @@ function render(run) {
   const answerUses = key => checkNumbers(run.answer, allowedNumbers([{ site: key, result: run.answers[key].result }]), [], releasedLabels(released)).numbers.some(item => item.verified);
   const owed = ['air', 'clinic'].filter(key => run.answers[key] && !run.answers[key].result.refused && sites[key]?.terms.obligations?.attribution && (tableUsed || answerUses(key)));
   run.owed = owed;
-  $('attribution').replaceChildren(...owed.map(key => el('span', '', `${sites[key].terms.obligations.attribution} `)));
+  $('attribution').replaceChildren(...(owed.length ? [el('span', 'attribution-label', 'Required by the publisher’s terms · ')] : []), ...owed.map(key => el('span', '', `${sites[key].terms.obligations.attribution} `)));
   $('attribution').hidden = !owed.length;
   // Two released figures attached to different districts: enough to show what a wrong answer looks like.
   const releasedFigure = item => !item.text.endsWith('%') && figures.has(String(Math.round(Number(item.text.replaceAll(',', '')) * 100) / 100));
@@ -616,7 +636,7 @@ $('run-live').addEventListener('click', async () => {
     engine.modelOverride = $('model').value.trim();
     engine.onConsent = async ({ peerOrigin, requestText }) => {
       const site = Object.values(sites).find(item => new URL(item.origin).host === peerOrigin);
-      const ok = confirm(`Load ${site?.terms.publisher ?? peerOrigin}'s agent network and run its code in a sandbox here?\n\n${peerOrigin}\n\nRequest its agent will receive (handled by your chosen model, not sent to the site):\n${requestText ?? ''}`);
+      const ok = await askOnPage({ title: `Run ${site ? whose(site.terms) : `${peerOrigin}’s`} agent network here?`, purpose: 'This page loads the site’s agent network and runs its pinned code in a sandbox in this browser.', hosts: [peerOrigin], detail: requestText ? `Request its agent will receive (handled by your chosen model, not sent to the site):\n${requestText}` : '' });
       log(`${ok ? 'approved' : 'declined'} ${peerOrigin}`);
       if (site) setState(site.key, ok ? 'Loading' : 'Declined', ok ? '' : 'bad');
       return ok ? 'allow' : 'decline';
@@ -759,7 +779,7 @@ async function checkPrivateReceipt(receipt) {
     try { release = JSON.parse(entry.body); } catch { ok = false; }
     releases.push(ok ? { plan: entry.plan, result: release } : null);
     add(ok, ok
-      ? `${planWords(entry.plan)}: ${release.refused ? `refused (${String(release.problems?.[0] ?? '').replace(/\.$/, '').slice(0, 90)})` : `${release.groups.length} groups released, ${release.withheld} hidden`}. The signature over this plan, its time (${entry.issuedAt}) and this exact release is valid.`
+      ? `${planWords(entry.plan)}: ${release.refused ? `refused (${String(readableProblems(release, entry.plan)[0] ?? '').replace(/\.$/, '').slice(0, 90)})` : `${release.groups.length} groups released, ${release.withheld} hidden`}. The signature over this plan, its time (${entry.issuedAt}) and this exact release is valid.`
       : `${planWords(entry.plan)}: the signature does not match this plan, time and release together, so one of them was changed after the server signed it.`);
   }
   if (typeof receipt.answer === 'string') {
@@ -928,7 +948,7 @@ for (const button of document.querySelectorAll('[data-probe]')) {
       const result = await rerun(site.origin, site.manifest.coded_tools.integrity, plan);
       $('probe-result').dataset.tone = result.refused ? 'bad' : 'ok';
       $('probe-result').textContent = result.refused
-        ? `Refused by the clinic’s code: ${result.problems.join(' ')}`
+        ? `Refused by the clinic’s code: ${readableProblems(result, plan).join(' ')}`
         : `Released ${result.groupsReleased ?? result.groups.length} groups. Hidden as too small or too revealing: ${result.withheldBelowMinimum}. Hidden against subtraction: ${result.withheldToPreventSubtraction}. Rows covered: ${Math.round(result.coverage.share * 1000) / 10}%.`;
       // What the code released, exactly as an agent would receive it (the first rows).
       const shown = (result.groups ?? []).slice(0, 8);
@@ -1010,8 +1030,9 @@ $('open-site-run').addEventListener('click', async () => {
   $('open-site-result').textContent = 'Running its pinned code in the sandbox…';
   $('open-site-table').hidden = true;
   try {
-    const result = await rerun(openSite.origin, openSite.pin, JSON.parse($('open-site-plan').value), true);
-    if (result.refused) { $('open-site-result').dataset.tone = 'bad'; $('open-site-result').textContent = `Refused by ${whose(openSite.terms)} code: ${result.problems.join(' ')}`; return; }
+    const plan = JSON.parse($('open-site-plan').value);
+    const result = await rerun(openSite.origin, openSite.pin, plan, true);
+    if (result.refused) { $('open-site-result').dataset.tone = 'bad'; $('open-site-result').textContent = `Refused by ${whose(openSite.terms)} code: ${readableProblems(result, plan).join(' ')}`; return; }
     $('open-site-result').dataset.tone = 'ok';
     $('open-site-result').textContent = `Released ${result.groups.length} group${result.groups.length === 1 ? '' : 's'}; hidden: ${result.withheld}. ${openSite.terms.obligations?.attribution ?? ''}`.trim();
     const columns = Object.keys(result.groups[0] ?? {}).filter(name => !name.startsWith('_'));

@@ -34,6 +34,11 @@ async (page) => {
   // The network is open: a third tessera-pack site, loaded by address, runs a plan with its own pinned code.
   await page.waitForFunction(() => /8824/.test(document.querySelector('#open-site-url').value));
   await page.locator('#open-site-load').click();
+  // A new site is asked about on the page's own dialog, which names it; "Not now" stops it, "Allow for this visit" loads it.
+  await page.locator('#consent-dialog[open]').waitFor();
+  expect(/127\.0\.0\.1:8824/.test(await page.locator('#consent-dialog-hosts').textContent()), 'The dialog names the site it will contact');
+  await page.locator('#consent-dialog').screenshot({ path: `${shots}/main-consent-dialog.png` });
+  await page.locator('#consent-dialog-allow').click();
   await page.waitForFunction(() => /^Loaded/.test(document.querySelector('#open-site-result').textContent), null, { timeout: 20000 });
   expect(/^Westbrook Libraries \(example\)/.test(await page.locator('#open-site-terms').textContent()) && /"groupBy":\["branch"\]/.test(await page.locator('#open-site-plan').inputValue()), 'The third site’s terms load and a plan is offered');
   await page.locator('#open-site-run').click();
@@ -116,9 +121,12 @@ async (page) => {
   expect(/^Not verified/.test(await checkFile({ ...sample, answer: sample.answer.replace('466', '467') }, 'private-edited.json')), 'An answer figure the signed release does not hold must not verify');
   // A forger with a key of their own: every signature is valid for that key, but it is not the key the clinic publishes.
   const forgedKey = await page.evaluate(async receipt => {
+    const { signedMessage } = await import('/verify.js');
     const pair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
     const b64 = buffer => btoa(String.fromCharCode(...new Uint8Array(buffer)));
-    const releases = await Promise.all(receipt.releases.map(async entry => ({ ...entry, signature: b64(await crypto.subtle.sign({ name: 'Ed25519' }, pair.privateKey, new TextEncoder().encode(entry.body))) })));
+    // The same message the server signs: plan, time and release together.
+    const message = entry => signedMessage({ route: '/plan', request: { plan: entry.plan }, issuedAt: entry.issuedAt, body: entry.body });
+    const releases = await Promise.all(receipt.releases.map(async entry => ({ ...entry, signature: b64(await crypto.subtle.sign({ name: 'Ed25519' }, pair.privateKey, new TextEncoder().encode(message(entry)))) })));
     return { ...receipt, publicKey: b64(await crypto.subtle.exportKey('spki', pair.publicKey)), releases };
   }, sample);
   expect(/^Not verified/.test(await checkFile(forgedKey, 'private-forged-key.json')) && /is not the key Northside Clinics \(sample\) publishes/.test(await page.locator('#receipt-result').textContent()) && (await page.locator('#receipt-result li.ok').count()) >= 4, 'Signatures made with any other key fail at the publisher\u2019s published key, even though each one is valid for its own key');

@@ -172,6 +172,20 @@
 
   <details class="log"><summary>Run log</summary><ol id="log"></ol></details>
 </main>
+<dialog id="consent-dialog" class="consent-dialog" aria-labelledby="consent-dialog-title" aria-describedby="consent-dialog-purpose">
+  <form method="dialog">
+    <h2 id="consent-dialog-title">Contact other sites?</h2>
+    <p id="consent-dialog-purpose"></p>
+    <p class="consent-dialog-lead">This page will contact:</p>
+    <ul id="consent-dialog-hosts" class="consent-dialog-hosts"></ul>
+    <p id="consent-dialog-detail" class="consent-dialog-detail" hidden></p>
+    <p class="consent-dialog-note">Your choice lasts for this visit only.</p>
+    <div class="consent-dialog-actions">
+      <button type="submit" value="decline" id="consent-dialog-decline" class="secondary" autofocus>Not now</button>
+      <button type="submit" value="allow" id="consent-dialog-allow">Allow for this visit</button>
+    </div>
+  </form>
+</dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>

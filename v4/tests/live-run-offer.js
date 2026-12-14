@@ -6,7 +6,8 @@ async (page) => {
   // Consent before contact: nothing is fetched from the data sites until the visitor allows it.
   await page.locator('#consent-allow').click();
   await page.waitForFunction(() => document.querySelector('#site-clinic [data-field=state]').textContent === 'Terms loaded');
-  page.on('dialog', dialog => dialog.accept()); // the runtime's own consent dialog before each peer network runs
+  // The page asks on its own dialog before each peer network runs; this scripted run approves each one.
+  await page.evaluate(() => new MutationObserver(() => { const dialog = document.querySelector('#consent-dialog'); if (dialog.open) dialog.querySelector('#consent-dialog-allow').click(); }).observe(document.querySelector('#consent-dialog'), { attributes: true, attributeFilter: ['open'] }));
   await page.locator('#question').selectOption('custom');
   await page.locator('#custom-question').fill('Break down respiratory clinic visits in Datong by week and age band, or as finely as the clinic’s terms allow.');
   await page.locator('#run-live').click();

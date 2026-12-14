@@ -45,7 +45,17 @@ h3 { font-size: 16px; margin: 0 0 6px; }
 .consent p { flex: 1 1 420px; margin: 0; font-size: 14px; color: var(--muted); }
 .consent strong { color: var(--ink); }
 .consent[hidden] { display: none; }
+.consent-dialog { max-width: min(560px, calc(100vw - 32px)); padding: 22px 24px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: 0 12px 40px rgba(20, 33, 43, .22); }
+.consent-dialog::backdrop { background: rgba(20, 33, 43, .45); }
+.consent-dialog h2 { margin: 0 0 8px; font-size: 20px; }
+.consent-dialog p { margin: 0 0 10px; font-size: 15px; }
+.consent-dialog-lead, .consent-dialog-note { color: var(--muted); }
+.consent-dialog-hosts { margin: 0 0 12px; padding-left: 20px; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 14px; }
+.consent-dialog-detail { padding: 10px 12px; background: var(--paper); border-radius: 6px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; }
+.consent-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 14px; }
 
+/* A link to the question (#ask-title) also shows the consent panel just above it, which must be pressed first. */
+#ask-title { scroll-margin-top: 170px; }
 .ask { padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .question select { width: 100%; min-height: 46px; font: inherit; font-size: 17px; padding: 8px 10px; border: 1px solid #9aa6b1; border-radius: 6px; background: #fff; color: var(--ink); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
@@ -67,7 +77,7 @@ h3 { font-size: 16px; margin: 0 0 6px; }
 .legend { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
 .check { font-size: 14px; font-weight: 600; margin: 6px 0 0; }
 .attribution { font-size: 13px; color: var(--ink); margin: 10px 0 0; max-width: 820px; }
-.attribution::before { content: "Required by the publisher’s terms · "; color: var(--muted); }
+.attribution-label { color: var(--muted); }
 
 .released-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .release { padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }

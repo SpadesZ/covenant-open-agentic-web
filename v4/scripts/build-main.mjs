@@ -19,6 +19,7 @@ for (const file of ['LICENSE.agentic-web', 'THIRD_PARTY_BUNDLED_NOTICES.txt', 'U
 fs.cpSync(path.join(vendor, 'licenses'), path.join(out, 'vendor/licenses'), { recursive: true });
 fs.copyFileSync(path.join(root, 'main/verify.js'), path.join(out, 'verify.js'));
 fs.copyFileSync(path.join(root, 'main/consent.js'), path.join(out, 'consent.js'));
+fs.copyFileSync(path.join(root, 'main/problems.js'), path.join(out, 'problems.js'));
 
 const sites = { air: `${air}/air_steward`, clinic: `${clinic}/clinic_steward` };
 fs.writeFileSync(path.join(out, 'sites.json'), JSON.stringify(sites, null, 2) + '\n');
